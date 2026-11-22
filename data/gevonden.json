@@ -1,5 +1,5 @@
 {
-  "bijgewerkt": "2026-11-15",
+  "bijgewerkt": "2026-11-22",
   "vondsten": [
     {
       "organisatie": "MSD Animal Health",
@@ -120,6 +120,42 @@
       "link": "https://www.umcutrecht.nl/nl/stages-divisie-laboratoria-apotheek-en-biomedische-genetica",
       "notities": "Stages voor HLO-studenten (hemato-oncologie, auto-immuniteit, allergie, transplantatie). Minimaal 3 maanden vóór gewenste start contact opnemen met het secretariaat; geen vacature maar doorlopend aanbod.",
       "gevondenOp": "2026-11-15"
+    },
+    {
+      "organisatie": "Clinical Diagnostics PAMM",
+      "functie": "Senior Analist Cytologie (MLO/HLO)",
+      "soort": "Vacature (na afstuderen)",
+      "sector": "Ziekenhuislab",
+      "locatie": "Eindhoven",
+      "reistijd": 50,
+      "deadline": "2026-11-30",
+      "link": "https://laboratorium.nl/vacature/senior-analist-cytologie-mlo-hlo-eindhoven/",
+      "notities": "Cervicale en niet-cervicale cytologie screenen en junior analisten inwerken, 20-36 uur. Seniorfunctie, dus ervaring is een pre; solliciteren vóór 1 december.",
+      "gevondenOp": "2026-11-22"
+    },
+    {
+      "organisatie": "Clinical Diagnostics SCAL (Eurofins)",
+      "functie": "Klinisch Chemisch Analist MLO/HLO",
+      "soort": "Vacature (na afstuderen)",
+      "sector": "Ziekenhuislab",
+      "locatie": "Leiderdorp",
+      "reistijd": 90,
+      "deadline": "",
+      "link": "https://laboratorium.nl/vacature/klinisch-chemisch-analist-mlo-hlo-leiderdorp/",
+      "notities": "Klinisch-chemisch lab voor het Alrijne Ziekenhuis; HLO-variant met procescoördinatie en methode-ontwikkeling (ISO 15189). 24/7-diensten, reistijd zit op de grens.",
+      "gevondenOp": "2026-11-22"
+    },
+    {
+      "organisatie": "Onderzoekcentrum B-WARE",
+      "functie": "Analist Elementanalyse (HBO/HLO)",
+      "soort": "Vacature (na afstuderen)",
+      "sector": "Onderzoeksinstituut",
+      "locatie": "Nijmegen",
+      "reistijd": 85,
+      "deadline": "2026-12-15",
+      "link": "https://laboratorium.nl/vacature/analist-elementanalyse/",
+      "notities": "ICP-OES-, autoanalyzer- en TOC/TNb-analyses op water- en plantmonsters voor natuuronderzoek, 24-32 uur. Milieu- in plaats van medisch lab.",
+      "gevondenOp": "2026-11-22"
     }
   ]
 }
