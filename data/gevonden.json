@@ -1,5 +1,5 @@
 {
-  "bijgewerkt": "2026-11-22",
+  "bijgewerkt": "2026-11-29",
   "vondsten": [
     {
       "organisatie": "MSD Animal Health",
@@ -156,6 +156,42 @@
       "link": "https://laboratorium.nl/vacature/analist-elementanalyse/",
       "notities": "ICP-OES-, autoanalyzer- en TOC/TNb-analyses op water- en plantmonsters voor natuuronderzoek, 24-32 uur. Milieu- in plaats van medisch lab.",
       "gevondenOp": "2026-11-22"
+    },
+    {
+      "organisatie": "Nederlands Forensisch Instituut (NFI)",
+      "functie": "Sectie-assistent pathologie",
+      "soort": "Vacature (na afstuderen)",
+      "sector": "Forensisch",
+      "locatie": "Den Haag (Ypenburg)",
+      "reistijd": 85,
+      "deadline": "2026-12-08",
+      "link": "https://laboratorium.nl/vacature/sectie-assistent-pathologie-nfi-den-haag-ypenburg/",
+      "notities": "36 uur, MBO/HBO-niveau: assisteren van de forensisch patholoog bij secties (instrumenten, röntgen/scans, organen, sporen). Schaal 9, VOG vereist; solliciteren via vacatures@nfi.nl o.v.v. 117-2026 (pagina noemt 8 én 9 december).",
+      "gevondenOp": "2026-11-29"
+    },
+    {
+      "organisatie": "St. Antonius Ziekenhuis (Pathologie-DNA)",
+      "functie": "Histologisch analist",
+      "soort": "Vacature (na afstuderen)",
+      "sector": "Ziekenhuislab",
+      "locatie": "Nieuwegein",
+      "reistijd": 75,
+      "deadline": "2026-12-31",
+      "link": "https://laboratorium.nl/vacature/histologisch-analist-utrecht-nieuwegein/",
+      "notities": "MLO/HLO (bij voorkeur histologie/immunologie), 32-36 uur, start januari 2027: coupes snijden en kleuren, assisteren in de snijkamer. FWG 45.",
+      "gevondenOp": "2026-11-29"
+    },
+    {
+      "organisatie": "GE HealthCare",
+      "functie": "QC Analist / Radiofarmaceutisch Analist",
+      "soort": "Vacature (na afstuderen)",
+      "sector": "Industrie / farma",
+      "locatie": "Eindhoven",
+      "reistijd": 45,
+      "deadline": "2027-01-25",
+      "link": "https://laboratorium.nl/vacature/qc-analist-radiofarmaceutisch-analist-eindhoven/",
+      "notities": "MLO/HLO, chemische en microbiologische QC (HPLC, GC, gammaspectrometrie, steriliteit) onder GMP; vraagt min. 1 jaar QC-ervaring en ploegendiensten.",
+      "gevondenOp": "2026-11-29"
     }
   ]
 }
