@@ -1,5 +1,5 @@
 {
-  "bijgewerkt": "2026-12-06",
+  "bijgewerkt": "2026-12-13",
   "vondsten": [
     {
       "organisatie": "MSD Animal Health",
@@ -228,6 +228,126 @@
       "link": "https://laboratorium.nl/vacature/analist-medische-microbiologie-hilversum/",
       "notities": "Bacteriologie/parasitologie, serologie of moleculaire diagnostiek, 32-36 uur, tijdelijk min. 1 jaar, met diensten. HLO medische microbiologie vereist; bijna-afgestudeerden mogen solliciteren (pagina noemt ook 23-12 als sluitdatum).",
       "gevondenOp": "2026-12-06"
+    },
+    {
+      "organisatie": "Nederlands Forensisch Instituut (NFI)",
+      "functie": "Onderzoeksmedewerker DNA-profilering (HLO)",
+      "soort": "Vacature (na afstuderen)",
+      "sector": "Forensisch",
+      "locatie": "Den Haag (Ypenburg)",
+      "reistijd": 80,
+      "deadline": "2027-01-03",
+      "link": "https://laboratorium.nl/vacature/onderzoeksmedewerker-dna-profilering-nfi/",
+      "notities": "Divisie Biologische Sporen, team DNA-profilering: post-PCR-analyses (capillaire elektroforese) en DNA-profielen leveren aan deskundigen. 36 uur, jaarcontract schaal 8, deels bereikbaarheidsdienst.",
+      "gevondenOp": "2026-12-13"
+    },
+    {
+      "organisatie": "UMCG – Lab. Moleculaire Pathologie",
+      "functie": "Analist Moleculaire Diagnostiek (HLO)",
+      "soort": "Vacature (na afstuderen)",
+      "sector": "Ziekenhuislab",
+      "locatie": "Groningen",
+      "reistijd": 180,
+      "deadline": "2027-01-06",
+      "link": "https://laboratorium.nl/vacature/analist-moleculaire-diagnostiek-groningen/",
+      "notities": "Zelfstandig moleculaire diagnostische testen uitvoeren en data analyseren, meewerken aan workflow en kwaliteit (ISO 15189). 32-36 uur, eerst jaarcontract; solliciteren via UMCG-formulier.",
+      "gevondenOp": "2026-12-13"
+    },
+    {
+      "organisatie": "Zuyderland Medisch Centrum – KCHL",
+      "functie": "Medisch Analist KCHL (MLO/HLO)",
+      "soort": "Vacature (na afstuderen)",
+      "sector": "Ziekenhuislab",
+      "locatie": "Sittard-Geleen / Heerlen",
+      "reistijd": 120,
+      "deadline": "2026-12-31",
+      "link": "https://laboratorium.nl/vacature/medisch-analist-kchl-mlo-hlo/",
+      "notities": "Klinisch-chemisch/hematologisch lab: monsters voorbereiden, analyseren en rapporteren. 32-36 uur met onregelmatige diensten, FWG 45, jaarcontract.",
+      "gevondenOp": "2026-12-13"
+    },
+    {
+      "organisatie": "Nederlands Herseninstituut – Nederlandse Hersenbank",
+      "functie": "Medewerker diagnostiek en weefselverwerking",
+      "soort": "Vacature (na afstuderen)",
+      "sector": "Onderzoeksinstituut",
+      "locatie": "Amsterdam",
+      "reistijd": 100,
+      "deadline": "2026-12-19",
+      "link": "https://laboratorium.nl/vacature/medewerker-diagnostiek-en-weefselverwerking-nederlandse-hersenbank/",
+      "notities": "Hersenweefsel verwerken voor histologie (inbedden, snijden, kleuren) en hersenobducties coördineren, incl. nacht/weekenddiensten. 38 uur, schaal 7; sluit eerder bij geschikte kandidaat.",
+      "gevondenOp": "2026-12-13"
+    },
+    {
+      "organisatie": "Universiteit van Amsterdam – Swammerdam Institute",
+      "functie": "Analist Developmental, Stem Cell and Cancer Biology",
+      "soort": "Vacature (na afstuderen)",
+      "sector": "Universiteit",
+      "locatie": "Amsterdam (Science Park)",
+      "reistijd": 110,
+      "deadline": "2027-01-03",
+      "link": "https://laboratorium.nl/vacature/analist-developmental-stem-cell-and-cancer-biology-amsterdam/",
+      "notities": "Labmanagement, fokken en genotyperen van proefdieren, onderzoeksondersteuning en onderwijs. Art. 9/12/13f-certificaat vereist; schaal 8, start 1 maart 2027.",
+      "gevondenOp": "2026-12-13"
+    },
+    {
+      "organisatie": "Symbiant B.V. (Dijklander Hoorn)",
+      "functie": "Allround (Senior) Cytologisch Analist (MLO/HLO)",
+      "soort": "Vacature (na afstuderen)",
+      "sector": "Ziekenhuislab",
+      "locatie": "Hoorn",
+      "reistijd": 150,
+      "deadline": "2027-02-03",
+      "link": "https://laboratorium.nl/vacature/allround-senior-cytologisch-analist/",
+      "notities": "Klinische cytologie en bevolkingsonderzoek baarmoederhalskanker beoordelen en rapporteren met patholoog, assisteren bij puncties. 28-32 uur, FWG 45/50.",
+      "gevondenOp": "2026-12-13"
+    },
+    {
+      "organisatie": "Ziekenhuisgroep Twente (ZGT) – Apotheek",
+      "functie": "Chemisch Analist farmaceutisch laboratorium (HBO/HLO)",
+      "soort": "Vacature (na afstuderen)",
+      "sector": "Ziekenhuislab",
+      "locatie": "Hengelo",
+      "reistijd": 170,
+      "deadline": "2027-01-03",
+      "link": "https://laboratorium.nl/vacature/chemisch-analist-hengelo-zgt-apotheek/",
+      "notities": "Analyses (HPLC, GC, FTIR) van bereide geneesmiddelen en grondstoffen, microbiologische monitoring en validatie apparatuur. 27-31,5 uur, vast contract, FWG 50.",
+      "gevondenOp": "2026-12-13"
+    },
+    {
+      "organisatie": "Wageningen Bioveterinary Research (WUR)",
+      "functie": "Analist Vis- en schelpdierziekten (HBO)",
+      "soort": "Vacature (na afstuderen)",
+      "sector": "Onderzoeksinstituut",
+      "locatie": "Lelystad",
+      "reistijd": 150,
+      "deadline": "2027-01-04",
+      "link": "https://www.wur.nl/nl/vacature/analist-vis-en-schelpdierziekten-hbo",
+      "notities": "Diagnostiek van vis-, schelpdier- en kreeftachtigenziekten (vooral real-time PCR, coupes), validatie moleculaire testen in nationaal referentielab. 32-36 uur, schaal 7, jaarcontract.",
+      "gevondenOp": "2026-12-13"
+    },
+    {
+      "organisatie": "Unilabs Nederland",
+      "functie": "Analist medische microbiologie (24-36 uur, HLO)",
+      "soort": "Vacature (na afstuderen)",
+      "sector": "Ziekenhuislab",
+      "locatie": "Amsterdam",
+      "reistijd": 100,
+      "deadline": "",
+      "link": "https://laboratorium.nl/vacature/analist-medische-microbiologie-24-36-uur/",
+      "notities": "Kweken aflezen, serologie en diagnostiek voor o.a. NKI-AvL en Ziekenhuis Amstelland. FWG 45, jaarcontract, weekend- en bereikbaarheidsdiensten; geen sluitingsdatum vermeld.",
+      "gevondenOp": "2026-12-13"
+    },
+    {
+      "organisatie": "Via YoungCapital (internationale vaccinproducent, naam niet vermeld)",
+      "functie": "Celbiologisch analist QC Live Virus Vaccines",
+      "soort": "Vacature (na afstuderen)",
+      "sector": "Industrie / farma",
+      "locatie": "Haarlem",
+      "reistijd": 100,
+      "deadline": "",
+      "link": "https://www.youngcapital.nl/vacatures/9627746-fulltime-celbiologisch-analist-in-haarlem",
+      "notities": "GMP-celkweek en infectie-assays op vaccins, resultaten toetsen aan specificaties. Tijdelijk fulltime 40 uur via uitzendbureau, MLO4/HBO; geplaatst 8 dec 2026.",
+      "gevondenOp": "2026-12-13"
     }
   ]
 }
