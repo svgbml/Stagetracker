@@ -1,5 +1,5 @@
 {
-  "bijgewerkt": "2026-12-13",
+  "bijgewerkt": "2026-12-20",
   "vondsten": [
     {
       "organisatie": "MSD Animal Health",
@@ -348,6 +348,78 @@
       "link": "https://www.youngcapital.nl/vacatures/9627746-fulltime-celbiologisch-analist-in-haarlem",
       "notities": "GMP-celkweek en infectie-assays op vaccins, resultaten toetsen aan specificaties. Tijdelijk fulltime 40 uur via uitzendbureau, MLO4/HBO; geplaatst 8 dec 2026.",
       "gevondenOp": "2026-12-13"
+    },
+    {
+      "organisatie": "Maasstad Ziekenhuis",
+      "functie": "Analist Histologie (MLO/HLO)",
+      "soort": "Vacature (na afstuderen)",
+      "sector": "Ziekenhuislab",
+      "locatie": "Rotterdam",
+      "reistijd": 75,
+      "deadline": "2027-01-05",
+      "link": "https://laboratorium.nl/vacature/analist-histologie-rotterdam/",
+      "notities": "Histologisch analist bij de pathologie van het Maasstad, 32-36 uur, MLO/HLO-niveau.",
+      "gevondenOp": "2026-12-20"
+    },
+    {
+      "organisatie": "Wageningen University & Research",
+      "functie": "Research Technician Laboratorium Moleculaire Biologie",
+      "soort": "Vacature (na afstuderen)",
+      "sector": "Universiteit",
+      "locatie": "Wageningen",
+      "reistijd": 110,
+      "deadline": "2026-12-31",
+      "link": "https://laboratorium.nl/vacature/research-technician-laboratorium-moleculaire-biologie/",
+      "notities": "Research technician moleculaire biologie, 38 uur, MLO/HLO-niveau.",
+      "gevondenOp": "2026-12-20"
+    },
+    {
+      "organisatie": "Universiteit Utrecht",
+      "functie": "Research Technician Pluripotent Cell Culture and Pancreatic Islets",
+      "soort": "Vacature (na afstuderen)",
+      "sector": "Universiteit",
+      "locatie": "Utrecht",
+      "reistijd": 85,
+      "deadline": "2027-01-07",
+      "link": "https://laboratorium.nl/vacature/research-technician-in-pluripotent-cell-culture-and-pancreatic-islets/",
+      "notities": "Celkweek van pluripotente stamcellen en pancreaseilandjes, 36-40 uur, HLO/master.",
+      "gevondenOp": "2026-12-20"
+    },
+    {
+      "organisatie": "Wageningen University & Research",
+      "functie": "Chemisch Analist (PFAS / HRMS)",
+      "soort": "Vacature (na afstuderen)",
+      "sector": "Onderzoeksinstituut",
+      "locatie": "Wageningen",
+      "reistijd": 110,
+      "deadline": "2026-12-31",
+      "link": "https://laboratorium.nl/vacature/chemisch-analist-pfas-hrms-wageningen/",
+      "notities": "Chemisch analist PFAS-analyse met hoge-resolutie massaspectrometrie, 32-36 uur, HBO/HLO. Meer chemisch dan biomedisch.",
+      "gevondenOp": "2026-12-20"
+    },
+    {
+      "organisatie": "Hartwig Medical Foundation",
+      "functie": "Validation Specialist",
+      "soort": "Vacature (na afstuderen)",
+      "sector": "Onderzoeksinstituut",
+      "locatie": "Amsterdam",
+      "reistijd": 110,
+      "deadline": "",
+      "link": "https://laboratorium.nl/vacature/validation-specialist-hartwig-medical-foundation-amsterdam/",
+      "notities": "Validatie binnen het WGS-lab van Hartwig (tumorsequencing), HBO/HLO-niveau; geen sluitingsdatum vermeld.",
+      "gevondenOp": "2026-12-20"
+    },
+    {
+      "organisatie": "Antoni van Leeuwenhoek (AVL-NKI)",
+      "functie": "HLO-stage Algemeen Klinisch Lab of Pathologie (histologie/cytologie/moleculair)",
+      "soort": "Stage jaar 3",
+      "sector": "Ziekenhuislab",
+      "locatie": "Amsterdam",
+      "reistijd": 105,
+      "deadline": "",
+      "link": "https://www.werkenbijavl.nl/vakgebieden/stages-studenten-vrijwilligers/",
+      "notities": "Stageplekken voor 3e/4e-jaars HLO in klinische chemie (AKL) en pathologie, incl. enkele afstudeerplekken moleculaire biologie. Open sollicitatie met cv en motivatie naar recruitment@nki.nl.",
+      "gevondenOp": "2026-12-20"
     }
   ]
 }
