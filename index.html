@@ -158,13 +158,30 @@ dialog::backdrop{background:rgba(0,0,0,.35)}
   .g2{grid-template-columns:1fr}
 }
 .orgm{display:none}
+.filters{display:flex;flex-wrap:wrap;gap:6px;align-items:center;padding:7px 10px;border-bottom:1px solid var(--line);background:var(--side)}
+.flt{position:relative}
+.flt summary{list-style:none;cursor:pointer;border:1px solid var(--line-strong);background:var(--pane);border-radius:999px;padding:3px 10px;font-size:12px;white-space:nowrap;max-width:230px;overflow:hidden;text-overflow:ellipsis}
+.flt summary::-webkit-details-marker{display:none}
+.flt summary:hover{background:var(--hover)}
+.flt summary:focus-visible,.pill:focus-visible{outline:2px solid var(--accent);outline-offset:1px}
+.flt.on summary,.pill.on{background:var(--accent-soft);border-color:var(--accent);color:var(--accent-text);font-weight:600}
+.pop{position:absolute;z-index:5;top:calc(100% + 4px);left:0;min-width:210px;max-width:290px;max-height:320px;overflow:auto;background:var(--pane);border:1px solid var(--line-strong);border-radius:10px;box-shadow:0 8px 24px rgba(0,0,0,.18);padding:6px}
+.pop label{display:flex;gap:8px;align-items:center;padding:5px 8px;border-radius:6px;cursor:pointer}
+.pop label:hover{background:var(--hover)}
+.pop input{margin:0;flex:none}
+.pop .n{margin-left:auto;padding-left:10px;color:var(--muted);font-size:12px}
+.pill{border:1px solid var(--line-strong);background:var(--pane);border-radius:999px;padding:3px 10px;font-size:12px;white-space:nowrap}
+.linkbtn{border:0;background:none;padding:3px 6px;color:var(--accent-text);font-size:12px;text-decoration:underline;text-underline-offset:2px}
+.navrow{display:flex;align-items:center}.navrow .icon-btn{padding:4px;flex:none}
+.scantab{width:100%;border-collapse:collapse}.scantab td,.scantab th{text-align:left;padding:6px 8px 6px 0;border-bottom:1px solid var(--line);vertical-align:top}
+@media (max-width:860px){.filters{position:relative}.flt{position:static}.pop{left:10px;right:10px;max-width:none}.navrow{flex:none}}
 </style>
 </head>
 <body>
 <div class="app" id="app">
   <header class="top">
     <div class="brand"><i class="ti ti-briefcase"></i><span>Stagetracker</span></div>
-    <label class="search"><i class="ti ti-search"></i><input id="q" placeholder="Zoeken of filteren, bijv. label:afstuderen deadline:<30d" autocomplete="off"><button class="icon-btn" id="qClear" title="Wissen" hidden><i class="ti ti-x"></i></button></label>
+    <label class="search"><i class="ti ti-search"></i><input id="q" placeholder="Zoeken, bijv. PCR -senior &quot;den haag&quot;" aria-label="Zoeken" autocomplete="off"><button class="icon-btn" id="qClear" title="Wissen" hidden><i class="ti ti-x"></i></button></label>
     <div class="seg" role="tablist">
       <button id="vList" class="on" title="Lijst (V)"><i class="ti ti-list"></i><span>Lijst</span></button>
       <button id="vBoard" title="Pijplijn (V)"><i class="ti ti-layout-columns"></i><span>Pijplijn</span></button>
@@ -212,7 +229,9 @@ const LABELS = [
 ];
 const SECTOREN = ["Forensisch","Ziekenhuislab","Onderzoeksinstituut","Universiteit","Industrie / farma","Overheid","Overig"];
 const STORE = "stagetracker.v1";
-const INBOX_URL = "data/gevonden.json";
+const REPO = "svgbml/Stagetracker";
+/* GitHub Pages herbouwt niet na een commit van een workflow; de ruwe versie op main is daarom de meest recente. */
+const INBOX_URLS = [`https://raw.githubusercontent.com/${REPO}/main/data/gevonden.json`, "data/gevonden.json"];
 const DEFAULT_BRONNEN = [
   {naam:"NFI – werken & stage", url:"https://www.google.com/search?q=NFI+Nederlands+Forensisch+Instituut+stage+hbo"},
   {naam:"Forensische labs (NL)", url:"https://www.google.com/search?q=forensisch+laboratorium+stage+hbo+Nederland"},
@@ -236,10 +255,13 @@ const lblHtml = id => { const l = labelOf(id); return `<span class="lbl" style="
 const stHtml = s => `<span class="st st-${s}">${ST[s]?.label || s}</span>`;
 const initials = n => (n||"").split(/\s+/).filter(w => w && !/^(van|de|der|den|het|ten|ter)$/i.test(w)).map(w => w[0]).join("").slice(0,2).toUpperCase() || "?";
 function toast(m){ const t=$("#toast"); t.textContent=m; t.classList.add("show"); clearTimeout(t._h); t._h=setTimeout(()=>t.classList.remove("show"),2200); }
+const norm = s => String(s ?? "").normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase();
+const safeUrl = u => /^https?:\/\//i.test(String(u||"").trim()) ? String(u).trim() : "";
+const hostOf = u => { try{ return new URL(u).hostname.replace(/^www\./,""); }catch(e){ return ""; } };
 const isOpen = it => OPEN.includes(it.status);
 
 /* ===== data ===== */
-function blank(){ return {versie:2, items:[], settings:{maxReistijd:90, cvVersies:["cv-v1"], motivatieVersies:["motivatie-algemeen-v1"], bronnen:DEFAULT_BRONNEN}, genegeerd:[]}; }
+function blank(){ return {versie:2, items:[], settings:{maxReistijd:90, cvVersies:["cv-v1"], motivatieVersies:["motivatie-algemeen-v1"], bronnen:DEFAULT_BRONNEN, zoekopdrachten:[]}, genegeerd:[]}; }
 function migrate(it){
   it = Object.fromEntries(Object.entries(it||{}).filter(([,v]) => v !== undefined));
   const o = Object.assign({id:uid(), organisatie:"", functie:"", soort:"Stage jaar 3", sector:"Forensisch", locatie:"", reistijd:"", deadline:"", start:"", link:"",
@@ -250,6 +272,8 @@ function migrate(it){
   delete o.followUp;
   o.historie = (o.historie||[]).map(h => h.tekst ? h : {datum:h.datum, tekst:`Status: ${ST[h.status]?.label || h.status}`});
   if(!ST[o.status]) o.status = "geinteresseerd";
+  ["organisatie","functie","soort","sector","locatie","deadline","notities","link"].forEach(k => o[k] = String(o[k] ?? ""));
+  o.reistijd = o.reistijd === "" || o.reistijd == null || isNaN(Number(o.reistijd)) ? "" : Number(o.reistijd);
   return o;
 }
 function load(){
@@ -268,32 +292,58 @@ function setStatus(it, s){
 }
 
 /* ===== state ===== */
-const ui = {zoek:false, zoekForm:null, view:"list", folder:"nieuw", label:null, smart:null, q:"", sel:null, checked:new Set(), sort:"deadline"};
-try{ Object.assign(ui, JSON.parse(localStorage.getItem(STORE+".ui")||"{}"), {checked:new Set(), q:""}); }catch(e){}
-function saveUi(){ try{ localStorage.setItem(STORE+".ui", JSON.stringify({zoek:ui.zoek, zoekForm:ui.zoekForm, view:ui.view, folder:ui.folder, label:ui.label, smart:ui.smart, sort:ui.sort})); }catch(e){} }
+const ui = {zoek:false, zoekForm:null, view:"list", folder:"nieuw", f:null, openF:null, smart:null, q:"", sel:null, checked:new Set(), sort:"deadline"};
+try{ Object.assign(ui, JSON.parse(localStorage.getItem(STORE+".ui")||"{}"), {checked:new Set(), q:"", openF:null}); }catch(e){}
+ui.f = Object.assign(leegFilter(), ui.f||{});
+if(ui.label){ ui.f.soort = [ui.label]; ui.label = null; }
+function saveUi(){ try{ localStorage.setItem(STORE+".ui", JSON.stringify({zoek:ui.zoek, zoekForm:ui.zoekForm, view:ui.view, folder:ui.folder, f:ui.f, smart:ui.smart, sort:ui.sort})); }catch(e){} }
 if(!db.items.some(i => i.status === "nieuw") && ui.folder === "nieuw" && db.items.length) ui.folder = "interesse";
 
 /* ===== filtering ===== */
+function leegFilter(){ return {soort:[], sector:[], plaats:[], bron:[], reistijd:"", deadline:"", sinds:"", verlopen:false}; }
+const KEUZE = {
+  reistijd:{l:"Reistijd", o:[["30","tot 30 min"],["45","tot 45 min"],["60","tot 1 uur"],["90","tot 1,5 uur"],["120","tot 2 uur"]]},
+  deadline:{l:"Deadline", o:[["7","binnen 7 dagen"],["14","binnen 14 dagen"],["30","binnen 30 dagen"],["geen","zonder deadline"]]},
+  sinds:{l:"Toegevoegd", o:[["1","sinds gisteren"],["7","afgelopen 7 dagen"],["30","afgelopen 30 dagen"]]}
+};
+const LIJST = {soort:"Soort", sector:"Sector", plaats:"Plaats", bron:"Bron"};
+/* "Rotterdam (Kleiweg)" en "Utrecht Science Park" horen bij hun stad */
+const plaatsOf = it => { const p = it.locatie.replace(/\(.*?\)/g,"").split(/[\/,]/)[0].replace(/\s+Science Park.*/i,"").trim(); return p || "Onbekend"; };
+const bronOf = it => hostOf(it.link) || "Zonder link";
+const waarde = (it, k) => k === "plaats" ? plaatsOf(it) : k === "bron" ? bronOf(it) : it[k] || "Onbekend";
+const kortOf = (k, v) => k === "soort" ? labelOf(v).kort : v;
+function isVerlopen(it){ return ["nieuw","geinteresseerd"].includes(it.status) && (!!it.gesloten || (it.deadline && days(it.deadline) < 0)); }
+function binnenReistijd(it, max){ return it.reistijd !== "" && it.reistijd != null && Number(it.reistijd) <= max; }
+function matchFilter(it, f, skip){
+  for(const k in LIJST) if(k !== skip && f[k].length && !f[k].includes(waarde(it, k))) return false;
+  if(skip !== "reistijd" && f.reistijd && !binnenReistijd(it, Number(f.reistijd))) return false;
+  if(skip !== "deadline" && f.deadline){ const d = days(it.deadline); if(f.deadline === "geen" ? d != null : d == null || d < 0 || d > Number(f.deadline)) return false; }
+  if(skip !== "sinds" && f.sinds && !(days(it.toegevoegd) >= -Number(f.sinds))) return false;
+  return skip === "verlopen" || f.verlopen || !isVerlopen(it);
+}
+const actief = () => Object.entries(ui.f).filter(([k,v]) => k !== "verlopen" && v.length).length;
 function parseQuery(q){
-  const f = {text:[], label:null, status:null, plaats:null, sector:null, deadline:null, reistijd:null};
-  q.trim().split(/\s+/).filter(Boolean).forEach(tok => {
-    const m = tok.match(/^(label|status|plaats|sector|deadline|reistijd):(.+)$/i);
-    if(!m){ f.text.push(tok.toLowerCase()); return; }
-    const k = m[1].toLowerCase(), v = m[2].toLowerCase();
-    if(k === "deadline" || k === "reistijd"){ const n = parseInt(v.replace(/[^\d]/g,"")); if(!isNaN(n)) f[k] = n; }
-    else f[k] = v;
-  });
+  const f = {text:[], niet:[], velden:[]};
+  for(const m of q.matchAll(/(-?)(?:(label|status|plaats|sector|bron|deadline|reistijd):)?(?:"([^"]*)"?|(\S+))/gi)){
+    const v = norm(m[3] ?? m[4]).trim(), k = (m[2]||"").toLowerCase(), niet = !!m[1];
+    if(!v) continue;
+    if(k) f.velden.push({k, v, niet}); else (niet ? f.niet : f.text).push(v);
+  }
   return f;
 }
+function matchVeld(it, k, v){
+  if(k === "label") return norm(`${labelOf(it.soort).kort} ${it.soort}`).includes(v);
+  if(k === "status") return norm(`${it.status} ${ST[it.status].label}`).includes(v);
+  if(k === "plaats") return norm(it.locatie).includes(v);
+  if(k === "sector") return norm(it.sector).includes(v);
+  if(k === "bron") return norm(bronOf(it)).includes(v);
+  const n = parseInt(v.replace(/[^\d]/g,"")); if(isNaN(n)) return true;
+  if(k === "reistijd") return binnenReistijd(it, n);
+  const d = days(it.deadline); return d != null && d <= n;
+}
 function matchQuery(it, f){
-  if(f.label && !(labelOf(it.soort).kort.toLowerCase().includes(f.label) || it.soort.toLowerCase().startsWith(f.label))) return false;
-  if(f.status && !(`${it.status} ${ST[it.status].label}`.toLowerCase().includes(f.status))) return false;
-  if(f.plaats && !it.locatie.toLowerCase().includes(f.plaats)) return false;
-  if(f.sector && !it.sector.toLowerCase().includes(f.sector)) return false;
-  if(f.deadline != null){ const d = days(it.deadline); if(d == null || d > f.deadline) return false; }
-  if(f.reistijd != null && !(Number(it.reistijd) <= f.reistijd)) return false;
-  const hay = `${it.organisatie} ${it.functie} ${it.locatie} ${it.contact} ${it.notities} ${it.actie.tekst}`.toLowerCase();
-  return f.text.every(t => hay.includes(t));
+  const hay = norm([it.organisatie, it.functie, it.locatie, it.sector, it.soort, it.contact, it.notities, it.actie.tekst].join(" "));
+  return f.text.every(t => hay.includes(t)) && !f.niet.some(t => hay.includes(t)) && f.velden.every(x => matchVeld(it, x.k, x.v) !== x.niet);
 }
 function actieDue(it){ return isOpen(it) && it.actie.datum ? days(it.actie.datum) : null; }
 function smartMatch(it, s){
@@ -302,15 +352,70 @@ function smartMatch(it, s){
   if(s === "week") return d != null && d >= 0 && d <= 7 || (isOpen(it) && ["nieuw","geinteresseerd"].includes(it.status) && it.deadline && days(it.deadline) >= 0 && days(it.deadline) <= 7);
   return true;
 }
-function baseFilter(){
-  const f = parseQuery(ui.q);
-  return db.items.filter(it => matchQuery(it, f) && (!ui.label || it.soort === ui.label));
+function baseFilter(skip, q = ui.q, flt = ui.f){
+  const f = parseQuery(q);
+  return db.items.filter(it => matchQuery(it, f) && matchFilter(it, flt, skip));
 }
+function inScope(it){
+  if(ui.view === "board") return !["nieuw","genegeerd"].includes(it.status) && (!ui.smart || smartMatch(it, ui.smart));
+  if(ui.smart) return smartMatch(it, ui.smart);
+  const fo = FOLDERS.find(x => x.id === ui.folder);
+  return !fo || !fo.st || fo.st.includes(it.status);
+}
+
+/* ===== filterbalk ===== */
+function filterBar(){
+  const tel = (arr, k) => arr.reduce((m, it) => { const v = waarde(it, k); return m.set(v, (m.get(v)||0)+1); }, new Map());
+  const lijst = Object.entries(LIJST).map(([k, l]) => {
+    const n = tel(baseFilter(k).filter(inScope), k), sel = ui.f[k];
+    const vaste = k === "soort" ? LABELS.map(x => x.id) : k === "sector" ? SECTOREN : [];
+    const opts = [...new Set([...vaste, ...sel, ...[...n.keys()].sort((a,b) => n.get(b)-n.get(a) || a.localeCompare(b))])];
+    return `<details class="flt ${sel.length?"on":""}" data-flt="${k}" ${ui.openF===k?"open":""}><summary>${sel.length ? esc(sel.length === 1 ? kortOf(k, sel[0]) : `${l}: ${sel.length}`) : l} <i class="ti ti-chevron-down" style="font-size:12px"></i></summary>
+      <div class="pop">${opts.length ? opts.map(o => `<label><input type="checkbox" value="${esc(o)}" ${sel.includes(o)?"checked":""}>${esc(kortOf(k,o))}<span class="n">${n.get(o)||0}</span></label>`).join("") : `<div class="hint">Geen keuzes in deze map</div>`}</div></details>`;
+  });
+  const keuze = Object.entries(KEUZE).map(([k, d]) => `<details class="flt ${ui.f[k]?"on":""}" data-flt="${k}" ${ui.openF===k?"open":""}><summary>${ui.f[k] ? esc(d.o.find(o => o[0] === ui.f[k])?.[1] || d.l) : d.l} <i class="ti ti-chevron-down" style="font-size:12px"></i></summary>
+      <div class="pop">${[["","Maakt niet uit"], ...d.o].map(([v,t]) => `<label><input type="radio" name="flt-${k}" value="${v}" ${ui.f[k]===v?"checked":""}>${t}</label>`).join("")}</div></details>`);
+  const weg = baseFilter("verlopen").filter(it => inScope(it) && isVerlopen(it)).length;
+  return `<div class="filters" id="filters" role="group" aria-label="Filters">${lijst.slice(0,3).join("")}${keuze.join("")}${lijst[3]}
+    ${weg || ui.f.verlopen ? `<button class="pill ${ui.f.verlopen?"on":""}" id="fVerlopen" aria-pressed="${ui.f.verlopen}">${ui.f.verlopen ? "Verlopen zichtbaar" : `${weg} verlopen verborgen`}</button>` : ""}
+    ${actief() || ui.q ? `<button class="linkbtn" id="fOpslaan">Zoekopdracht opslaan</button><button class="linkbtn" id="fWis">Alles wissen</button>` : ""}</div>`;
+}
+function wisFilters(){ ui.f = leegFilter(); ui.openF = null; ui.q = ""; $("#q").value = ""; $("#qClear").hidden = true; ui.checked.clear(); saveUi(); render(); }
+function bindFilterBar(){
+  const bar = $("#filters"); if(!bar) return;
+  bar.querySelectorAll(".flt").forEach(d => {
+    const k = d.dataset.flt;
+    d.ontoggle = () => {
+      if(d.open){ ui.openF = k; bar.querySelectorAll(".flt[open]").forEach(x => { if(x !== d) x.open = false; }); }
+      else if(ui.openF === k) ui.openF = null;
+    };
+    d.querySelectorAll("input").forEach(inp => inp.onchange = () => {
+      if(k in LIJST){ const s = new Set(ui.f[k]); inp.checked ? s.add(inp.value) : s.delete(inp.value); ui.f[k] = [...s]; }
+      else { ui.f[k] = inp.value; }
+      ui.openF = k; ui.checked.clear(); saveUi(); render();
+      const terug = [...document.querySelectorAll(`[data-flt="${k}"] input`)].find(x => x.value === inp.value); terug && terug.focus();
+    });
+  });
+  const on = (id, fn) => { const b = $(id); if(b) b.onclick = fn; };
+  on("#fVerlopen", () => { ui.f.verlopen = !ui.f.verlopen; ui.checked.clear(); saveUi(); render(); });
+  on("#fWis", wisFilters);
+  on("#fOpslaan", bewaarZoekopdracht);
+  on("#elders", () => { ui.view = "list"; ui.folder = "alles"; ui.smart = null; saveUi(); render(); });
+  on("#leegWis", wisFilters);
+}
+function bewaarZoekopdracht(){
+  const voorstel = [ui.q.trim(), ...Object.keys(LIJST).flatMap(k => ui.f[k].map(v => kortOf(k, v))), ...Object.keys(KEUZE).map(k => KEUZE[k].o.find(o => o[0] === ui.f[k])?.[1])].filter(Boolean).join(", ").slice(0, 60);
+  openDlg(`<div class="dlgh"><h2>Zoekopdracht opslaan</h2><button class="icon-btn" data-close aria-label="Sluiten"><i class="ti ti-x"></i></button></div><form class="dlgb" style="padding-top:16px;display:flex;gap:8px"><input class="in" id="zNaam" maxlength="60" value="${esc(voorstel)}" aria-label="Naam"><button class="btn primary">Opslaan</button></form>`, d => {
+    d.querySelector("#zNaam").select();
+    d.querySelector("form").onsubmit = e => { e.preventDefault(); const naam = d.querySelector("#zNaam").value.trim(); if(!naam) return;
+      db.settings.zoekopdrachten.push({id:uid(), naam, q:ui.q, f:structuredClone(ui.f)}); save(); d.close(); render(true); toast("Zoekopdracht opgeslagen"); };
+  });
+}
+const opgeslagenTreffers = z => baseFilter(null, z.q, Object.assign(leegFilter(), z.f)).filter(it => it.status !== "genegeerd");
+document.addEventListener("click", e => { if(!e.target.closest || e.target.closest(".flt") || !e.target.isConnected) return; document.querySelectorAll(".flt[open]").forEach(d => d.open = false); });
 function visible(){
-  let arr = baseFilter();
-  if(ui.smart) arr = arr.filter(it => smartMatch(it, ui.smart));
-  else { const fo = FOLDERS.find(x => x.id === ui.folder); if(fo && fo.st) arr = arr.filter(it => fo.st.includes(it.status)); }
-  const key = it => ui.sort === "deadline" ? (it.deadline || "9999") : ui.sort === "actie" ? (it.actie.datum || "9999") : ui.sort === "org" ? it.organisatie.toLowerCase() : ui.sort === "reistijd" ? (Number(it.reistijd)||9999) : (it.toegevoegd||"");
+  const arr = baseFilter().filter(inScope);
+  const key = it => ui.sort === "deadline" ? (it.deadline || "9999") : ui.sort === "actie" ? (it.actie.datum || "9999") : ui.sort === "org" ? it.organisatie.toLowerCase() : ui.sort === "reistijd" ? (it.reistijd === "" ? 9999 : Number(it.reistijd)) : (it.toegevoegd||"");
   arr.sort((a,b) => { const x = key(a), y = key(b); const r = x > y ? 1 : x < y ? -1 : 0; return ui.sort === "toegevoegd" ? -r : r; });
   return arr;
 }
@@ -327,7 +432,8 @@ function renderSide(){
     <h4>Mappen</h4>
     ${folders.map(f => `<button class="nav ${!ui.zoek && !ui.smart && ui.folder===f.id ? "on":""}" data-folder="${f.id}"><i class="ti ${f.icon}"></i>${f.label}<span class="n">${f.id==="nieuw" && unread ? `<b style="color:var(--accent-text)">${unread}</b>` : (cnt(f.st)||"")}</span></button>`).join("")}
     <h4>Labels</h4>
-    ${LABELS.map(l => `<button class="nav ${ui.label===l.id ? "on":""}" data-label="${esc(l.id)}"><span class="dot" style="background:${l.c}"></span>${esc(l.kort)}<span class="n">${db.items.filter(i=>i.soort===l.id && isOpen(i)).length || ""}</span></button>`).join("")}
+    ${LABELS.map(l => `<button class="nav ${ui.f.soort.includes(l.id) ? "on":""}" aria-pressed="${ui.f.soort.includes(l.id)}" data-label="${esc(l.id)}"><span class="dot" style="background:${l.c}"></span>${esc(l.kort)}<span class="n">${db.items.filter(i=>i.soort===l.id && isOpen(i) && (ui.f.verlopen || !isVerlopen(i))).length || ""}</span></button>`).join("")}
+    ${db.settings.zoekopdrachten.length ? `<h4>Opgeslagen</h4>${db.settings.zoekopdrachten.map(z => `<div class="navrow"><button class="nav" data-zq="${esc(z.id)}"><i class="ti ti-bookmark"></i><span style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${esc(z.naam)}</span><span class="n">${opgeslagenTreffers(z).length||""}</span></button><button class="icon-btn" data-zqx="${esc(z.id)}" title="Zoekopdracht verwijderen" aria-label="${esc(z.naam)} verwijderen"><i class="ti ti-x"></i></button></div>`).join("")}` : ""}
     <h4>Volgende acties</h4>
     <button class="nav ${!ui.zoek && ui.smart==="telaat"?"on":""}" data-smart="telaat"><i class="ti ti-alert-circle"></i>Te laat<span class="n ${late?"red":""}">${late||""}</span></button>
     <button class="nav ${!ui.zoek && ui.smart==="week"?"on":""}" data-smart="week"><i class="ti ti-clock"></i>Deze week<span class="n">${week||""}</span></button>`;
@@ -337,7 +443,9 @@ function renderSide(){
     if(st) dropTarget(b, id => { setStatus(get(id), st); save(); render(); });
   });
   $("#side").querySelector("[data-zoek]").onclick = () => { ui.zoek = true; ui.view = "list"; saveUi(); render(); };
-  $("#side").querySelectorAll("[data-label]").forEach(b => b.onclick = () => { ui.zoek = false; ui.label = ui.label === b.dataset.label ? null : b.dataset.label; saveUi(); render(); });
+  $("#side").querySelectorAll("[data-label]").forEach(b => b.onclick = () => { ui.zoek = false; const l = b.dataset.label; ui.f.soort = ui.f.soort.includes(l) ? ui.f.soort.filter(x => x !== l) : [...ui.f.soort, l]; ui.checked.clear(); saveUi(); render(); });
+  $("#side").querySelectorAll("[data-zq]").forEach(b => b.onclick = () => { const z = db.settings.zoekopdrachten.find(x => x.id === b.dataset.zq); ui.q = z.q; ui.f = Object.assign(leegFilter(), structuredClone(z.f)); ui.zoek = false; ui.smart = null; ui.view = "list"; ui.folder = "alles"; ui.checked.clear(); $("#q").value = z.q; $("#qClear").hidden = !z.q; saveUi(); render(); });
+  $("#side").querySelectorAll("[data-zqx]").forEach(b => b.onclick = () => { db.settings.zoekopdrachten = db.settings.zoekopdrachten.filter(x => x.id !== b.dataset.zqx); save(); render(true); toast("Zoekopdracht verwijderd"); });
   $("#side").querySelectorAll("[data-smart]").forEach(b => b.onclick = () => { ui.smart = ui.smart === b.dataset.smart && !ui.zoek ? null : b.dataset.smart; ui.zoek = false; saveUi(); render(); });
 }
 
@@ -362,10 +470,11 @@ function renderList(){
         <select id="bulkSt"><option value="">Status…</option>${Object.keys(ST).map(s=>`<option value="${s}">${ST[s].label}</option>`).join("")}</select>
         <select id="bulkLbl"><option value="">Label…</option>${LABELS.map(l=>`<option value="${esc(l.id)}">${esc(l.kort)}</option>`).join("")}</select>
         <button class="btn sm" data-bulk="negeren"><i class="ti ti-archive"></i>Negeren</button>`
-      : `<span class="title">${esc(title)}</span>${ui.label ? lblHtml(ui.label) : ""}<span class="sub" style="margin-left:6px">${arr.length}</span>${!ui.smart && ui.folder==="nieuw" && lastScan ? `<span class="sub" style="margin-left:10px"><i class="ti ti-refresh"></i> laatste scan ${fmt(lastScan, true)}</span>` : ""}`}
+      : `<span class="title">${esc(title)}</span><span class="sub" style="margin-left:6px">${arr.length}</span>${!ui.smart && ui.folder==="nieuw" && lastScan ? `<button class="linkbtn" id="scanInfo" style="margin-left:6px">Laatste scan ${fmt(lastScan, true)}${scanFouten() ? ` · ${scanFouten()} bron${scanFouten()>1?"nen":""} niet gelezen` : ""}</button>` : ""}`}
       <span class="sp"></span>
       <select id="sort" title="Sorteren"><option value="deadline">Deadline</option><option value="actie">Volgende actie</option><option value="org">Organisatie</option><option value="reistijd">Reistijd</option><option value="toegevoegd">Nieuwste eerst</option></select>
     </div>
+    ${filterBar()}
     <div class="list" id="list">
       ${arr.length ? arr.map(it => `
         <div class="row ${ui.sel===it.id?"sel":""} ${it.gelezen?"":"unread"}" data-id="${it.id}" draggable="true">
@@ -376,8 +485,11 @@ function renderList(){
           <div class="date">${dateCell(it)}</div>
         </div>`).join("")
       : emptyState()}
+      ${arr.length ? eldersHtml(arr.length) : ""}
       ${arr.length ? `<div class="hint"><kbd>J</kbd> <kbd>K</kbd> volgende/vorige · <kbd>X</kbd> selecteren · <kbd>E</kbd> negeren · <kbd>1</kbd>–<kbd>5</kbd> status · <kbd>/</kbd> zoeken · <kbd>?</kbd> alle sneltoetsen</div>` : ""}
     </div>`;
+  bindFilterBar();
+  const si = $("#scanInfo"); if(si) si.onclick = scanDlg;
   $("#sort").value = ui.sort;
   $("#sort").onchange = e => { ui.sort = e.target.value; saveUi(); renderList(); };
   $("#chkAll").onchange = e => { ui.checked = e.target.checked ? new Set(arr.map(i=>i.id)) : new Set(); renderList(); };
@@ -390,8 +502,13 @@ function renderList(){
   const bs = $("#bulkSt"); if(bs) bs.onchange = () => bulk("status", bs.value);
   const bl = $("#bulkLbl"); if(bl) bl.onchange = () => bulk("label", bl.value);
 }
+function eldersHtml(hier){
+  if(!(ui.q || actief()) || ui.smart || ui.folder === "alles") return "";
+  const n = baseFilter().length - hier;
+  return n > 0 ? `<div class="hint"><button class="linkbtn" id="elders">${n} treffer${n>1?"s":""} in andere mappen</button></div>` : "";
+}
 function emptyState(){
-  if(ui.q || ui.label || ui.smart) return `<div class="empty"><i class="ti ti-filter-off"></i>Niets gevonden met deze filters.</div>`;
+  if(ui.q || actief() || ui.smart) return `<div class="empty"><i class="ti ti-filter-off"></i>Niets gevonden met deze filters.<br>${eldersHtml(0)}${ui.q || actief() ? `<button class="linkbtn" id="leegWis">Filters wissen</button>` : ""}</div>`;
   if(ui.folder === "nieuw") return `<div class="empty"><i class="ti ti-inbox"></i>Geen nieuwe vondsten.<br><span class="sub">De automatische scan zet hier nieuwe plekken neer${lastScan ? ` · laatste scan ${fmt(lastScan, true)}` : ""}.</span></div>`;
   return `<div class="empty"><i class="ti ti-briefcase"></i>Nog niets in deze map.<br><br><button class="btn" onclick="document.getElementById('newBtn').click()"><i class="ti ti-plus"></i>Plek toevoegen</button></div>`;
 }
@@ -423,7 +540,8 @@ function renderBoard(){
   const acc = by("aangenomen"), rej = by("afgewezen");
   const nNew = base.filter(i => i.status === "nieuw").length;
   $("#mid").innerHTML = `
-    <div class="bar"><span class="title">Pijplijn</span>${ui.label ? lblHtml(ui.label) : ""}<span class="sub">${nNew ? `${nNew} nieuwe vondst${nNew>1?"en":""} in <a href="#" id="toNew">Nieuw</a>` : ""}</span><span class="sp"></span><span class="sub">Sleep kaarten tussen kolommen</span></div>
+    <div class="bar"><span class="title">Pijplijn</span><span class="sub">${nNew ? `${nNew} nieuwe vondst${nNew>1?"en":""} in <a href="#" id="toNew">Nieuw</a>` : ""}</span><span class="sp"></span><span class="sub">Sleep kaarten tussen kolommen</span></div>
+    ${filterBar()}
     <div class="board">
       ${col("geinteresseerd","Interesse")}${col("gesolliciteerd","Verstuurd")}${col("gesprek","Gesprek")}
       <div class="col"><div class="colh">Resultaat<span>${acc.length+rej.length}</span></div>
@@ -431,6 +549,7 @@ function renderBoard(){
         <div class="zone" data-st="afgewezen"><h5>Afgewezen</h5>${rej.map(cardHtml).join("")}</div>
       </div>
     </div>`;
+  bindFilterBar();
   const tn = $("#toNew"); if(tn) tn.onclick = e => { e.preventDefault(); ui.view = "list"; ui.folder = "nieuw"; ui.smart = null; saveUi(); render(); };
   $("#mid").querySelectorAll(".card").forEach(c => { c.onclick = () => select(c.dataset.id); c.ondragstart = e => e.dataTransfer.setData("text/plain", c.dataset.id); });
   $("#mid").querySelectorAll("[data-st]").forEach(z => dropTarget(z, id => { setStatus(get(id), z.dataset.st); save(); render(); }));
@@ -460,6 +579,7 @@ function renderDetail(){
       <div class="chips">
         ${stHtml(it.status)} ${lblHtml(it.soort)}
         ${isOpen(it) && it.deadline && ["nieuw","geinteresseerd"].includes(it.status) ? (dl<0 ? `<span class="chip c-bad">Deadline verlopen</span>` : dl<=7 ? `<span class="chip c-warn">Deadline over ${dl} dag${dl===1?"":"en"}</span>` : "") : ""}
+        ${it.gesloten ? `<span class="chip c-bad">Pagina offline sinds ${fmt(it.gesloten)}</span>` : ""}
         ${far ? `<span class="chip c-bad">${it.reistijd} min &gt; max ${db.settings.maxReistijd}</span>` : ""}
         ${it.bron==="scan" ? `<span class="chip" style="background:var(--accent-soft);color:var(--accent-text)">Via scan</span>` : ""}
       </div>
@@ -483,7 +603,7 @@ function renderDetail(){
         <label>Reistijd (min)</label><input class="f" type="number" min="0" step="5" data-k="reistijd" value="${esc(it.reistijd)}" placeholder="Enkele reis">
         <label>Deadline</label><input class="f" type="date" data-k="deadline" value="${esc(it.deadline)}">
         <label>Start</label><input class="f" type="date" data-k="start" value="${esc(it.start)}">
-        <label>Link</label><div class="inrow"><input class="f" type="url" data-k="link" value="${esc(it.link)}" placeholder="https://">${it.link?`<a class="icon-btn" href="${esc(it.link)}" target="_blank" rel="noopener" title="Openen"><i class="ti ti-external-link"></i></a>`:""}</div>
+        <label>Link</label><div class="inrow"><input class="f" type="url" data-k="link" value="${esc(it.link)}" placeholder="https://">${safeUrl(it.link)?`<a class="icon-btn" href="${esc(safeUrl(it.link))}" target="_blank" rel="noopener" title="Openen"><i class="ti ti-external-link"></i></a>`:""}</div>
         <label>Cv</label><select class="f" data-k="cv">${opt(db.settings.cvVersies, it.cv, true)}</select>
         <label>Motivatiebrief</label><select class="f" data-k="motivatie">${opt(db.settings.motivatieVersies, it.motivatie, true)}</select>
       </div></div>
@@ -562,7 +682,7 @@ function renderSearch(){
   const f = zoekForm(), q = zoekQuery(f);
   const std = new Set(DEFAULT_BRONNEN.map(b => b.url)), eigen = (db.settings.bronnen||[]).filter(b => b.url && !std.has(b.url));
   $("#mid").innerHTML = `
-    <div class="bar"><span class="title">Zoeken op het web</span><span class="sub">Zoek direct, naast de automatische scan</span></div>
+    <div class="bar"><span class="title">Zoeken op het web</span><span class="sub">Voor sites die de dagelijkse scan niet leest</span></div>
     <div class="list" style="padding:16px 18px">
       <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px;max-width:760px">
         <label class="sub" style="display:grid;gap:3px">Soort<select class="f" id="zSoort" style="border-color:var(--line)">${opt(LABELS.map(l=>({v:l.id,l:l.kort})), f.soort)}</select></label>
@@ -611,31 +731,52 @@ function renderSearch(){
 
 /* ===== new item ===== */
 function newItem(){
-  const it = migrate({status:"geinteresseerd", gelezen:true, soort: ui.label || "Stage jaar 3"});
+  const it = migrate({status:"geinteresseerd", gelezen:true, soort: ui.f.soort[0] || "Stage jaar 3"});
   log(it, "Handmatig toegevoegd");
   db.items.push(it); save();
-  ui.q = ""; $("#q").value = "";
+  ui.q = ""; $("#q").value = ""; $("#qClear").hidden = true; ui.f = leegFilter();
   if(ui.view === "list"){ ui.folder = "interesse"; ui.smart = null; }
   select(it.id);
   setTimeout(() => { const f = $('#detail [data-k="functie"]'); f && f.focus(); }, 30);
 }
 
-/* ===== inbox from weekly scan ===== */
+/* ===== inbox van de dagelijkse scan ===== */
 const keyOf = x => `${(x.organisatie||"").toLowerCase().trim()}|${(x.functie||"").toLowerCase().trim()}`;
 function known(x){ const k = keyOf(x); return db.genegeerd.includes(k) || db.items.some(i => keyOf(i) === k || (x.link && i.link === x.link)); }
 function ingest(list){
-  let n = 0;
-  (list||[]).forEach(x => { if(!x || !x.organisatie || known(x)) return;
-    const {id:_skip, ...rest} = x;
-    const it = migrate({...rest, status:"nieuw", gelezen:false, bron:"scan", toegevoegd:x.gevondenOp||today(), historie:[]});
-    it.historie = [{datum:x.gevondenOp||today(), tekst:"Gevonden door wekelijkse scan"}];
+  let n = 0, gewijzigd = false;
+  (list||[]).forEach(x => { if(!x || !x.organisatie) return;
+    const link = safeUrl(x.link), oud = link && db.items.find(i => i.link === link);
+    if(oud){ // alleen wat de scan zeker weet bijwerken; eigen invoer blijft staan
+      if((x.gesloten||"") !== (oud.gesloten||"")){ oud.gesloten = x.gesloten||""; if(oud.gesloten) log(oud, "Vacaturepagina is offline"); gewijzigd = true; }
+      return;
+    }
+    if(known(x)) return;
+    const {id:_skip, bron:site, ...rest} = x;
+    const it = migrate({...rest, link, status:"nieuw", gelezen:false, bron:"scan", toegevoegd:x.gevondenOp||today(), historie:[]});
+    it.historie = [{datum:x.gevondenOp||today(), tekst:site ? `Gevonden via ${site}` : "Gevonden door scan"}];
     db.items.push(it); n++; });
-  if(n){ save(); toast(`${n} nieuwe vondst${n>1?"en":""}`); }
-  return n;
+  if(n || gewijzigd) save();
+  if(n) toast(`${n} nieuwe vondst${n>1?"en":""}`);
+  return n || gewijzigd;
 }
-let lastScan = "";
+let lastScan = "", scanStatus = null;
+const scanFouten = () => (scanStatus?.bronnen||[]).filter(b => !b.ok).length;
 async function loadInbox(){
-  try{ const r = await fetch(INBOX_URL+"?t="+Date.now(), {cache:"no-store"}); if(r.ok){ const d = await r.json(); const prev = lastScan; lastScan = (!Array.isArray(d) && d.bijgewerkt) || lastScan; if(ingest(Array.isArray(d)?d:d.vondsten) || prev !== lastScan) render(true); } }catch(e){}
+  const uit = (await Promise.all(INBOX_URLS.map(async u => { try{ const r = await fetch(u+"?t="+Date.now(), {cache:"no-store"}); return r.ok ? await r.json() : null; }catch(e){ return null; } }))).filter(Boolean);
+  if(!uit.length) return;
+  const moment = d => d.scan?.laatst || d.bijgewerkt || "";
+  const d = uit.reduce((a,b) => moment(b) > moment(a) ? b : a);
+  const prev = lastScan + JSON.stringify(scanStatus);
+  lastScan = d.bijgewerkt || lastScan; scanStatus = d.scan || null;
+  const nieuw = ingest(Array.isArray(d) ? d : d.vondsten);
+  if((nieuw || prev !== lastScan + JSON.stringify(scanStatus)) && !ui.openF && !$("#mid").contains(document.activeElement) && !$("#detail").contains(document.activeElement)) render(true);
+}
+function scanDlg(){
+  const b = scanStatus?.bronnen || [], url = `https://github.com/${REPO}/actions/workflows/scan.yml`;
+  openDlg(`<div class="dlgh"><h2>Dagelijkse scan</h2><button class="icon-btn" data-close aria-label="Sluiten"><i class="ti ti-x"></i></button></div><div class="dlgb" style="padding-top:14px">
+    ${b.length ? `<table class="scantab"><tr><th>Bron</th><th>Bekeken</th><th>Nieuw</th><th>Resultaat</th></tr>${b.map(x => `<tr><td>${esc(x.naam)}</td><td>${esc(x.bekeken ?? "–")}</td><td>${esc(x.nieuw ?? "–")}</td><td>${x.ok ? (x.wachtrij ? `Gelezen, ${esc(x.wachtrij)} volgen morgen` : "Gelezen") : `<span class="late">Niet gelezen</span><br><span class="sub">${esc(x.fout)}</span>`}</td></tr>`).join("")}</table>` : `<p>De dagelijkse scan heeft nog niet gedraaid.</p>`}
+    <p style="margin-bottom:0"><a href="${url}" target="_blank" rel="noopener">Scan nu starten op GitHub</a> <span class="sub">(knop “Run workflow”)</span></p></div>`);
 }
 
 /* ===== ics / export ===== */
@@ -708,14 +849,14 @@ function settingsDlg(){
       save(); d.close(); render(); toast(`${x.items.length} items geïmporteerd`);
     });
     d.querySelector("#csv").onclick = exportCsv;
-    d.querySelector("#scanFile").onclick = () => pickFile(x => { const n = ingest(Array.isArray(x)?x:x.vondsten); d.close(); render(); if(!n) toast("Geen nieuwe vondsten in dit bestand"); });
+    d.querySelector("#scanFile").onclick = () => pickFile(x => { const n = ingest(Array.isArray(x)?x:x?.vondsten); d.close(); render(); if(!n) toast("Geen nieuwe vondsten in dit bestand"); });
     d.querySelector("#wipe").onclick = () => confirmDlg("Alle data in deze browser wissen?", "Wissen", () => { db = blank(); ui.sel = null; save(); render(); });
   });
 }
 function keysHtml(){
-  const K = [[["J","K"],"Volgende / vorige plek"],[["X"],"Selecteren"],[["E"],"Negeren"],[["1","2","3","4","5"],"Interesse, Verstuurd, Gesprek, Aangenomen, Afgewezen"],[["U"],"Markeer als ongelezen"],[["N"],"Nieuwe plek"],[["V"],"Lijst / pijplijn"],[["Z"],"Zoeken op het web"],[["/"],"Zoeken"],[["Esc"],"Zoeken wissen / terug"],[["?"],"Sneltoetsen"]];
+  const K = [[["J","K"],"Volgende / vorige plek"],[["X"],"Selecteren"],[["E"],"Negeren"],[["1","2","3","4","5"],"Interesse, Verstuurd, Gesprek, Aangenomen, Afgewezen"],[["U"],"Markeer als ongelezen"],[["N"],"Nieuwe plek"],[["V"],"Lijst / pijplijn"],[["F"],"Filters"],[["Z"],"Zoeken op het web"],[["/"],"Zoeken"],[["Esc"],"Zoeken wissen / terug"],[["?"],"Sneltoetsen"]];
   return `<div class="keys">${K.map(([ks,v])=>`<span>${ks.map(x=>`<kbd>${x}</kbd>`).join(" ")}</span><span>${v}</span>`).join("")}</div>
-    <p class="sub" style="margin-top:10px">Zoekfilters: <code>label:afstuderen</code> <code>status:gesprek</code> <code>plaats:breda</code> <code>sector:forensisch</code> <code>deadline:&lt;30d</code> <code>reistijd:&lt;60</code></p>`;
+    <p class="sub" style="margin-top:10px">Zoekbalk: <code>-senior</code> sluit een woord uit, <code>"den haag"</code> zoekt de hele woordgroep. Filters typen kan ook: <code>label:afstuderen</code> <code>bron:laboratorium.nl</code> <code>status:gesprek</code> <code>plaats:breda</code> <code>sector:forensisch</code> <code>deadline:&lt;30d</code> <code>reistijd:&lt;60</code></p>`;
 }
 
 /* ===== events ===== */
@@ -729,6 +870,8 @@ $("#icsBtn").onclick = () => { const ev = events(); ev.length ? (downloadIcs(ev,
 document.addEventListener("keydown", e => {
   if($("#dlg").open) return;
   const t = e.target;
+  const pop = document.querySelector(".flt[open]"); if(pop && e.key === "Escape"){ pop.open = false; pop.querySelector("summary").focus(); return; }
+  if(t.closest(".flt")) return;
   if(t.matches("input,textarea,select")){ if(e.key === "Escape"){ t.blur(); if(t.id === "q"){ t.value=""; ui.q=""; render(); } } return; }
   if(e.ctrlKey || e.metaKey || e.altKey) return;
   const it = get(ui.sel), k = e.key.toLowerCase();
@@ -738,6 +881,7 @@ document.addEventListener("keydown", e => {
   else if(k === "/"){ e.preventDefault(); $("#q").focus(); }
   else if(k === "n"){ e.preventDefault(); newItem(); }
   else if(k === "v"){ ui.view = ui.view === "list" ? "board" : "list"; ui.zoek = false; saveUi(); render(); }
+  else if(k === "f"){ const s = document.querySelector(".flt summary"); if(s){ e.preventDefault(); s.focus(); } }
   else if(k === "z"){ ui.zoek = true; ui.view = "list"; saveUi(); render(); }
   else if(k === "?"){ openDlg(`<div class="dlgh"><h2>Sneltoetsen</h2><button class="icon-btn" data-close><i class="ti ti-x"></i></button></div><div class="dlgb" style="padding-top:14px">${keysHtml()}</div>`); }
   else if(k === "escape"){ $("#app").classList.remove("show-detail"); }

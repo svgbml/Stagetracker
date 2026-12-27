@@ -5,6 +5,7 @@ Per bron: robots.txt lezen -> sitemap lezen -> nieuwe vacaturepagina's openen ->
 regels toepassen -> data/gevonden.json bijwerken. Er komt geen AI aan te pas.
 """
 import argparse
+import concurrent.futures
 import datetime as dt
 import gzip
 import hashlib
@@ -411,16 +412,27 @@ def main():
     oud = lees_json(a.data / "scan-gezien.json", {})
     # Andere regels? Dan mogen eerder afgewezen pagina's opnieuw beoordeeld worden.
     gezien = oud.get("links", {}) if oud.get("regels") == regels else {}
-    status = []
-    for bron in lees_json(ROOT / "scan" / "bronnen.json", {})["bronnen"]:
-        log(f"== {bron['naam']}")
+    status, sleutels = [], {sleutel(x) for x in vondsten}
+
+    def een(bron):
+        regels_log = [f"== {bron['naam']}"]
         try:
-            nieuw, bekeken, rest = scan_bron(bron, vondsten, gezien, vandaag, log)
-            vondsten.extend(nieuw)
-            status.append({"naam": bron["naam"], "ok": True, "bekeken": bekeken, "nieuw": len(nieuw), "wachtrij": rest})
+            return bron, scan_bron(bron, vondsten, gezien, vandaag, regels_log.append), None, regels_log
         except Exception as e:  # één kapotte bron mag de rest niet stoppen
-            status.append({"naam": bron["naam"], "ok": False, "fout": f"{e}"[:200]})
-        log(f"  => {json.dumps(status[-1], ensure_ascii=False)}")
+            return bron, None, e, regels_log
+
+    # Sites tegelijk, maar per site nooit meer dan één verzoek tegelijk.
+    bronnen = lees_json(ROOT / "scan" / "bronnen.json", {})["bronnen"]
+    with concurrent.futures.ThreadPoolExecutor(max_workers=8) as pool:
+        for bron, uit, fout, regels_log in list(pool.map(een, bronnen)):
+            if fout:
+                status.append({"naam": bron["naam"], "ok": False, "fout": f"{fout}"[:200]})
+            else:
+                nieuw = [x for x in uit[0] if sleutel(x) not in sleutels]
+                sleutels |= {sleutel(x) for x in nieuw}
+                vondsten.extend(nieuw)
+                status.append({"naam": bron["naam"], "ok": True, "bekeken": uit[1], "nieuw": len(nieuw), "wachtrij": uit[2]})
+            log("\n".join(regels_log) + f"\n  => {json.dumps(status[-1], ensure_ascii=False)}")
     gelukt = any(s["ok"] for s in status)
     if not a.droog:
         if gelukt:

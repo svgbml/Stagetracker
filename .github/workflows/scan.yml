@@ -9,6 +9,7 @@ permissions:
   contents: read
 concurrency:
   group: vacaturescan-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 jobs:
   proef: # bij een pull request: tests en een scan die niets opslaat
     if: github.event_name == 'pull_request'
