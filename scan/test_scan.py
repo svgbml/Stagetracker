@@ -26,7 +26,7 @@ class Regels(unittest.TestCase):
             self.assertEqual(s.beoordeel(v(titel)), (True, "", soort), titel)
 
     def test_afgewezen(self):
-        for x in [v("PhD candidate forensic DNA"), v("Data-analist laboratorium"), v("Receptionist"), v("Arts-microbioloog"),
+        for x in [v("PhD candidate forensic DNA"), v("Data-analist laboratorium"), v("Receptionist"), v("IT consultant laboratoria"), v("Arts-microbioloog"),
                   v("Analist", "mbo analist laboratorium PCR"), v("Stagiair communicatie", "hbo stage bij ons laboratorium")]:
             self.assertFalse(s.beoordeel(x)[0], x["titel"])
 

@@ -10,7 +10,7 @@
       "naam": "AcademicTransfer",
       "start": "https://www.academictransfer.com/",
       "pad": "^/nl/jobs/\\d+",
-      "max_paginas": 40
+      "max_paginas": 120
     },
     {
       "naam": "Magnet.me",

@@ -42,7 +42,7 @@ HBO = re.compile(r"\bhbo\b|\bhlo\b|\bbml\b|hbo-|hlo-|bachelor|\bbsc\b|\bhoger la
 NIET = re.compile(r"\bph\.?d\b|promovend|post-?doc|hoogleraar|professor|\barts\b|arts-|docent|manager|teamleider|"
                   r"teamlead|\bhoofd\b|klinisch chemicus|klinisch moleculair|verpleeg|vrijwillig|patiëntenraad|"
                   r"data.?anal|business|financ|functioneel|informatie.?anal|security|cyber|marketing|\bsales\b|"
-                  r"accountmanager|recruit|controller|credit|risk|\bSOC\b|software|developer", re.I)
+                  r"accountmanager|\bIT\b|consultant|engineer|inkoop|recruit|controller|credit|risk|\bSOC\b|software|developer", re.I)
 TECHNIEK = ["PCR", "qPCR", "DNA", "RNA", "NGS", "sequencing", "HPLC", "LC-MS", "GC-MS", "celkweek", "ELISA",
             "flowcytometrie", "immunohistochemie", "microscopie", "histologie", "cytologie", "toxicologie",
             "forensisch", "GMP", "ISO 15189", "ISO 17025"]
@@ -63,7 +63,9 @@ PLAATS = {
     "rotterdam": (51.92, 4.48), "schiedam": (51.92, 4.40), "vlaardingen": (51.91, 4.34), "dordrecht": (51.81, 4.67),
     "den haag": (52.08, 4.31), "'s-gravenhage": (52.08, 4.31), "the hague": (52.08, 4.31), "rijswijk": (52.04, 4.33),
     "delft": (52.01, 4.36), "gouda": (52.02, 4.71), "leiden": (52.16, 4.49), "leiderdorp": (52.16, 4.53),
-    "zoetermeer": (52.06, 4.49), "utrecht": (52.09, 5.12), "nieuwegein": (52.03, 5.08), "bilthoven": (52.13, 5.20),
+    "zoetermeer": (52.06, 4.49), "utrecht": (52.09, 5.12), "nieuwegein": (52.03, 5.08), "bunnik": (52.07, 5.20), "schiphol": (52.31, 4.76), "woerden": (52.09, 4.88),
+    "houten": (52.03, 5.17), "barneveld": (52.14, 5.58), "doetinchem": (51.97, 6.29), "uden": (51.66, 5.62),
+    "tiel": (51.89, 5.43), "gorinchem": (51.83, 4.97), "purmerend": (52.50, 4.96), "zaandam": (52.44, 4.83), "bilthoven": (52.13, 5.20),
     "zeist": (52.09, 5.23), "amersfoort": (52.16, 5.39), "hilversum": (52.22, 5.18), "amsterdam": (52.37, 4.90),
     "amstelveen": (52.30, 4.86), "hoofddorp": (52.31, 4.69), "haarlem": (52.38, 4.64), "beverwijk": (52.48, 4.66),
     "alkmaar": (52.63, 4.75), "hoorn": (52.64, 5.06), "almere": (52.37, 5.22), "lelystad": (52.52, 5.47),
@@ -402,6 +404,7 @@ def schrijf_json(pad, data):
 def main():
     ap = argparse.ArgumentParser(description=__doc__)
     ap.add_argument("--droog", action="store_true", help="niets opslaan")
+    ap.add_argument("--max", type=int, default=0, help="hooguit zoveel pagina's per bron")
     ap.add_argument("--data", type=pathlib.Path, default=ROOT / "data")
     a = ap.parse_args()
     log = lambda s: print(s, flush=True)
@@ -423,6 +426,8 @@ def main():
 
     # Sites tegelijk, maar per site nooit meer dan één verzoek tegelijk.
     bronnen = lees_json(ROOT / "scan" / "bronnen.json", {})["bronnen"]
+    for bron in bronnen if a.max else []:
+        bron["max_paginas"] = min(a.max, bron.get("max_paginas", 40))
     with concurrent.futures.ThreadPoolExecutor(max_workers=8) as pool:
         for bron, uit, fout, regels_log in list(pool.map(een, bronnen)):
             if fout:
