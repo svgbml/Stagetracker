@@ -26,7 +26,7 @@ class Regels(unittest.TestCase):
             self.assertEqual(s.beoordeel(v(titel)), (True, "", soort), titel)
 
     def test_afgewezen(self):
-        for x in [v("PhD candidate forensic DNA"), v("Data-analist laboratorium"), v("Receptionist"), v("IT consultant laboratoria"), v("Arts-microbioloog"),
+        for x in [v("PhD candidate forensic DNA"), v("Data-analist laboratorium"), v("Receptionist"), v("IT consultant laboratoria"), v("Arts-microbioloog"), v("Forensisch psychiater"), v("MBO 4 stage chemisch analist"),
                   v("Analist", "mbo analist laboratorium PCR"), v("Stagiair communicatie", "hbo stage bij ons laboratorium")]:
             self.assertFalse(s.beoordeel(x)[0], x["titel"])
 
@@ -35,6 +35,16 @@ class Regels(unittest.TestCase):
         for f in ["Medisch microbiologisch analist (HLO)", "Sectie-assistent pathologie", "Onderzoeksmedewerker DNA-profilering (HLO)",
                   "Research Technician Pluripotent Cell Culture", "Validation Specialist", "Medewerker diagnostiek en weefselverwerking"]:
             self.assertTrue(s.beoordeel(v(f))[0], f)
+
+    def test_niveau_niet_genoemd(self):
+        x = v("Chemisch Analist (PFAS)", "analist in ons laboratorium, HPLC")
+        self.assertTrue(s.beoordeel(x)[0])
+        self.assertIn("opleidingsniveau niet genoemd", s.notitie(x))
+
+    def test_dubbel(self):
+        a = {"organisatie": "Unilabs Nederland", "functie": "Analist medische microbiologie (24-36 uur, HLO)", "locatie": "Amsterdam"}
+        self.assertEqual(s.sleutel(a), s.sleutel({**a, "functie": "Analist medische microbiologie | 24-36 uur"}))
+        self.assertNotEqual(s.sleutel(a), s.sleutel({**a, "locatie": "Utrecht"}))
 
     def test_datum(self):
         for i, u in [("2027-01-05T23:59", "2027-01-05"), ("5 januari 2027", "2027-01-05"), ("5-1-2027", "2027-01-05"), ("31-2-2027", ""), ("snel", "")]:

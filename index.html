@@ -742,7 +742,7 @@ function newItem(){
 
 /* ===== inbox van de dagelijkse scan ===== */
 const keyOf = x => `${(x.organisatie||"").toLowerCase().trim()}|${(x.functie||"").toLowerCase().trim()}`;
-function known(x){ const k = keyOf(x); return db.genegeerd.includes(k) || db.items.some(i => keyOf(i) === k || (x.link && i.link === x.link)); }
+function known(x){ const k = keyOf(x); return db.genegeerd.includes(k) || db.items.some(i => (x.link && i.link === x.link) || (keyOf(i) === k && (!i.locatie || !x.locatie || norm(plaatsOf(i)) === norm(plaatsOf({locatie:String(x.locatie)}))))); }
 function ingest(list){
   let n = 0, gewijzigd = false;
   (list||[]).forEach(x => { if(!x || !x.organisatie) return;

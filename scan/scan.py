@@ -39,10 +39,12 @@ STAGE = re.compile(r"\bstages?\b|\w*stage\b|stagiair|\bintern(ship)?s?\b", re.I)
 AFSTUDEER = re.compile(r"afstudeer|graduation|\bthesis\b", re.I)
 BIJBAAN = re.compile(r"bijbaan|studentenbaan|student-assistent|werkstudent|zaterdaghulp", re.I)
 HBO = re.compile(r"\bhbo\b|\bhlo\b|\bbml\b|hbo-|hlo-|bachelor|\bbsc\b|\bhoger laboratorium", re.I)
+MBO = re.compile(r"\bmbo\b|\bmlo\b|mbo-|mlo-", re.I)
 NIET = re.compile(r"\bph\.?d\b|promovend|post-?doc|hoogleraar|professor|\barts\b|arts-|docent|manager|teamleider|"
                   r"teamlead|\bhoofd\b|klinisch chemicus|klinisch moleculair|verpleeg|vrijwillig|patiëntenraad|"
                   r"data.?anal|business|financ|functioneel|informatie.?anal|security|cyber|marketing|\bsales\b|"
-                  r"accountmanager|\bIT\b|consultant|engineer|inkoop|recruit|controller|credit|risk|\bSOC\b|software|developer", re.I)
+                  r"psychiat|psycholo|therapeut|behandelaar|\bKYC\b|supply chain|maintenance|electronics|verkeer|radiodiag|radiolog|"
+                  r"hartfunctie|hartkathet|\bMRI\b|\ban?ios\b|\bmbo\b|accountmanager|\bIT\b|consultant|engineer|inkoop|recruit|controller|credit|risk|\bSOC\b|software|developer", re.I)
 TECHNIEK = ["PCR", "qPCR", "DNA", "RNA", "NGS", "sequencing", "HPLC", "LC-MS", "GC-MS", "celkweek", "ELISA",
             "flowcytometrie", "immunohistochemie", "microscopie", "histologie", "cytologie", "toxicologie",
             "forensisch", "GMP", "ISO 15189", "ISO 17025"]
@@ -163,7 +165,8 @@ def lees_vacature(pagina, bron):
             geo = geo if 50 < geo[0] < 54 and 3 < geo[1] < 8 else None
         except (KeyError, TypeError, ValueError):
             geo = None
-        omschrijving = tekst(html.unescape(str(jp.get("description") or "")))
+        omschrijving = tekst(html.unescape(" ".join(str(jp.get(k) or "") for k in
+                             ("description", "educationRequirements", "qualifications", "experienceRequirements"))))
         return {"titel": kort(jp.get("title")), "organisatie": kort(org.get("name") if isinstance(org, dict) else org, 90),
                 "plaats": kort(plaats, 60), "geo": geo, "deadline": datum(jp.get("validThrough")),
                 "geplaatst": datum(jp.get("datePosted")), "tekst": omschrijving if len(omschrijving) > 200 else body}
@@ -187,7 +190,7 @@ def beoordeel(v):
         return False, "geen labfunctie", ""
     if len({t.lower() for t in LAB.findall(titel + " " + body)}) < (3 if stage else 2):
         return False, "te weinig labtermen", ""
-    if not HBO.search(titel + " " + body):
+    if not HBO.search(titel + " " + body) and (stage or MBO.search(titel + " " + body)):
         return False, "geen hbo-niveau genoemd", ""
     if stage or AFSTUDEER.search(titel):
         return True, "", "Afstudeerstage" if AFSTUDEER.search(titel + " " + body) else "Stage jaar 3"
@@ -202,6 +205,8 @@ def notitie(v):
     tech = [t for t in TECHNIEK if re.search(r"(?<!\w)" + re.escape(t) + r"(?!\w)", v["tekst"], re.I)][:5]
     if tech:
         delen.append("genoemd: " + ", ".join(tech))
+    if not HBO.search(v["titel"] + " " + v["tekst"]):
+        delen.append("opleidingsniveau niet genoemd")
     if v["geplaatst"]:
         delen.append("geplaatst " + v["geplaatst"])
     return "Automatisch gevonden" + (" · " + " · ".join(delen) if delen else "") + ". Controleer de eisen op de pagina."
@@ -325,7 +330,10 @@ class Site:
 
 # ---------- scan ----------
 def sleutel(x):
-    return f"{x.get('organisatie', '')}|{x.get('functie', '')}".lower().strip()
+    """Zelfde plek op twee sites herkennen: organisatie, functie zonder toevoegingen, stad."""
+    functie = re.sub(r"\(.*?\)", " ", x.get("functie", "")).split("|")[0]
+    stad = re.split(r"[(,/]", x.get("locatie", ""))[0]
+    return "|".join(re.sub(r"\W+", "", d.lower()) for d in (x.get("organisatie", ""), functie, stad))
 
 
 def scan_bron(bron, vondsten, gezien, vandaag, log):
@@ -343,9 +351,10 @@ def scan_bron(bron, vondsten, gezien, vandaag, log):
     if bron.get("slug_filter"):
         def slug_ok(u):
             s = urllib.parse.unquote(u.rstrip("/").rsplit("/", 1)[-1]).replace("-", " ")
-            return LAB.search(s) and not NIET.search(s)
+            return TITEL.search(s) and not NIET.search(s)
         kandidaten = [u for u in kandidaten if slug_ok(u)]
-    kandidaten.sort(key=lambda u: urls[u], reverse=True)
+    # Stages eerst, daarna de nieuwste.
+    kandidaten.sort(key=lambda u: (bool(STAGE.search(u.replace('-', ' '))), urls[u]), reverse=True)
     nieuw, bekeken, fouten = [], 0, 0
     for u in kandidaten[:bron.get("max_paginas", 40)]:
         try:

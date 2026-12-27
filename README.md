@@ -35,7 +35,7 @@ Lokaal openen (`index.html` dubbelklikken) werkt ook, alleen laadt de inbox dan 
 
 1. Per site in `scan/bronnen.json` leest het script eerst `robots.txt` en daarna de sitemap. Weigert een site automatische bezoekers, dan slaat de scan die site over.
 2. Nieuwe vacaturepagina's worden geopend, met minstens 2 seconden ertussen (of langer als de site dat vraagt).
-3. Vaste regels bovenin `scan/scan.py` bepalen of een functie past: een labfunctie, hbo-niveau genoemd, en geen uitgesloten functie (bijv. PhD, arts, data-analist).
+3. Vaste regels bovenin `scan/scan.py` bepalen of een functie past: een labfunctie, niet alleen mbo/mlo, en geen uitgesloten functie (bijv. PhD, arts, data-analist).
 4. Het resultaat komt in `data/gevonden.json`. Vondsten verdwijnen 30 dagen na hun deadline of nadat de pagina offline ging.
 
 De status per bron staat in de app onder *Nieuw → Laatste scan*. Direct starten: *Actions → Vacaturescan → Run workflow*. Een site toevoegen: zet naam, startadres en het pad van de vacaturepagina's (regex) in `scan/bronnen.json`.
