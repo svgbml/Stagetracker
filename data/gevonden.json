@@ -1,5 +1,5 @@
 {
-  "bijgewerkt": "2026-12-20",
+  "bijgewerkt": "2026-12-27",
   "vondsten": [
     {
       "organisatie": "MSD Animal Health",
@@ -59,19 +59,8 @@
       "deadline": "2026-11-30",
       "link": "https://laboratorium.nl/vacature/senior-analist-medische-moleculaire-microbiologie-microvida-tilburg/",
       "notities": "HLO medische microbiologie vereist, ervaring met moleculaire diagnostiek is een pré (geen eis). 32–36 uur, vast contract; geplaatst 13 nov 2026.",
-      "gevondenOp": "2026-11-15"
-    },
-    {
-      "organisatie": "Diakonessenhuis",
-      "functie": "Medisch microbiologisch analist (HLO)",
-      "soort": "Vacature (na afstuderen)",
-      "sector": "Ziekenhuislab",
-      "locatie": "Utrecht",
-      "reistijd": 75,
-      "deadline": "2026-11-22",
-      "link": "https://laboratorium.nl/vacature/medisch-microbiologisch-analist-hlo/",
-      "notities": "Afdeling Medische Microbiologie en Immunologie, 24–36 uur. Afgeronde hbo medische microbiologie vereist, labervaring bij voorkeur; reageren vóór 23 nov.",
-      "gevondenOp": "2026-11-15"
+      "gevondenOp": "2026-11-15",
+      "gesloten": "2026-12-27"
     },
     {
       "organisatie": "Pathan B.V.",
@@ -95,7 +84,8 @@
       "deadline": "2026-12-24",
       "link": "https://laboratorium.nl/vacature/research-technician-biochemistry-hlo-msc-and-phd-degrees/",
       "notities": "Eiwitexpressie/-zuivering en DNA-templatebereiding in het Mattiroli-lab, 38 uur. Open voor HLO; biochemie-ervaring is een sterk pluspunt.",
-      "gevondenOp": "2026-11-15"
+      "gevondenOp": "2026-11-15",
+      "gesloten": "2026-12-27"
     },
     {
       "organisatie": "Erasmus MC – Medische Microbiologie en Infectieziekten",
@@ -155,7 +145,8 @@
       "deadline": "2026-12-15",
       "link": "https://laboratorium.nl/vacature/analist-elementanalyse/",
       "notities": "ICP-OES-, autoanalyzer- en TOC/TNb-analyses op water- en plantmonsters voor natuuronderzoek, 24-32 uur. Milieu- in plaats van medisch lab.",
-      "gevondenOp": "2026-11-22"
+      "gevondenOp": "2026-11-22",
+      "gesloten": "2026-12-27"
     },
     {
       "organisatie": "Nederlands Forensisch Instituut (NFI)",
@@ -167,7 +158,8 @@
       "deadline": "2026-12-08",
       "link": "https://laboratorium.nl/vacature/sectie-assistent-pathologie-nfi-den-haag-ypenburg/",
       "notities": "36 uur, MBO/HBO-niveau: assisteren van de forensisch patholoog bij secties (instrumenten, röntgen/scans, organen, sporen). Schaal 9, VOG vereist; solliciteren via vacatures@nfi.nl o.v.v. 117-2026 (pagina noemt 8 én 9 december).",
-      "gevondenOp": "2026-11-29"
+      "gevondenOp": "2026-11-29",
+      "gesloten": "2026-12-27"
     },
     {
       "organisatie": "St. Antonius Ziekenhuis (Pathologie-DNA)",
@@ -191,7 +183,8 @@
       "deadline": "2027-01-25",
       "link": "https://laboratorium.nl/vacature/qc-analist-radiofarmaceutisch-analist-eindhoven/",
       "notities": "MLO/HLO, chemische en microbiologische QC (HPLC, GC, gammaspectrometrie, steriliteit) onder GMP; vraagt min. 1 jaar QC-ervaring en ploegendiensten.",
-      "gevondenOp": "2026-11-29"
+      "gevondenOp": "2026-11-29",
+      "gesloten": "2026-12-27"
     },
     {
       "organisatie": "Diagnostiek voor U",
@@ -203,7 +196,8 @@
       "deadline": "2026-12-31",
       "link": "https://laboratorium.nl/vacature/bijbaan-medewerker-laboratorium-eindhoven-12-15-uur/",
       "notities": "Pre-analyse van bloedmonsters (centrifugeren, serum/plasma pipetteren, aliquoteren), min. 4 ochtenden per week ca. 07:30-10:30. Geplaatst 4 dec; solliciteren via diagnostiekvooru.easycruit.com.",
-      "gevondenOp": "2026-12-06"
+      "gevondenOp": "2026-12-06",
+      "gesloten": "2026-12-27"
     },
     {
       "organisatie": "Franciscus Gasthuis & Vlietland",
@@ -227,7 +221,8 @@
       "deadline": "2026-12-22",
       "link": "https://laboratorium.nl/vacature/analist-medische-microbiologie-hilversum/",
       "notities": "Bacteriologie/parasitologie, serologie of moleculaire diagnostiek, 32-36 uur, tijdelijk min. 1 jaar, met diensten. HLO medische microbiologie vereist; bijna-afgestudeerden mogen solliciteren (pagina noemt ook 23-12 als sluitdatum).",
-      "gevondenOp": "2026-12-06"
+      "gevondenOp": "2026-12-06",
+      "gesloten": "2026-12-27"
     },
     {
       "organisatie": "Nederlands Forensisch Instituut (NFI)",
@@ -263,7 +258,8 @@
       "deadline": "2026-12-31",
       "link": "https://laboratorium.nl/vacature/medisch-analist-kchl-mlo-hlo/",
       "notities": "Klinisch-chemisch/hematologisch lab: monsters voorbereiden, analyseren en rapporteren. 32-36 uur met onregelmatige diensten, FWG 45, jaarcontract.",
-      "gevondenOp": "2026-12-13"
+      "gevondenOp": "2026-12-13",
+      "gesloten": "2026-12-27"
     },
     {
       "organisatie": "Nederlands Herseninstituut – Nederlandse Hersenbank",
@@ -275,7 +271,8 @@
       "deadline": "2026-12-19",
       "link": "https://laboratorium.nl/vacature/medewerker-diagnostiek-en-weefselverwerking-nederlandse-hersenbank/",
       "notities": "Hersenweefsel verwerken voor histologie (inbedden, snijden, kleuren) en hersenobducties coördineren, incl. nacht/weekenddiensten. 38 uur, schaal 7; sluit eerder bij geschikte kandidaat.",
-      "gevondenOp": "2026-12-13"
+      "gevondenOp": "2026-12-13",
+      "gesloten": "2026-12-27"
     },
     {
       "organisatie": "Universiteit van Amsterdam – Swammerdam Institute",
@@ -420,6 +417,390 @@
       "link": "https://www.werkenbijavl.nl/vakgebieden/stages-studenten-vrijwilligers/",
       "notities": "Stageplekken voor 3e/4e-jaars HLO in klinische chemie (AKL) en pathologie, incl. enkele afstudeerplekken moleculaire biologie. Open sollicitatie met cv en motivatie naar recruitment@nki.nl.",
       "gevondenOp": "2026-12-20"
+    },
+    {
+      "organisatie": "Essange Reagents",
+      "functie": "(Senior) Biochemical Technician",
+      "soort": "Vacature (na afstuderen)",
+      "sector": "Overig",
+      "locatie": "Amsterdam",
+      "reistijd": 110,
+      "deadline": "2027-01-31",
+      "link": "https://laboratorium.nl/vacature/senior-biochemical-technician-essange-reagents-amsterdam/",
+      "notities": "Automatisch gevonden · geplaatst 2026-12-23. Controleer de eisen op de pagina.",
+      "gevondenOp": "2026-12-27",
+      "bron": "Laboratorium.nl"
+    },
+    {
+      "organisatie": "Isala",
+      "functie": "Medisch microbiologisch analist | Zwolle",
+      "soort": "Vacature (na afstuderen)",
+      "sector": "Overig",
+      "locatie": "Zwolle",
+      "reistijd": 140,
+      "deadline": "2027-01-11",
+      "link": "https://laboratorium.nl/vacature/medisch-microbiologisch-analist-zwolle/",
+      "notities": "Automatisch gevonden · 32–36 uur · genoemd: ISO 15189 · geplaatst 2026-12-23. Controleer de eisen op de pagina.",
+      "gevondenOp": "2026-12-27",
+      "bron": "Laboratorium.nl"
+    },
+    {
+      "organisatie": "Amsterdam UMC, locatie VUmc",
+      "functie": "Analist bloedtransfusie | klinische chemie",
+      "soort": "Vacature (na afstuderen)",
+      "sector": "Ziekenhuislab",
+      "locatie": "Amsterdam",
+      "reistijd": 110,
+      "deadline": "2027-01-03",
+      "link": "https://laboratorium.nl/vacature/analist-bloedtransfusie-klinische-chemie/",
+      "notities": "Automatisch gevonden · 24–36 uur · geplaatst 2026-12-22. Controleer de eisen op de pagina.",
+      "gevondenOp": "2026-12-27",
+      "bron": "Laboratorium.nl"
+    },
+    {
+      "organisatie": "Royal GD",
+      "functie": "Moleculair Biologisch Analist bij Royal GD | 32-40 uur",
+      "soort": "Vacature (na afstuderen)",
+      "sector": "Overig",
+      "locatie": "Deventer",
+      "reistijd": 125,
+      "deadline": "2027-01-03",
+      "link": "https://laboratorium.nl/vacature/moleculair-biologisch-analist-bij-royal-gd-32-40-uur/",
+      "notities": "Automatisch gevonden · 32–40 uur · genoemd: PCR, qPCR, NGS, histologie · geplaatst 2026-12-21. Controleer de eisen op de pagina.",
+      "gevondenOp": "2026-12-27",
+      "bron": "Laboratorium.nl"
+    },
+    {
+      "organisatie": "Technische Universiteit Delft (TU Delft)",
+      "functie": "Research Technician Electrochemistry (Electrochemical Methods & Setup Design)",
+      "soort": "Vacature (na afstuderen)",
+      "sector": "Universiteit",
+      "locatie": "Delft",
+      "reistijd": 90,
+      "deadline": "2027-01-18",
+      "link": "https://laboratorium.nl/vacature/research-technician-electrochemistry-electrochemical-methods-setup-design/",
+      "notities": "Automatisch gevonden · geplaatst 2026-12-11. Controleer de eisen op de pagina.",
+      "gevondenOp": "2026-12-27",
+      "bron": "Laboratorium.nl"
+    },
+    {
+      "organisatie": "Oxford Global Resources",
+      "functie": "Analisten & laboranten (MLO/HLO)",
+      "soort": "Vacature (na afstuderen)",
+      "sector": "Overig",
+      "locatie": "Schiphol",
+      "reistijd": 105,
+      "deadline": "2027-01-05",
+      "link": "https://laboratorium.nl/vacature/analisten-laboranten-mlo-hlo/",
+      "notities": "Automatisch gevonden · geplaatst 2026-11-05. Controleer de eisen op de pagina.",
+      "gevondenOp": "2026-12-27",
+      "bron": "Laboratorium.nl"
+    },
+    {
+      "organisatie": "GenDx",
+      "functie": "Technician Laboratory Equipment | MLO/HLO",
+      "soort": "Vacature (na afstuderen)",
+      "sector": "Overig",
+      "locatie": "Utrecht",
+      "reistijd": 80,
+      "deadline": "2027-01-02",
+      "link": "https://laboratorium.nl/vacature/technician-laboratory-equipment-mlo-hlo/",
+      "notities": "Automatisch gevonden · geplaatst 2026-11-02. Controleer de eisen op de pagina.",
+      "gevondenOp": "2026-12-27",
+      "bron": "Laboratorium.nl"
+    },
+    {
+      "organisatie": "Universiteit van Amsterdam (UvA)",
+      "functie": "Analist Developmental, Stem Cell and Cancer Biology",
+      "soort": "Vacature (na afstuderen)",
+      "sector": "Universiteit",
+      "locatie": "Amsterdam",
+      "reistijd": 110,
+      "deadline": "2027-01-03",
+      "link": "https://www.academictransfer.com/nl/jobs/365841/analist-developmental-stem-cell-and-cancer-biology/",
+      "notities": "Automatisch gevonden · 38 uur · geplaatst 2026-11-24. Controleer de eisen op de pagina.",
+      "gevondenOp": "2026-12-27",
+      "bron": "AcademicTransfer"
+    },
+    {
+      "organisatie": "Wageningen University & Research",
+      "functie": "Analist Vis en schelpdierziekten (HBO)",
+      "soort": "Vacature (na afstuderen)",
+      "sector": "Universiteit",
+      "locatie": "Lelystad",
+      "reistijd": 125,
+      "deadline": "2027-01-04",
+      "link": "https://www.academictransfer.com/nl/jobs/365888/analist-vis-en-schelpdierziekten-hbo/",
+      "notities": "Automatisch gevonden · genoemd: PCR · geplaatst 2026-11-26. Controleer de eisen op de pagina.",
+      "gevondenOp": "2026-12-27",
+      "bron": "AcademicTransfer"
+    },
+    {
+      "organisatie": "Eurofins Scientific - Nederland",
+      "functie": "Hbo Stage Chemisch Analist Metalen",
+      "soort": "Stage jaar 3",
+      "sector": "Industrie / farma",
+      "locatie": "Amersfoort",
+      "reistijd": 90,
+      "deadline": "2027-02-01",
+      "link": "https://magnet.me/nl-NL/vacature/1132775/hbo-stage-chemisch-analist-metalen",
+      "notities": "Automatisch gevonden · geplaatst 2026-12-18. Controleer de eisen op de pagina.",
+      "gevondenOp": "2026-12-27",
+      "bron": "Magnet.me"
+    },
+    {
+      "organisatie": "IMCD Group B.V.",
+      "functie": "Stagiair(e) Applicatie Laboratorium - Beauty & Personal Care",
+      "soort": "Stage jaar 3",
+      "sector": "Industrie / farma",
+      "locatie": "Amsterdam",
+      "reistijd": 110,
+      "deadline": "",
+      "link": "https://magnet.me/nl-NL/vacature/1125094/stagiair-e--applicatie-laboratorium---beauty---personal-care",
+      "notities": "Automatisch gevonden · geplaatst 2026-12-09. Controleer de eisen op de pagina.",
+      "gevondenOp": "2026-12-27",
+      "bron": "Magnet.me"
+    },
+    {
+      "organisatie": "Eurofins Scientific - Nederland",
+      "functie": "Laboratorium stage bij Eurofins!",
+      "soort": "Afstudeerstage",
+      "sector": "Industrie / farma",
+      "locatie": "Utrecht",
+      "reistijd": 80,
+      "deadline": "",
+      "link": "https://magnet.me/nl-NL/vacature/1115173/laboratorium-stage-bij-eurofins-",
+      "notities": "Automatisch gevonden · geplaatst 2026-11-25. Controleer de eisen op de pagina.",
+      "gevondenOp": "2026-12-27",
+      "bron": "Magnet.me"
+    },
+    {
+      "organisatie": "Eurofins Scientific - Nederland",
+      "functie": "HLO Stagiair(e) Chemie",
+      "soort": "Stage jaar 3",
+      "sector": "Industrie / farma",
+      "locatie": "Amersfoort",
+      "reistijd": 90,
+      "deadline": "2027-02-01",
+      "link": "https://magnet.me/nl-NL/vacature/1099276/hlo-stagiair-e--chemie",
+      "notities": "Automatisch gevonden · genoemd: GC-MS · geplaatst 2026-10-22. Controleer de eisen op de pagina.",
+      "gevondenOp": "2026-12-27",
+      "bron": "Magnet.me"
+    },
+    {
+      "organisatie": "Eurofins Scientific - Nederland",
+      "functie": "Chemisch Analist (Metalen)",
+      "soort": "Vacature (na afstuderen)",
+      "sector": "Industrie / farma",
+      "locatie": "Barneveld",
+      "reistijd": 95,
+      "deadline": "",
+      "link": "https://magnet.me/nl-NL/vacature/940194/chemisch-analist--metalen-",
+      "notities": "Automatisch gevonden · 32 uur · geplaatst 2026-12-25. Controleer de eisen op de pagina.",
+      "gevondenOp": "2026-12-27",
+      "bron": "Magnet.me"
+    },
+    {
+      "organisatie": "Eurofins Scientific - Nederland",
+      "functie": "Klinisch Chemisch Analist",
+      "soort": "Vacature (na afstuderen)",
+      "sector": "Industrie / farma",
+      "locatie": "Leiderdorp",
+      "reistijd": 95,
+      "deadline": "",
+      "link": "https://magnet.me/nl-NL/vacature/978689/klinisch-chemisch-analist",
+      "notities": "Automatisch gevonden · geplaatst 2026-12-25. Controleer de eisen op de pagina.",
+      "gevondenOp": "2026-12-27",
+      "bron": "Magnet.me"
+    },
+    {
+      "organisatie": "Eurofins Scientific - Nederland",
+      "functie": "Chemical Analyst – Raw Material Testing",
+      "soort": "Vacature (na afstuderen)",
+      "sector": "Industrie / farma",
+      "locatie": "Leiden",
+      "reistijd": 100,
+      "deadline": "",
+      "link": "https://magnet.me/nl-NL/vacature/1051206/chemical-analyst--raw-material-testing",
+      "notities": "Automatisch gevonden · genoemd: GMP · geplaatst 2026-12-23. Controleer de eisen op de pagina.",
+      "gevondenOp": "2026-12-27",
+      "bron": "Magnet.me"
+    },
+    {
+      "organisatie": "Eurofins Scientific - Nederland",
+      "functie": "Chemisch Analist - Raw Material Testing",
+      "soort": "Vacature (na afstuderen)",
+      "sector": "Industrie / farma",
+      "locatie": "Leiden",
+      "reistijd": 100,
+      "deadline": "",
+      "link": "https://magnet.me/nl-NL/vacature/1051207/chemisch-analist---raw-material-testing",
+      "notities": "Automatisch gevonden · genoemd: GMP · geplaatst 2026-12-23. Controleer de eisen op de pagina.",
+      "gevondenOp": "2026-12-27",
+      "bron": "Magnet.me"
+    },
+    {
+      "organisatie": "Eurofins Scientific - Nederland",
+      "functie": "Senior Analist QC - ELISA",
+      "soort": "Vacature (na afstuderen)",
+      "sector": "Industrie / farma",
+      "locatie": "Boxmeer",
+      "reistijd": 80,
+      "deadline": "",
+      "link": "https://magnet.me/nl-NL/vacature/1134637/senior-analist-qc---elisa",
+      "notities": "Automatisch gevonden · genoemd: ELISA, GMP · geplaatst 2026-12-23. Controleer de eisen op de pagina.",
+      "gevondenOp": "2026-12-27",
+      "bron": "Magnet.me"
+    },
+    {
+      "organisatie": "Eurofins Scientific - Nederland",
+      "functie": "Productiemedewerker/Laboratoriumhulp (voorbehandeling)",
+      "soort": "Vacature (na afstuderen)",
+      "sector": "Industrie / farma",
+      "locatie": "Duivendrecht",
+      "reistijd": "",
+      "deadline": "",
+      "link": "https://magnet.me/nl-NL/vacature/1134634/productiemedewerker-laboratoriumhulp--voorbehandeling-",
+      "notities": "Automatisch gevonden · 5 uur · opleidingsniveau niet genoemd · geplaatst 2026-12-23. Controleer de eisen op de pagina.",
+      "gevondenOp": "2026-12-27",
+      "bron": "Magnet.me"
+    },
+    {
+      "organisatie": "SGS",
+      "functie": "Chemisch Analist Food",
+      "soort": "Vacature (na afstuderen)",
+      "sector": "Overig",
+      "locatie": "Spijkenisse",
+      "reistijd": "",
+      "deadline": "2027-12-01",
+      "link": "https://magnet.me/nl-NL/vacature/1134274/chemisch-analist-food",
+      "notities": "Automatisch gevonden · 40 uur · genoemd: LC-MS, GC-MS, ISO 17025 · geplaatst 2026-12-22. Controleer de eisen op de pagina.",
+      "gevondenOp": "2026-12-27",
+      "bron": "Magnet.me"
+    },
+    {
+      "organisatie": "Erasmus MC",
+      "functie": "Kwaliteitsadviseur Klinische Chemie en Diagnostisch Kernlaboratorium",
+      "soort": "Vacature (na afstuderen)",
+      "sector": "Ziekenhuislab",
+      "locatie": "Rotterdam",
+      "reistijd": 80,
+      "deadline": "2027-01-06",
+      "link": "https://magnet.me/nl-NL/vacature/1133387/kwaliteitsadviseur-klinische-chemie-en-diagnostisch-kernlaboratorium",
+      "notities": "Automatisch gevonden · 32–36 uur · genoemd: ISO 15189 · geplaatst 2026-12-20. Controleer de eisen op de pagina.",
+      "gevondenOp": "2026-12-27",
+      "bron": "Magnet.me"
+    },
+    {
+      "organisatie": "Deloitte",
+      "functie": "Analyst Forensic Discovery",
+      "soort": "Vacature (na afstuderen)",
+      "sector": "Forensisch",
+      "locatie": "Amsterdam",
+      "reistijd": 110,
+      "deadline": "",
+      "link": "https://magnet.me/nl-NL/vacature/1133291/analyst-forensic-discovery",
+      "notities": "Automatisch gevonden · 32 uur · genoemd: forensisch · geplaatst 2026-12-20. Controleer de eisen op de pagina.",
+      "gevondenOp": "2026-12-27",
+      "bron": "Magnet.me"
+    },
+    {
+      "organisatie": "Dienst Justitiële Inrichtingen",
+      "functie": "Coördinator indicatiestelling forensische zorg (IFZ)",
+      "soort": "Vacature (na afstuderen)",
+      "sector": "Forensisch",
+      "locatie": "Den Haag",
+      "reistijd": 100,
+      "deadline": "2027-01-10",
+      "link": "https://magnet.me/nl-NL/vacature/1132720/coordinator-indicatiestelling-forensische-zorg--ifz-",
+      "notities": "Automatisch gevonden · 36 uur · genoemd: forensisch · geplaatst 2026-12-18. Controleer de eisen op de pagina.",
+      "gevondenOp": "2026-12-27",
+      "bron": "Magnet.me"
+    },
+    {
+      "organisatie": "ASML",
+      "functie": "Team Lead Process Technicians (2-shifts)",
+      "soort": "Vacature (na afstuderen)",
+      "sector": "Overig",
+      "locatie": "Veldhoven",
+      "reistijd": 45,
+      "deadline": "",
+      "link": "https://magnet.me/nl-NL/vacature/1132503/team-lead-process-technicians--2-shifts-",
+      "notities": "Automatisch gevonden · geplaatst 2026-12-17. Controleer de eisen op de pagina.",
+      "gevondenOp": "2026-12-27",
+      "bron": "Magnet.me"
+    },
+    {
+      "organisatie": "Eurofins Scientific - Nederland",
+      "functie": "Bijbaan Monstervoorbehandeling Laboratorium",
+      "soort": "Bijbaan",
+      "sector": "Industrie / farma",
+      "locatie": "Heerenveen",
+      "reistijd": 165,
+      "deadline": "",
+      "link": "https://magnet.me/nl-NL/vacature/1132235/bijbaan-monstervoorbehandeling-laboratorium",
+      "notities": "Automatisch gevonden · opleidingsniveau niet genoemd · geplaatst 2026-12-17. Controleer de eisen op de pagina.",
+      "gevondenOp": "2026-12-27",
+      "bron": "Magnet.me"
+    },
+    {
+      "organisatie": "IDEXX",
+      "functie": "Senior Supervisor Lab Customer Support",
+      "soort": "Vacature (na afstuderen)",
+      "sector": "Overig",
+      "locatie": "Hoofddorp",
+      "reistijd": 110,
+      "deadline": "",
+      "link": "https://magnet.me/nl-NL/vacature/1132187/senior-supervisor-lab-customer-support",
+      "notities": "Automatisch gevonden · geplaatst 2026-12-17. Controleer de eisen op de pagina.",
+      "gevondenOp": "2026-12-27",
+      "bron": "Magnet.me"
+    },
+    {
+      "organisatie": "Rijksinstituut voor Volksgezondheid en Milieu (RIVM)",
+      "functie": "Onderzoeker toxicologie & Safe and Sustainable by Design",
+      "soort": "Vacature (na afstuderen)",
+      "sector": "Overheid",
+      "locatie": "Bilthoven",
+      "reistijd": 85,
+      "deadline": "2027-01-11",
+      "link": "https://magnet.me/nl-NL/vacature/1132107/onderzoeker-toxicologie---safe-and-sustainable-by-design",
+      "notities": "Automatisch gevonden · 32–36 uur · genoemd: toxicologie · opleidingsniveau niet genoemd · geplaatst 2026-12-17. Controleer de eisen op de pagina.",
+      "gevondenOp": "2026-12-27",
+      "bron": "Magnet.me"
     }
-  ]
+  ],
+  "scan": {
+    "laatst": "2026-12-27T12:21:54+00:00",
+    "bronnen": [
+      {
+        "naam": "Laboratorium.nl",
+        "ok": true,
+        "bekeken": 16,
+        "nieuw": 7,
+        "wachtrij": 0
+      },
+      {
+        "naam": "AcademicTransfer",
+        "ok": true,
+        "bekeken": 120,
+        "nieuw": 2,
+        "wachtrij": 347
+      },
+      {
+        "naam": "Magnet.me",
+        "ok": true,
+        "bekeken": 60,
+        "nieuw": 18,
+        "wachtrij": 235
+      },
+      {
+        "naam": "Antoni van Leeuwenhoek",
+        "ok": true,
+        "bekeken": 30,
+        "nieuw": 0,
+        "wachtrij": 16
+      }
+    ]
+  }
 }
