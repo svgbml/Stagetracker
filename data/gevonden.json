@@ -768,38 +768,242 @@
       "notities": "Automatisch gevonden · 32–36 uur · genoemd: toxicologie · opleidingsniveau niet genoemd · geplaatst 2026-12-17. Controleer de eisen op de pagina.",
       "gevondenOp": "2026-12-27",
       "bron": "Magnet.me"
+    },
+    {
+      "organisatie": "Delft University of Technology",
+      "functie": "Research Technician Electrochemistry (Electrochemical Methods & Setup Design)",
+      "soort": "Vacature (na afstuderen)",
+      "sector": "Universiteit",
+      "locatie": "Delft",
+      "reistijd": 90,
+      "deadline": "2027-01-18",
+      "link": "https://magnet.me/nl-NL/vacature/1131681/research-technician-electrochemistry--electrochemical-methods---setup-design-",
+      "notities": "Automatisch gevonden · geplaatst 2026-12-16. Controleer de eisen op de pagina.",
+      "gevondenOp": "2026-12-27",
+      "bron": "Magnet.me"
+    },
+    {
+      "organisatie": "Delft University of Technology",
+      "functie": "Research Technician Analytical Chemistry and Characterization Methods",
+      "soort": "Vacature (na afstuderen)",
+      "sector": "Universiteit",
+      "locatie": "Delft",
+      "reistijd": 90,
+      "deadline": "2027-01-18",
+      "link": "https://magnet.me/nl-NL/vacature/1131666/research-technician-analytical-chemistry-and-characterization-methods",
+      "notities": "Automatisch gevonden · genoemd: HPLC, LC-MS, GC-MS · geplaatst 2026-12-16. Controleer de eisen op de pagina.",
+      "gevondenOp": "2026-12-27",
+      "bron": "Magnet.me"
+    },
+    {
+      "organisatie": "Brink Groep BV",
+      "functie": "Adviseur Laboratorium -huisvesting (32-40 uur)",
+      "soort": "Vacature (na afstuderen)",
+      "sector": "Industrie / farma",
+      "locatie": "Eindhoven",
+      "reistijd": 50,
+      "deadline": "",
+      "link": "https://magnet.me/nl-NL/vacature/1131509/adviseur-laboratorium--huisvesting--32-40-uur-",
+      "notities": "Automatisch gevonden · 32–40 uur · geplaatst 2026-12-16. Controleer de eisen op de pagina.",
+      "gevondenOp": "2026-12-27",
+      "bron": "Magnet.me"
+    },
+    {
+      "organisatie": "Brink Groep BV",
+      "functie": "Adviseur Laboratorium -huisvesting (32-40 uur)",
+      "soort": "Vacature (na afstuderen)",
+      "sector": "Industrie / farma",
+      "locatie": "Rotterdam",
+      "reistijd": 80,
+      "deadline": "",
+      "link": "https://magnet.me/nl-NL/vacature/1131510/adviseur-laboratorium--huisvesting--32-40-uur-",
+      "notities": "Automatisch gevonden · 32–40 uur · geplaatst 2026-12-16. Controleer de eisen op de pagina.",
+      "gevondenOp": "2026-12-27",
+      "bron": "Magnet.me"
+    },
+    {
+      "organisatie": "Vrije Universiteit Amsterdam",
+      "functie": "HLO-analist Spierlab",
+      "soort": "Vacature (na afstuderen)",
+      "sector": "Universiteit",
+      "locatie": "Amsterdam",
+      "reistijd": 110,
+      "deadline": "2027-01-21",
+      "link": "https://magnet.me/nl-NL/vacature/1130821/hlo-analist-spierlab",
+      "notities": "Automatisch gevonden · genoemd: qPCR, celkweek, ELISA, microscopie · geplaatst 2026-12-15. Controleer de eisen op de pagina.",
+      "gevondenOp": "2026-12-27",
+      "bron": "Magnet.me"
+    },
+    {
+      "organisatie": "SGS",
+      "functie": "Chemisch Analist",
+      "soort": "Vacature (na afstuderen)",
+      "sector": "Overig",
+      "locatie": "Farmsum",
+      "reistijd": "",
+      "deadline": "2027-11-30",
+      "link": "https://magnet.me/nl-NL/vacature/1130786/chemisch-analist",
+      "notities": "Automatisch gevonden · 40 uur · genoemd: HPLC, GC-MS · geplaatst 2026-12-15. Controleer de eisen op de pagina.",
+      "gevondenOp": "2026-12-27",
+      "bron": "Magnet.me"
+    },
+    {
+      "organisatie": "Eurofins Scientific - Nederland",
+      "functie": "Productiemedewerker Laboratorium (Homogenisatie)",
+      "soort": "Vacature (na afstuderen)",
+      "sector": "Industrie / farma",
+      "locatie": "Heerenveen",
+      "reistijd": 165,
+      "deadline": "",
+      "link": "https://magnet.me/nl-NL/vacature/1130445/productiemedewerker-laboratorium--homogenisatie-",
+      "notities": "Automatisch gevonden · opleidingsniveau niet genoemd · geplaatst 2026-12-15. Controleer de eisen op de pagina.",
+      "gevondenOp": "2026-12-27",
+      "bron": "Magnet.me"
+    },
+    {
+      "organisatie": "Eurofins Scientific - Nederland",
+      "functie": "Senior analist metalen",
+      "soort": "Vacature (na afstuderen)",
+      "sector": "Industrie / farma",
+      "locatie": "Amersfoort",
+      "reistijd": 90,
+      "deadline": "",
+      "link": "https://magnet.me/nl-NL/vacature/1128773/senior-analist-metalen",
+      "notities": "Automatisch gevonden · 32 uur · geplaatst 2026-12-11. Controleer de eisen op de pagina.",
+      "gevondenOp": "2026-12-27",
+      "bron": "Magnet.me"
+    },
+    {
+      "organisatie": "HagaZiekenhuis",
+      "functie": "Holteranalist/ praktijkbegeleider",
+      "soort": "Vacature (na afstuderen)",
+      "sector": "Ziekenhuislab",
+      "locatie": "Zoetermeer",
+      "reistijd": 90,
+      "deadline": "",
+      "link": "https://magnet.me/nl-NL/vacature/1047222/holteranalist--praktijkbegeleider",
+      "notities": "Automatisch gevonden · 36 uur · geplaatst 2026-12-11. Controleer de eisen op de pagina.",
+      "gevondenOp": "2026-12-27",
+      "bron": "Magnet.me"
+    },
+    {
+      "organisatie": "HagaZiekenhuis",
+      "functie": "Holteranalist/ praktijkbegeleider",
+      "soort": "Vacature (na afstuderen)",
+      "sector": "Ziekenhuislab",
+      "locatie": "Den Haag",
+      "reistijd": 100,
+      "deadline": "",
+      "link": "https://magnet.me/nl-NL/vacature/1047223/holteranalist--praktijkbegeleider",
+      "notities": "Automatisch gevonden · 36 uur · geplaatst 2026-12-11. Controleer de eisen op de pagina.",
+      "gevondenOp": "2026-12-27",
+      "bron": "Magnet.me"
+    },
+    {
+      "organisatie": "Danone",
+      "functie": "Quality and Food Safety Applied Microbiology Director",
+      "soort": "Vacature (na afstuderen)",
+      "sector": "Overig",
+      "locatie": "Hoofddorp",
+      "reistijd": 110,
+      "deadline": "",
+      "link": "https://magnet.me/nl-NL/vacature/1081283/quality-and-food-safety-applied-microbiology-director",
+      "notities": "Automatisch gevonden · opleidingsniveau niet genoemd · geplaatst 2026-12-10. Controleer de eisen op de pagina.",
+      "gevondenOp": "2026-12-27",
+      "bron": "Magnet.me"
+    },
+    {
+      "organisatie": "NETICS - The Sediment Engineers -",
+      "functie": "TECHNISCH LABORANT",
+      "soort": "Vacature (na afstuderen)",
+      "sector": "Overig",
+      "locatie": "Kinderdijk",
+      "reistijd": "",
+      "deadline": "",
+      "link": "https://magnet.me/nl-NL/vacature/1125902/technisch-laborant",
+      "notities": "Automatisch gevonden · geplaatst 2026-12-09. Controleer de eisen op de pagina.",
+      "gevondenOp": "2026-12-27",
+      "bron": "Magnet.me"
+    },
+    {
+      "organisatie": "MSD",
+      "functie": "Senior Technician Quality Control Operations (QCO)",
+      "soort": "Vacature (na afstuderen)",
+      "sector": "Industrie / farma",
+      "locatie": "Boxmeer",
+      "reistijd": 80,
+      "deadline": "2027-01-19",
+      "link": "https://magnet.me/nl-NL/vacature/1124180/senior-technician-quality-control-operations--qco-",
+      "notities": "Automatisch gevonden · genoemd: GMP · geplaatst 2026-12-08. Controleer de eisen op de pagina.",
+      "gevondenOp": "2026-12-27",
+      "bron": "Magnet.me"
+    },
+    {
+      "organisatie": "MSD",
+      "functie": "Lab Specialist - Quality Control",
+      "soort": "Vacature (na afstuderen)",
+      "sector": "Industrie / farma",
+      "locatie": "Boxmeer",
+      "reistijd": 80,
+      "deadline": "2027-01-06",
+      "link": "https://magnet.me/nl-NL/vacature/1124174/lab-specialist---quality-control",
+      "notities": "Automatisch gevonden · genoemd: GMP · geplaatst 2026-12-08. Controleer de eisen op de pagina.",
+      "gevondenOp": "2026-12-27",
+      "bron": "Magnet.me"
+    },
+    {
+      "organisatie": "MSD",
+      "functie": "Animal Technician Specialist – Biotechnicus",
+      "soort": "Vacature (na afstuderen)",
+      "sector": "Industrie / farma",
+      "locatie": "Boxmeer",
+      "reistijd": 80,
+      "deadline": "2026-12-28",
+      "link": "https://magnet.me/nl-NL/vacature/1124167/animal-technician-specialist--biotechnicus",
+      "notities": "Automatisch gevonden · geplaatst 2026-12-08. Controleer de eisen op de pagina.",
+      "gevondenOp": "2026-12-27",
+      "bron": "Magnet.me"
+    },
+    {
+      "organisatie": "Antoni van Leeuwenhoek (AVL-NKI)",
+      "functie": "Laboratoriumspecialist Klinische Genetica (LSKG)",
+      "soort": "Vacature (na afstuderen)",
+      "sector": "Ziekenhuislab",
+      "locatie": "Amsterdam",
+      "reistijd": 110,
+      "deadline": "",
+      "link": "https://www.werkenbijavl.nl/vacatures/laboratoriumspecialist-klinische-genetica-lskg/",
+      "notities": "Automatisch gevonden · 18–36 uur · genoemd: NGS · opleidingsniveau niet genoemd. Controleer de eisen op de pagina.",
+      "gevondenOp": "2026-12-27",
+      "bron": "Antoni van Leeuwenhoek"
     }
   ],
   "scan": {
-    "laatst": "2026-12-27T12:21:54+00:00",
+    "laatst": "2026-12-27T13:03:49+00:00",
     "bronnen": [
       {
         "naam": "Laboratorium.nl",
-        "ok": true,
-        "bekeken": 16,
-        "nieuw": 7,
-        "wachtrij": 0
+        "ok": false,
+        "fout": "<urlopen error [Errno 101] Network is unreachable>"
       },
       {
         "naam": "AcademicTransfer",
-        "ok": true,
-        "bekeken": 120,
-        "nieuw": 2,
-        "wachtrij": 347
+        "ok": false,
+        "fout": "<urlopen error [Errno 101] Network is unreachable>"
       },
       {
         "naam": "Magnet.me",
         "ok": true,
         "bekeken": 60,
-        "nieuw": 18,
-        "wachtrij": 235
+        "nieuw": 15,
+        "wachtrij": 175
       },
       {
         "naam": "Antoni van Leeuwenhoek",
         "ok": true,
-        "bekeken": 30,
-        "nieuw": 0,
-        "wachtrij": 16
+        "bekeken": 16,
+        "nieuw": 1,
+        "wachtrij": 0
       }
     ]
   }
