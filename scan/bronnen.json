@@ -1,0 +1,31 @@
+{
+  "bronnen": [
+    {
+      "naam": "Laboratorium.nl",
+      "start": "https://laboratorium.nl/",
+      "pad": "^/vacature/[^/]+/?$",
+      "max_paginas": 60
+    },
+    {
+      "naam": "AcademicTransfer",
+      "start": "https://www.academictransfer.com/",
+      "pad": "^/nl/jobs/\\d+",
+      "max_paginas": 120
+    },
+    {
+      "naam": "Magnet.me",
+      "start": "https://magnet.me/",
+      "pad": "^/nl-NL/vacature/\\d+/",
+      "slug_filter": true,
+      "max_paginas": 60
+    },
+    {
+      "naam": "Antoni van Leeuwenhoek",
+      "start": "https://www.werkenbijavl.nl/",
+      "pad": "^/vacatures/[^/]+/?$",
+      "organisatie": "Antoni van Leeuwenhoek (AVL-NKI)",
+      "plaats": "Amsterdam",
+      "max_paginas": 30
+    }
+  ]
+}

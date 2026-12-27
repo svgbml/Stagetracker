@@ -2,7 +2,7 @@
 
 **[Open de app → svgbml.github.io/Stagetracker](https://svgbml.github.io/Stagetracker/)**
 
-Persoonlijke tracker voor stageplekken (jaar 3 + afstudeerstage), bijbanen en vacatures in forensische en biomedische labs. Statische web-app: één `index.html`, geen server of build nodig.
+Persoonlijke tracker voor stageplekken (jaar 3 + afstudeerstage), bijbanen en vacatures in forensische en biomedische labs. Statische web-app: één `index.html`, geen server of build nodig. Een dagelijkse scan op GitHub vult de lijst aan.
 
 ## Functies
 Indeling als een mailprogramma: mappen links, lijst in het midden, leesvenster rechts.
@@ -13,9 +13,11 @@ Indeling als een mailprogramma: mappen links, lijst in het midden, leesvenster r
 - **Lijst of pijplijn**: compacte lijst (triage) of kolommen Interesse → Verstuurd → Gesprek → Resultaat (slepen).
 - **Leesvenster**: alle gegevens direct bewerkbaar, contactpersoon, cv-/briefversie, notities en tijdlijn.
 - **Volgende actie** per plek met datum, *Gedaan* en *+3 dagen*. Smart-mappen *Te laat* en *Deze week*. Bij *Verstuurd* komt automatisch een follow-up over 10 dagen.
-- **Zoeken met filters**: `label:afstuderen status:gesprek plaats:breda sector:forensisch deadline:<30d reistijd:<60`.
+- **Filterbalk** (`F`): soort, sector, plaats, reistijd, deadline, toegevoegd en bron, met aantallen per keuze. Combineren kan, ook in de pijplijn. Verlopen en offline vacatures zijn standaard verborgen.
+- **Opgeslagen zoekopdrachten**: bewaar een combinatie van zoektekst en filters; ze staan links in het menu.
+- **Zoekbalk**: `PCR -senior "den haag"`. Een woord met `-` ervoor wordt uitgesloten. Filters typen kan ook: `label:afstuderen status:gesprek plaats:breda sector:forensisch bron:laboratorium.nl deadline:<30d reistijd:<60`.
 - **Bulkacties**: selecteer meerdere plekken → gelezen, status, label of negeren.
-- **Sneltoetsen**: `J`/`K` navigeren, `X` selecteren, `E` negeren, `1`–`5` status, `U` ongelezen, `N` nieuw, `V` lijst/pijplijn, `/` zoeken, `?` overzicht.
+- **Sneltoetsen**: `J`/`K` navigeren, `X` selecteren, `E` negeren, `1`–`5` status, `U` ongelezen, `N` nieuw, `V` lijst/pijplijn, `F` filters, `/` zoeken, `?` overzicht.
 - **Agenda**: export van deadlines en volgende acties als `.ics` (meldingen 3 en 1 dag vooraf) voor Google Agenda.
 - **Data** in de browser (localStorage). Export/import JSON en export CSV via Instellingen. Data uit v1 wordt automatisch omgezet.
 
@@ -27,6 +29,20 @@ Indeling als een mailprogramma: mappen links, lijst in het midden, leesvenster r
 Lokaal openen (`index.html` dubbelklikken) werkt ook, alleen laadt de inbox dan niet automatisch — gebruik *Scanbestand handmatig laden…*.
 
 > Let op: als de repo publiek is, is `data/gevonden.json` ook publiek. Je eigen sollicitaties staan alleen in je browser, niet in de repo.
+
+## Dagelijkse scan
+`.github/workflows/scan.yml` draait elke ochtend `scan/scan.py` op GitHub Actions. Er komt geen AI, API-sleutel of eigen computer aan te pas.
+
+1. Per site in `scan/bronnen.json` leest het script eerst `robots.txt` en daarna de sitemap. Weigert een site automatische bezoekers, dan slaat de scan die site over.
+2. Nieuwe vacaturepagina's worden geopend, met minstens 2 seconden ertussen (of langer als de site dat vraagt).
+3. Vaste regels bovenin `scan/scan.py` bepalen of een functie past: een labfunctie, niet alleen mbo/mlo, en geen uitgesloten functie (bijv. PhD, arts, data-analist).
+4. Het resultaat komt in `data/gevonden.json`. Vondsten verdwijnen 30 dagen na hun deadline of nadat de pagina offline ging.
+
+De status per bron staat in de app onder *Nieuw → Laatste scan*. Direct starten: *Actions → Vacaturescan → Run workflow*. Een site toevoegen: zet naam, startadres en het pad van de vacaturepagina's (regex) in `scan/bronnen.json`.
+
+De reistijd is een schatting uit de hemelsbrede afstand tot Tilburg. De regels lezen geen context; controleer de eisen altijd op de vacaturepagina.
+
+Testen: `python3 -m unittest discover -s scan` en `python3 scan/scan.py --droog` (slaat niets op).
 
 ## Formaat `data/gevonden.json`
 ```json
