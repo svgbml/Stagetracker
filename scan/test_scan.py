@@ -25,6 +25,11 @@ class Regels(unittest.TestCase):
                              ("Meewerkstage laboratorium", "Stage jaar 3")]:
             self.assertEqual(s.beoordeel(v(titel)), (True, "", soort), titel)
 
+    def test_korte_tekst(self):
+        for t in ["Hbo Stage Chemisch Analist Metalen", "HLO Stagiair(e) Chemie"]:
+            self.assertEqual(s.beoordeel(v(t, "Kom bij ons stage lopen.")), (True, "", "Stage jaar 3"), t)
+        self.assertFalse(s.beoordeel(v("MLO Stage Chemisch Fysisch Analist", "Kom bij ons stage lopen."))[0])
+
     def test_afgewezen(self):
         for x in [v("PhD candidate forensic DNA"), v("Data-analist laboratorium"), v("Receptionist"), v("IT consultant laboratoria"), v("Arts-microbioloog"), v("Forensisch psychiater"), v("MBO 4 stage chemisch analist"),
                   v("Analist", "mbo analist laboratorium PCR"), v("Stagiair communicatie", "hbo stage bij ons laboratorium")]:

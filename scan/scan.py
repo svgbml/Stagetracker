@@ -35,6 +35,9 @@ LAB = re.compile(r"laborator|laborant|\blabs?\b|analist|technician|forensi|micro
 TITEL = re.compile(r"laborator|laborant|\blab\b|analist|analyst|technician|forensi|microbiolog|moleculai?r|biochem|"
                    r"histolog|cytolog|patholog|toxicolog|\bDNA\b|\bHLO\b|\bBML\b|biomedi|life science|virolog|"
                    r"sectie-assistent|weefsel|validation specialist", re.I)
+# Zo'n titel is op zichzelf al duidelijk een labfunctie, ook bij een korte tekst.
+STERK = re.compile(r"\bHLO\b|\bBML\b|laboratori|(chemisch|microbiologisch|moleculair|biologisch|medisch|cytologisch|histologisch) analist|"
+                   r"microbiolog|histolog|cytolog|toxicolog|moleculaire (bio|diagn|patho)", re.I)
 STAGE = re.compile(r"\bstages?\b|\w*stage\b|stagiair|\bintern(ship)?s?\b", re.I)
 AFSTUDEER = re.compile(r"afstudeer|graduation|\bthesis\b", re.I)
 BIJBAAN = re.compile(r"bijbaan|studentenbaan|student-assistent|werkstudent|zaterdaghulp", re.I)
@@ -43,7 +46,7 @@ MBO = re.compile(r"\bmbo\b|\bmlo\b|mbo-|mlo-", re.I)
 NIET = re.compile(r"\bph\.?d\b|promovend|post-?doc|hoogleraar|professor|\barts\b|arts-|docent|manager|teamleider|"
                   r"teamlead|\bhoofd\b|klinisch chemicus|klinisch moleculair|verpleeg|vrijwillig|patiëntenraad|"
                   r"data.?anal|business|financ|functioneel|informatie.?anal|security|cyber|marketing|\bsales\b|"
-                  r"psychiat|psycholo|therapeut|behandelaar|\bKYC\b|supply chain|maintenance|electronics|verkeer|radiodiag|radiolog|"
+                  r"\btax\b|\bquant\b|investment|startup|psychiat|psycholo|therapeut|behandelaar|\bKYC\b|supply chain|maintenance|electronics|verkeer|radiodiag|radiolog|"
                   r"hartfunctie|hartkathet|\bMRI\b|\ban?ios\b|\bmbo\b|accountmanager|\bIT\b|consultant|engineer|inkoop|recruit|controller|credit|risk|\bSOC\b|software|developer", re.I)
 TECHNIEK = ["PCR", "qPCR", "DNA", "RNA", "NGS", "sequencing", "HPLC", "LC-MS", "GC-MS", "celkweek", "ELISA",
             "flowcytometrie", "immunohistochemie", "microscopie", "histologie", "cytologie", "toxicologie",
@@ -188,7 +191,7 @@ def beoordeel(v):
     stage = bool(STAGE.search(titel))
     if not (TITEL.search(titel) or stage or BIJBAAN.search(titel)):
         return False, "geen labfunctie", ""
-    if len({t.lower() for t in LAB.findall(titel + " " + body)}) < (3 if stage else 2):
+    if not STERK.search(titel) and len({t.lower() for t in LAB.findall(titel + " " + body)}) < (3 if stage else 2):
         return False, "te weinig labtermen", ""
     if not HBO.search(titel + " " + body) and (stage or MBO.search(titel + " " + body)):
         return False, "geen hbo-niveau genoemd", ""
