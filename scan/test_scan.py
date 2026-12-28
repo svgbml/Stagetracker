@@ -59,6 +59,7 @@ class Regels(unittest.TestCase):
         self.assertTrue(60 <= s.reistijd("Utrecht") <= 90)
         self.assertGreater(s.reistijd("Groningen"), 150)
         self.assertEqual(s.reistijd("Onbekend"), "")
+        self.assertTrue(60 <= s.reistijd("Spijkenisse (Haven)") <= 90)
         self.assertEqual(s.reistijd("Vlissingen Oss-plein"), s.reistijd("Vlissingen"))
 
 

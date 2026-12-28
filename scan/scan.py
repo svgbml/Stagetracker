@@ -7,6 +7,7 @@ regels toepassen -> data/gevonden.json bijwerken. Er komt geen AI aan te pas.
 import argparse
 import concurrent.futures
 import datetime as dt
+import functools
 import gzip
 import hashlib
 import html
@@ -116,14 +117,20 @@ def datum(v):
         return ""
 
 
+@functools.cache
+def kaartplaatsen():
+    """Alle plaatsen van de kaart. Alleen voor een plaatsveld: namen als Best en Echt zijn in lopende tekst gewone woorden."""
+    return json.loads((pathlib.Path(__file__).parent.parent / "data" / "kaart.json").read_text("utf-8"))["plaatsen"]
+
+
 def reistijd(plaats, geo=None):
     p = (plaats or "").lower()
     punt = geo
     if not punt:
         treffers = [k for k in PLAATS if re.search(r"(?<![\w-])" + re.escape(k) + r"(?!\w)", p)]
-        if not treffers:
-            return ""
-        punt = PLAATS[max(treffers, key=len)]
+        punt = PLAATS[max(treffers, key=len)] if treffers else kaartplaatsen().get(re.split(r"[(,/]", p)[0].strip())
+    if not punt:
+        return ""
     dy = (punt[0] - 51.56) * 111.2
     dx = (punt[1] - 5.09) * 111.2 * math.cos(math.radians(51.8))
     km = math.hypot(dx, dy)
