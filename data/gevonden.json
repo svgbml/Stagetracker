@@ -1,5 +1,5 @@
 {
-  "bijgewerkt": "2026-12-27",
+  "bijgewerkt": "2026-12-28",
   "vondsten": [
     {
       "organisatie": "MSD Animal Health",
@@ -976,33 +976,245 @@
       "notities": "Automatisch gevonden · 18–36 uur · genoemd: NGS · opleidingsniveau niet genoemd. Controleer de eisen op de pagina.",
       "gevondenOp": "2026-12-27",
       "bron": "Antoni van Leeuwenhoek"
+    },
+    {
+      "organisatie": "Meander Medisch Centrum",
+      "functie": "Analist Moleculaire Diagnostiek | Amersfoort",
+      "soort": "Vacature (na afstuderen)",
+      "sector": "Ziekenhuislab",
+      "locatie": "Amersfoort",
+      "reistijd": 90,
+      "deadline": "2027-01-10",
+      "link": "https://laboratorium.nl/vacature/analist-moleculaire-diagnostiek-amersfoort/",
+      "notities": "Automatisch gevonden · 24–28 uur · genoemd: PCR, DNA, RNA · geplaatst 2026-12-28. Controleer de eisen op de pagina.",
+      "gevondenOp": "2026-12-28",
+      "bron": "Laboratorium.nl"
+    },
+    {
+      "organisatie": "Technische Universiteit Delft (TU Delft)",
+      "functie": "Medewerker BioBuild Lab Bouwkunde",
+      "soort": "Vacature (na afstuderen)",
+      "sector": "Universiteit",
+      "locatie": "Delft",
+      "reistijd": 90,
+      "deadline": "2027-01-04",
+      "link": "https://www.academictransfer.com/nl/jobs/366158/medewerker-biobuild-lab-bouwkunde/",
+      "notities": "Automatisch gevonden · 15–40 uur · geplaatst 2026-12-04. Controleer de eisen op de pagina.",
+      "gevondenOp": "2026-12-28",
+      "bron": "AcademicTransfer"
+    },
+    {
+      "organisatie": "Vrije Universiteit Amsterdam (VU)",
+      "functie": "HLO-analist Spierlab",
+      "soort": "Vacature (na afstuderen)",
+      "sector": "Universiteit",
+      "locatie": "Amsterdam",
+      "reistijd": 110,
+      "deadline": "2027-01-21",
+      "link": "https://www.academictransfer.com/nl/jobs/366312/hlo-analist-spierlab/",
+      "notities": "Automatisch gevonden · genoemd: qPCR, ELISA · geplaatst 2026-12-10. Controleer de eisen op de pagina.",
+      "gevondenOp": "2026-12-28",
+      "bron": "AcademicTransfer"
+    },
+    {
+      "organisatie": "Technische Universiteit Delft (TU Delft)",
+      "functie": "Facilitair technicus- Quantum Research Laboratories",
+      "soort": "Vacature (na afstuderen)",
+      "sector": "Universiteit",
+      "locatie": "Delft",
+      "reistijd": 90,
+      "deadline": "2027-01-17",
+      "link": "https://www.academictransfer.com/nl/jobs/366326/facilitair-technicus-quantum-research-laboratories/",
+      "notities": "Automatisch gevonden · 38 uur · geplaatst 2026-12-10. Controleer de eisen op de pagina.",
+      "gevondenOp": "2026-12-28",
+      "bron": "AcademicTransfer"
+    },
+    {
+      "organisatie": "Eurofins Scientific - Nederland",
+      "functie": "Quality Officer - Medical & Toxicology",
+      "soort": "Vacature (na afstuderen)",
+      "sector": "Industrie / farma",
+      "locatie": "Maastricht",
+      "reistijd": 110,
+      "deadline": "",
+      "link": "https://magnet.me/nl-NL/vacature/1123408/quality-officer---medical---toxicology",
+      "notities": "Automatisch gevonden · genoemd: ISO 15189 · geplaatst 2026-12-08. Controleer de eisen op de pagina.",
+      "gevondenOp": "2026-12-28",
+      "bron": "Magnet.me"
+    },
+    {
+      "organisatie": "Eurofins Scientific - Nederland",
+      "functie": "(Sr.) Chemisch Analist Contaminanten",
+      "soort": "Vacature (na afstuderen)",
+      "sector": "Industrie / farma",
+      "locatie": "Barendrecht",
+      "reistijd": "",
+      "deadline": "",
+      "link": "https://magnet.me/nl-NL/vacature/1003864/-sr.--chemisch-analist-contaminanten",
+      "notities": "Automatisch gevonden · 40 uur · geplaatst 2026-12-06. Controleer de eisen op de pagina.",
+      "gevondenOp": "2026-12-28",
+      "bron": "Magnet.me"
+    },
+    {
+      "organisatie": "DeltaQuad",
+      "functie": "UAV Calibration Technician/Test Pilot",
+      "soort": "Vacature (na afstuderen)",
+      "sector": "Overig",
+      "locatie": "Duivendrecht",
+      "reistijd": "",
+      "deadline": "",
+      "link": "https://magnet.me/nl-NL/vacature/1122091/uav-calibration-technician-test-pilot",
+      "notities": "Automatisch gevonden · geplaatst 2026-12-06. Controleer de eisen op de pagina.",
+      "gevondenOp": "2026-12-28",
+      "bron": "Magnet.me"
+    },
+    {
+      "organisatie": "Eurofins Scientific - Nederland",
+      "functie": "Forensisch Fotograaf",
+      "soort": "Vacature (na afstuderen)",
+      "sector": "Industrie / farma",
+      "locatie": "Amsterdam",
+      "reistijd": 110,
+      "deadline": "2026-12-30",
+      "link": "https://magnet.me/nl-NL/vacature/1121836/forensisch-fotograaf",
+      "notities": "Automatisch gevonden · 9 uur · genoemd: DNA, forensisch · opleidingsniveau niet genoemd · geplaatst 2026-12-05. Controleer de eisen op de pagina.",
+      "gevondenOp": "2026-12-28",
+      "bron": "Magnet.me"
+    },
+    {
+      "organisatie": "Eurofins Scientific - Nederland",
+      "functie": "Forensisch Fotograaf",
+      "soort": "Vacature (na afstuderen)",
+      "sector": "Industrie / farma",
+      "locatie": "Amersfoort",
+      "reistijd": 90,
+      "deadline": "2026-12-30",
+      "link": "https://magnet.me/nl-NL/vacature/1121837/forensisch-fotograaf",
+      "notities": "Automatisch gevonden · 9 uur · genoemd: DNA, forensisch · opleidingsniveau niet genoemd · geplaatst 2026-12-05. Controleer de eisen op de pagina.",
+      "gevondenOp": "2026-12-28",
+      "bron": "Magnet.me"
+    },
+    {
+      "organisatie": "Eurofins Scientific - Nederland",
+      "functie": "Forensisch Fotograaf",
+      "soort": "Vacature (na afstuderen)",
+      "sector": "Industrie / farma",
+      "locatie": "Eindhoven",
+      "reistijd": 50,
+      "deadline": "2026-12-30",
+      "link": "https://magnet.me/nl-NL/vacature/1121838/forensisch-fotograaf",
+      "notities": "Automatisch gevonden · 9 uur · genoemd: DNA, forensisch · opleidingsniveau niet genoemd · geplaatst 2026-12-05. Controleer de eisen op de pagina.",
+      "gevondenOp": "2026-12-28",
+      "bron": "Magnet.me"
+    },
+    {
+      "organisatie": "Eurofins Scientific - Nederland",
+      "functie": "Forensisch Fotograaf",
+      "soort": "Vacature (na afstuderen)",
+      "sector": "Industrie / farma",
+      "locatie": "Roermond",
+      "reistijd": 95,
+      "deadline": "2026-12-30",
+      "link": "https://magnet.me/nl-NL/vacature/1121839/forensisch-fotograaf",
+      "notities": "Automatisch gevonden · 9 uur · genoemd: DNA, forensisch · opleidingsniveau niet genoemd · geplaatst 2026-12-05. Controleer de eisen op de pagina.",
+      "gevondenOp": "2026-12-28",
+      "bron": "Magnet.me"
+    },
+    {
+      "organisatie": "Eurofins Scientific - Nederland",
+      "functie": "Forensisch Fotograaf",
+      "soort": "Vacature (na afstuderen)",
+      "sector": "Industrie / farma",
+      "locatie": "Maastricht",
+      "reistijd": 110,
+      "deadline": "2026-12-30",
+      "link": "https://magnet.me/nl-NL/vacature/1121834/forensisch-fotograaf",
+      "notities": "Automatisch gevonden · 9 uur · genoemd: DNA, forensisch · opleidingsniveau niet genoemd · geplaatst 2026-12-05. Controleer de eisen op de pagina.",
+      "gevondenOp": "2026-12-28",
+      "bron": "Magnet.me"
+    },
+    {
+      "organisatie": "UMC Utrecht",
+      "functie": "USEQ Lab technician with focus on single cell sequencing (10X)",
+      "soort": "Vacature (na afstuderen)",
+      "sector": "Ziekenhuislab",
+      "locatie": "Utrecht",
+      "reistijd": 80,
+      "deadline": "2027-01-07",
+      "link": "https://magnet.me/nl-NL/vacature/1120833/useq-lab-technician-with-focus-on-single-cell-sequencing--10x-",
+      "notities": "Automatisch gevonden · 32–36 uur · genoemd: DNA, RNA, sequencing · geplaatst 2026-12-02. Controleer de eisen op de pagina.",
+      "gevondenOp": "2026-12-28",
+      "bron": "Magnet.me"
+    },
+    {
+      "organisatie": "Universitair Medisch Centrum Groningen",
+      "functie": "Analist Moleculaire Diagnostiek",
+      "soort": "Vacature (na afstuderen)",
+      "sector": "Ziekenhuislab",
+      "locatie": "Groningen",
+      "reistijd": 200,
+      "deadline": "2027-01-06",
+      "link": "https://magnet.me/nl-NL/vacature/1120772/analist-moleculaire-diagnostiek",
+      "notities": "Automatisch gevonden · 32–36 uur · genoemd: ISO 15189 · geplaatst 2026-12-02. Controleer de eisen op de pagina.",
+      "gevondenOp": "2026-12-28",
+      "bron": "Magnet.me"
+    },
+    {
+      "organisatie": "Eurofins Scientific - Nederland",
+      "functie": "Chemisch Analist - Biochemistry Testing",
+      "soort": "Vacature (na afstuderen)",
+      "sector": "Industrie / farma",
+      "locatie": "Oegstgeest",
+      "reistijd": "",
+      "deadline": "",
+      "link": "https://magnet.me/nl-NL/vacature/1115172/chemisch-analist---biochemistry-testing",
+      "notities": "Automatisch gevonden · genoemd: HPLC, LC-MS, GC-MS, forensisch, GMP · geplaatst 2026-11-25. Controleer de eisen op de pagina.",
+      "gevondenOp": "2026-12-28",
+      "bron": "Magnet.me"
+    },
+    {
+      "organisatie": "Eurofins Scientific - Nederland",
+      "functie": "Chemisch Analist (Metalen)",
+      "soort": "Vacature (na afstuderen)",
+      "sector": "Industrie / farma",
+      "locatie": "Amersfoort",
+      "reistijd": 90,
+      "deadline": "",
+      "link": "https://magnet.me/nl-NL/vacature/1114236/chemisch-analist--metalen-",
+      "notities": "Automatisch gevonden · 32 uur · geplaatst 2026-11-24. Controleer de eisen op de pagina.",
+      "gevondenOp": "2026-12-28",
+      "bron": "Magnet.me"
     }
   ],
   "scan": {
-    "laatst": "2026-12-27T13:03:49+00:00",
+    "laatst": "2026-12-28T11:25:50+00:00",
     "bronnen": [
       {
         "naam": "Laboratorium.nl",
-        "ok": false,
-        "fout": "<urlopen error [Errno 101] Network is unreachable>"
+        "ok": true,
+        "bekeken": 1,
+        "nieuw": 1,
+        "wachtrij": 0
       },
       {
         "naam": "AcademicTransfer",
-        "ok": false,
-        "fout": "<urlopen error [Errno 101] Network is unreachable>"
+        "ok": true,
+        "bekeken": 120,
+        "nieuw": 3,
+        "wachtrij": 230
       },
       {
         "naam": "Magnet.me",
         "ok": true,
         "bekeken": 60,
-        "nieuw": 15,
-        "wachtrij": 175
+        "nieuw": 12,
+        "wachtrij": 115
       },
       {
         "naam": "Antoni van Leeuwenhoek",
         "ok": true,
-        "bekeken": 16,
-        "nieuw": 1,
+        "bekeken": 0,
+        "nieuw": 0,
         "wachtrij": 0
       }
     ]
