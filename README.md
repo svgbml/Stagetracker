@@ -12,6 +12,7 @@ Indeling als een mailprogramma: mappen links, lijst in het midden, leesvenster r
 - **Zoeken op het web** (`Z`): kies soort, richting, plaats en trefwoorden en open direct gerichte zoekopdrachten op Google Jobs, Indeed, LinkedIn, Werken voor Nederland, NFI, Magnet.me, Nationale Vacaturebank, AcademicTransfer en ziekenhuizen in de regio. Gevonden plek? Plak de link en voeg hem toe aan *Nieuw*. Eigen bronnen (Instellingen) verschijnen hier ook; `{q}` in de URL wordt de zoekopdracht.
 - **Lijst of pijplijn**: compacte lijst (triage) of kolommen Interesse → Verstuurd → Gesprek → Resultaat (slepen).
 - **Leesvenster**: alle gegevens direct bewerkbaar, contactpersoon, cv-/briefversie, notities en tijdlijn.
+- **Sollicitatiemail** (`M`): maakt een concept uit je eigen sjabloon en de gegevens van de vacature. Je opent het in Gmail of je mailprogramma, of kopieert de tekst. De app verstuurt zelf niets.
 - **Volgende actie** per plek met datum, *Gedaan* en *+3 dagen*. Smart-mappen *Te laat* en *Deze week*. Bij *Verstuurd* komt automatisch een follow-up over 10 dagen.
 - **Filterbalk** (`F`): soort, sector, plaats, reistijd, deadline, toegevoegd en bron, met aantallen per keuze. Combineren kan, ook in de pijplijn. Verlopen en offline vacatures zijn standaard verborgen.
 - **Opgeslagen zoekopdrachten**: bewaar een combinatie van zoektekst en filters; ze staan links in het menu.
@@ -31,7 +32,7 @@ Lokaal openen (`index.html` dubbelklikken) werkt ook, alleen laadt de inbox dan 
 > Let op: als de repo publiek is, is `data/gevonden.json` ook publiek. Je eigen sollicitaties staan alleen in je browser, niet in de repo.
 
 ## Dagelijkse scan
-`.github/workflows/scan.yml` draait elke ochtend `scan/scan.py` op GitHub Actions. Er komt geen AI, API-sleutel of eigen computer aan te pas.
+`.github/workflows/scan.yml` draait elke dag `scan/scan.py` op GitHub Actions: om 06:23, en later op de dag nog twee keer voor bronnen die nog niet gelukt zijn (wintertijd: 11:41 en 17:52). Er komt geen AI, API-sleutel of eigen computer aan te pas.
 
 1. Per site in `scan/bronnen.json` leest het script eerst `robots.txt` en daarna de sitemap. Weigert een site automatische bezoekers, dan slaat de scan die site over.
 2. Nieuwe vacaturepagina's worden geopend, met minstens 2 seconden ertussen (of langer als de site dat vraagt).

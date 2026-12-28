@@ -126,6 +126,23 @@ class Scan(unittest.TestCase):
         with mock.patch.object(s.Site, "_haal", haal), self.assertRaises(s.Verboden):
             s.Site("https://voorbeeld.nl/")
 
+    def test_verbinding_een_keer_opnieuw(self):
+        pogingen = []
+
+        def haal(site, url):
+            pogingen.append(url)
+            if len(pogingen) == 1:
+                raise OSError("geen verbinding")
+            return b"User-agent: *\nDisallow: /x"
+        with mock.patch.object(s.Site, "_haal", haal), mock.patch.object(s.time, "sleep"):
+            self.assertFalse(s.Site("https://voorbeeld.nl/").robots.mag("https://voorbeeld.nl/x"))
+        self.assertEqual(len(pogingen), 2)
+
+    def test_al_gelezen(self):
+        scan = {"bronnen": [{"naam": "A", "ok": True, "datum": "2026-12-28"}, {"naam": "B", "ok": False, "datum": "2026-12-28"},
+                            {"naam": "C", "ok": True, "datum": "2026-12-27"}, {"naam": "D", "ok": True}]}
+        self.assertEqual(list(s.al_gelezen(scan, "2026-12-28")), ["A"])
+
     def test_opruimen(self):
         lijst = [{"deadline": "2026-11-01"}, {"deadline": ""}, {"deadline": "2027-01-01", "gesloten": "2026-11-01"}]
         self.assertEqual(s.opruimen(lijst, "2026-12-27"), [{"deadline": ""}])
