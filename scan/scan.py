@@ -7,6 +7,7 @@ regels toepassen -> data/gevonden.json bijwerken. Er komt geen AI aan te pas.
 import argparse
 import concurrent.futures
 import datetime as dt
+import functools
 import gzip
 import hashlib
 import html
@@ -14,6 +15,7 @@ import json
 import math
 import pathlib
 import re
+import socket
 import sys
 import time
 import urllib.error
@@ -26,6 +28,7 @@ AGENT = "Stagetracker-scan"
 MAX_BYTES = 12_000_000
 MAX_SITEMAPS = 40
 MIN_WACHT, MAX_WACHT = 2, 30  # seconden tussen verzoeken aan dezelfde site
+HERKANS_NA = 30
 
 
 # ---------- regels: wat past bij hbo-BML ----------
@@ -114,14 +117,20 @@ def datum(v):
         return ""
 
 
+@functools.cache
+def kaartplaatsen():
+    """Alle plaatsen van de kaart. Alleen voor een plaatsveld: namen als Best en Echt zijn in lopende tekst gewone woorden."""
+    return json.loads((pathlib.Path(__file__).parent.parent / "data" / "kaart.json").read_text("utf-8"))["plaatsen"]
+
+
 def reistijd(plaats, geo=None):
     p = (plaats or "").lower()
     punt = geo
     if not punt:
         treffers = [k for k in PLAATS if re.search(r"(?<![\w-])" + re.escape(k) + r"(?!\w)", p)]
-        if not treffers:
-            return ""
-        punt = PLAATS[max(treffers, key=len)]
+        punt = PLAATS[max(treffers, key=len)] if treffers else kaartplaatsen().get(re.split(r"[(,/]", p)[0].strip())
+    if not punt:
+        return ""
     dy = (punt[0] - 51.56) * 111.2
     dx = (punt[1] - 5.09) * 111.2 * math.cos(math.radians(51.8))
     km = math.hypot(dx, dy)
@@ -265,6 +274,14 @@ class Robots:
         return beste[1]
 
 
+_alle_adressen = socket.getaddrinfo
+
+
+def _ipv4(host, poort, familie=0, *rest, **kw):
+    """GitHub-runners hebben geen IPv6; anders verbergt 'Network is unreachable' de echte fout."""
+    return _alle_adressen(host, poort, socket.AF_INET, *rest, **kw)
+
+
 class Verboden(Exception):
     pass
 
@@ -273,13 +290,23 @@ class Site:
     def __init__(self, start):
         self.start, self.host, self.laatst, self.robots = start, urllib.parse.urlsplit(start).hostname, 0, None
         try:
-            self.robots = Robots(self._haal(urllib.parse.urljoin(start, "/robots.txt")).decode("utf-8", "replace"))
+            self.robots = Robots(self._robots().decode("utf-8", "replace"))
         except urllib.error.HTTPError as e:
             if e.code not in (404, 410):  # onbereikbaar of geweigerd: niet scannen
                 raise Verboden(f"robots.txt niet leesbaar (HTTP {e.code})") from e
             self.robots = Robots("")
         if self.robots.wacht > MAX_WACHT:
             raise Verboden(f"site vraagt {self.robots.wacht:.0f} s tussen verzoeken")
+
+    def _robots(self):
+        url = urllib.parse.urljoin(self.start, "/robots.txt")
+        try:
+            return self._haal(url)
+        except urllib.error.HTTPError:
+            raise
+        except OSError:  # geen verbinding: na een halve minuut één keer opnieuw
+            time.sleep(HERKANS_NA)
+            return self._haal(url)
 
     def eigen(self, url):
         d = urllib.parse.urlsplit(url)
@@ -400,6 +427,11 @@ def scan_bron(bron, vondsten, gezien, vandaag, log):
     return nieuw, bekeken, max(0, len(kandidaten) - bron.get("max_paginas", 40))
 
 
+def al_gelezen(scan, vandaag):
+    """Statusregels van bronnen die vandaag al gelukt zijn."""
+    return {b["naam"]: b for b in scan.get("bronnen", []) if b.get("ok") and b.get("datum") == vandaag}
+
+
 def opruimen(vondsten, vandaag):
     grens = (dt.date.fromisoformat(vandaag) - dt.timedelta(days=30)).isoformat()
     return [x for x in vondsten if (x.get("deadline") or "9999") >= grens and (x.get("gesloten") or "9999") >= grens]
@@ -416,10 +448,12 @@ def schrijf_json(pad, data):
 def main():
     ap = argparse.ArgumentParser(description=__doc__)
     ap.add_argument("--droog", action="store_true", help="niets opslaan")
+    ap.add_argument("--rest", action="store_true", help="alleen bronnen die vandaag nog niet gelukt zijn")
     ap.add_argument("--max", type=int, default=0, help="hooguit zoveel pagina's per bron")
     ap.add_argument("--data", type=pathlib.Path, default=ROOT / "data")
     a = ap.parse_args()
     log = lambda s: print(s, flush=True)
+    socket.getaddrinfo = _ipv4
     vandaag = dt.date.today().isoformat()
     data = lees_json(a.data / "gevonden.json", {"vondsten": []})
     vondsten = data["vondsten"]
@@ -438,6 +472,12 @@ def main():
 
     # Sites tegelijk, maar per site nooit meer dan één verzoek tegelijk.
     bronnen = lees_json(ROOT / "scan" / "bronnen.json", {})["bronnen"]
+    klaar = al_gelezen(data.get("scan", {}), vandaag) if a.rest else {}
+    volgorde = [b["naam"] for b in bronnen]
+    bronnen = [b for b in bronnen if b["naam"] not in klaar]
+    if not bronnen:
+        log("Alle bronnen zijn vandaag al gelezen")
+        return 0
     for bron in bronnen if a.max else []:
         bron["max_paginas"] = min(a.max, bron.get("max_paginas", 40))
     with concurrent.futures.ThreadPoolExecutor(max_workers=8) as pool:
@@ -450,7 +490,10 @@ def main():
                 vondsten.extend(nieuw)
                 status.append({"naam": bron["naam"], "ok": True, "bekeken": uit[1], "nieuw": len(nieuw), "wachtrij": uit[2]})
             log("\n".join(regels_log) + f"\n  => {json.dumps(status[-1], ensure_ascii=False)}")
+    for s in status:
+        s["datum"] = vandaag
     gelukt = any(s["ok"] for s in status)
+    status = sorted(status + list(klaar.values()), key=lambda s: volgorde.index(s["naam"]) if s["naam"] in volgorde else 99)
     if not a.droog:
         if gelukt:
             data["bijgewerkt"] = vandaag

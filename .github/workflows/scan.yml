@@ -1,7 +1,10 @@
 name: Vacaturescan
 on:
   schedule:
-    - cron: "23 5 * * *" # dagelijks, 06:23 (winter) of 07:23 (zomer) Nederlandse tijd
+    # GitHub slaat geplande starts soms over. De latere rondes lezen alleen wat die dag nog niet gelukt is.
+    - cron: "23 5 * * *" # 06:23 in de winter, 07:23 in de zomer
+    - cron: "41 10 * * *"
+    - cron: "52 16 * * *"
   workflow_dispatch:
   pull_request:
     paths: ["scan/**", ".github/workflows/scan.yml"]
@@ -29,7 +32,7 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       - id: scan
         continue-on-error: true # ook een mislukte scan bewaart zijn status
-        run: python3 scan/scan.py
+        run: python3 scan/scan.py ${{ github.event_name == 'schedule' && '--rest' || '' }}
       - name: Opslaan
         run: |
           git config user.name "github-actions[bot]"
