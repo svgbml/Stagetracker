@@ -215,7 +215,7 @@ dialog::backdrop{background:rgba(0,0,0,.35)}
   <header class="top">
     <div class="brand"><i class="ti ti-briefcase"></i><span>Stagetracker</span></div>
     <label class="search"><i class="ti ti-search"></i><input id="q" placeholder="Zoeken, bijv. PCR -senior &quot;den haag&quot;" aria-label="Zoeken" autocomplete="off"><button class="icon-btn" id="qClear" title="Wissen" hidden><i class="ti ti-x"></i></button></label>
-    <div class="seg" role="tablist">
+    <div class="seg" role="group" aria-label="Weergave">
       <button id="vList" class="on" title="Lijst (V)"><i class="ti ti-list"></i><span>Lijst</span></button>
       <button id="vBoard" title="Pijplijn (V)"><i class="ti ti-layout-columns"></i><span>Pijplijn</span></button>
       <button id="vMap" title="Kaart (V)" aria-label="Kaart"><i class="ti ti-map-2"></i><span>Kaart</span></button>
@@ -516,21 +516,21 @@ function renderList(){
   const n = ui.checked.size;
   $("#mid").innerHTML = `
     <div class="bar">
-      <input type="checkbox" id="chkAll" title="Alles selecteren" ${n && n===arr.length ? "checked":""} style="margin:0 8px 0 2px">
+      <input type="checkbox" id="chkAll" title="Alles selecteren" aria-label="Alles selecteren" ${n && n===arr.length ? "checked":""} style="margin:0 8px 0 2px">
       ${n ? `<span class="title">${n} geselecteerd</span>
         <button class="btn sm" data-bulk="gelezen"><i class="ti ti-mail-opened"></i>Gelezen</button>
-        <select id="bulkSt"><option value="">Status…</option>${Object.keys(ST).map(s=>`<option value="${s}">${ST[s].label}</option>`).join("")}</select>
+        <select id="bulkSt" aria-label="Status wijzigen"><option value="">Status…</option>${Object.keys(ST).map(s=>`<option value="${s}">${ST[s].label}</option>`).join("")}</select>
         <select id="bulkLbl"><option value="">Label…</option>${LABELS.map(l=>`<option value="${esc(l.id)}">${esc(l.kort)}</option>`).join("")}</select>
         <button class="btn sm" data-bulk="negeren"><i class="ti ti-archive"></i>Negeren</button>`
       : `<span class="title">${esc(title)}</span><span class="sub" style="margin-left:6px">${arr.length}</span>${!ui.smart && ui.folder==="nieuw" && lastScan ? `<button class="linkbtn" id="scanInfo" style="margin-left:6px">Laatste scan ${fmt(lastScan, true)}${scanFouten() ? ` · ${scanFouten()} bron${scanFouten()>1?"nen":""} niet gelezen` : ""}</button>` : ""}`}
       <span class="sp"></span>
-      <select id="sort" title="Sorteren"><option value="deadline">Deadline</option><option value="actie">Volgende actie</option><option value="org">Organisatie</option><option value="reistijd">Reistijd</option><option value="toegevoegd">Nieuwste eerst</option></select>
+      <select id="sort" title="Sorteren" aria-label="Sorteren"><option value="deadline">Deadline</option><option value="actie">Volgende actie</option><option value="org">Organisatie</option><option value="reistijd">Reistijd</option><option value="toegevoegd">Nieuwste eerst</option></select>
     </div>
     ${filterBar()}
     <div class="list" id="list">
       ${arr.length ? arr.map(it => `
         <div class="row ${ui.sel===it.id?"sel":""} ${it.gelezen?"":"unread"}" data-id="${it.id}" draggable="true">
-          <input type="checkbox" data-chk="${it.id}" ${ui.checked.has(it.id)?"checked":""}>
+          <input type="checkbox" data-chk="${it.id}" aria-label="Selecteer ${esc([it.functie, it.organisatie].filter(Boolean).join(", ") || "naamloze plek")}" ${ui.checked.has(it.id)?"checked":""}>
           <div class="org">${esc(it.organisatie)||"<span class='sub'>Naamloos</span>"}</div>
           <div class="fn"><span class="orgm">${esc(it.organisatie)} · </span>${esc(it.functie)} ${lblHtml(it.soort)} <span class="sub">${it.locatie?"· "+esc(it.locatie):""}${reisVan(it)!==""?` · <span class="${reisVan(it)>db.settings.maxReistijd?"late":""}">${reisVan(it)} min</span>`:""}${it.actie.tekst && isOpen(it)?" · "+esc(it.actie.tekst):""}</span></div>
           <div class="stc">${ui.folder==="alles"||ui.smart||ui.folder==="resultaat"?stHtml(it.status):""}</div>
@@ -639,7 +639,7 @@ function renderDetail(){
     ${it.status === "nieuw" ? `<div class="dsec" style="display:flex;gap:6px;flex-wrap:wrap;background:var(--accent-soft)"><span style="flex:1;min-width:160px">Nieuwe vondst. Interessant?</span><button class="btn sm primary" data-set="geinteresseerd"><i class="ti ti-star"></i>Interesse</button><button class="btn sm" data-set="genegeerd"><i class="ti ti-archive"></i>Negeren</button></div>` : ""}
     ${isOpen(it) && it.status !== "nieuw" ? `<div class="dsec"><h5>Volgende actie</h5>
       <div class="action ${ad!=null&&ad<0?"late":""}">
-        <div class="inrow"><input class="f" data-k="actie.tekst" value="${esc(it.actie.tekst)}" placeholder="Bijv. motivatiebrief schrijven, nabellen…" style="flex:1"><input class="f" type="date" data-k="actie.datum" value="${esc(it.actie.datum)}" style="width:140px"></div>
+        <div class="inrow"><input class="f" data-k="actie.tekst" value="${esc(it.actie.tekst)}" placeholder="Bijv. motivatiebrief schrijven, nabellen…" style="flex:1"><input class="f" type="date" aria-label="Datum volgende actie" data-k="actie.datum" value="${esc(it.actie.datum)}" style="width:140px"></div>
         ${it.actie.tekst ? `<div class="inrow" style="margin-top:6px"><button class="btn sm" id="done"><i class="ti ti-check"></i>Gedaan</button><button class="btn sm" id="snooze"><i class="ti ti-clock-plus"></i>+3 dagen</button>${ad!=null?`<span class="sub ${ad<0?"late":""}" style="margin-left:auto;font-size:12px">${ad<0?`${-ad} dag${ad===-1?"":"en"} te laat`:ad===0?"vandaag":`over ${ad} dag${ad===1?"":"en"}`}</span>`:""}</div>` : ""}
       </div></div>` : ""}
     ${isOpen(it) ? `<div class="dsec inrow" style="flex-wrap:wrap">${it.status !== "gesprek" ? `<button class="btn sm" id="mailBtn"><i class="ti ti-mail"></i>${it.mail ? "Conceptmail openen" : "Mail opstellen"}</button>` : ""}${it.status !== "nieuw" || blad ? `<button class="btn sm" id="gesprekBtn"><i class="ti ti-users"></i>Gesprek voorbereiden</button>` : ""}${blad?.datum ? `<span class="sub" style="font-size:12px">Gesprek ${fmt(blad.datum, true)}${blad.tijd ? `, ${esc(blad.tijd)}` : ""}</span>` : it.mail && it.status !== "gesprek" ? `<span class="sub" style="font-size:12px">Mail bewaard ${fmt(it.mail.datum)}</span>` : ""}</div>` : ""}
@@ -649,16 +649,16 @@ function renderDetail(){
     </div>
     <div class="dsec"><h5>Gegevens</h5>
       <div class="fields">
-        <label>Status</label><select class="f" data-k="status">${opt(Object.keys(ST).map(s=>({v:s,l:ST[s].label})), it.status)}</select>
-        <label>Label</label><select class="f" data-k="soort">${opt(LABELS.map(l=>({v:l.id,l:l.kort})), it.soort)}</select>
-        <label>Sector</label><select class="f" data-k="sector">${opt(SECTOREN, it.sector)}</select>
+        <label for="d-status">Status</label><select class="f" id="d-status" data-k="status">${opt(Object.keys(ST).map(s=>({v:s,l:ST[s].label})), it.status)}</select>
+        <label for="d-soort">Label</label><select class="f" id="d-soort" data-k="soort">${opt(LABELS.map(l=>({v:l.id,l:l.kort})), it.soort)}</select>
+        <label for="d-sector">Sector</label><select class="f" id="d-sector" data-k="sector">${opt(SECTOREN, it.sector)}</select>
         <label>Locatie</label><div class="inrow"><input class="f" data-k="locatie" value="${esc(it.locatie)}" placeholder="Plaats">${it.locatie ? `<a class="icon-btn" href="${esc(routeUrl(`${it.organisatie}, ${it.locatie}`))}" target="_blank" rel="noopener" title="OV-route vanaf Tilburg in Google Maps" aria-label="OV-route vanaf Tilburg"><i class="ti ti-route"></i></a>` : ""}</div>
         <label>Reistijd (min)</label><input class="f" type="number" min="0" step="5" data-k="reistijd" value="${esc(it.reistijd)}" placeholder="${reis === "" ? "Enkele reis" : `Schatting: ${reis}`}">
-        <label>Deadline</label><input class="f" type="date" data-k="deadline" value="${esc(it.deadline)}">
-        <label>Start</label><input class="f" type="date" data-k="start" value="${esc(it.start)}">
+        <label for="d-deadline">Deadline</label><input class="f" id="d-deadline" type="date" data-k="deadline" value="${esc(it.deadline)}">
+        <label for="d-start">Start</label><input class="f" id="d-start" type="date" data-k="start" value="${esc(it.start)}">
         <label>Link</label><div class="inrow"><input class="f" type="url" data-k="link" value="${esc(it.link)}" placeholder="https://">${safeUrl(it.link)?`<a class="icon-btn" href="${esc(safeUrl(it.link))}" target="_blank" rel="noopener" title="Openen"><i class="ti ti-external-link"></i></a>`:""}</div>
-        <label>Cv</label><select class="f" data-k="cv">${opt(db.settings.cvVersies, it.cv, true)}</select>
-        <label>Motivatiebrief</label><select class="f" data-k="motivatie">${opt(db.settings.motivatieVersies, it.motivatie, true)}</select>
+        <label for="d-cv">Cv</label><select class="f" id="d-cv" data-k="cv">${opt(db.settings.cvVersies, it.cv, true)}</select>
+        <label for="d-motivatie">Motivatiebrief</label><select class="f" id="d-motivatie" data-k="motivatie">${opt(db.settings.motivatieVersies, it.motivatie, true)}</select>
       </div></div>
     <div class="dsec"><h5>Notities</h5><textarea class="f" data-k="notities" placeholder="Wat valt op, wie ken je daar, wat vragen ze…">${esc(it.notities)}</textarea></div>
     <div class="dsec"><h5>Tijdlijn</h5><ul class="tl">${it.historie.map(h=>`<li><b>${fmt(h.datum)}</b>${esc(h.tekst)}</li>`).join("") || `<li>Nog geen activiteit</li>`}</ul></div>
@@ -1188,8 +1188,8 @@ function confirmDlg(msg, okLabel, fn){
 }
 function settingsDlg(){
   const s = db.settings;
-  const bronRows = () => s.bronnen.map((b,i) => `<div class="bron"><input class="in" data-bn="${i}" value="${esc(b.naam)}" placeholder="Naam"><input class="in" data-bu="${i}" value="${esc(b.url)}" placeholder="https://"><div class="inrow">${b.url?`<a class="icon-btn" href="${esc(b.url)}" target="_blank" rel="noopener"><i class="ti ti-external-link"></i></a>`:""}<button class="icon-btn" data-bd="${i}" title="Verwijderen"><i class="ti ti-x"></i></button></div></div>`).join("");
-  openDlg(`<div class="dlgh"><h2>Instellingen</h2><button class="icon-btn" data-close><i class="ti ti-x"></i></button></div>
+  const bronRows = () => s.bronnen.map((b,i) => `<div class="bron"><input class="in" data-bn="${i}" value="${esc(b.naam)}" placeholder="Naam"><input class="in" data-bu="${i}" value="${esc(b.url)}" placeholder="https://"><div class="inrow">${b.url?`<a class="icon-btn" href="${esc(b.url)}" target="_blank" rel="noopener" aria-label="${esc(b.naam || b.url)} openen"><i class="ti ti-external-link"></i></a>`:""}<button class="icon-btn" data-bd="${i}" title="Verwijderen"><i class="ti ti-x"></i></button></div></div>`).join("");
+  openDlg(`<div class="dlgh"><h2>Instellingen</h2><button class="icon-btn" data-close aria-label="Sluiten"><i class="ti ti-x"></i></button></div>
     <div class="dlgb">
       <h3>Reistijd</h3><div class="g2"><label>Max reistijd enkele reis (min)<input class="in" type="number" id="maxR" min="0" step="5" value="${s.maxReistijd}"></label></div>
       <h3>Documentversies</h3><div class="g2"><label>Cv-versies (één per regel)<textarea class="in" id="cvs">${esc(s.cvVersies.join("\n"))}</textarea></label><label>Motivatiebrieven (één per regel)<textarea class="in" id="mots">${esc(s.motivatieVersies.join("\n"))}</textarea></label></div>
@@ -1253,7 +1253,7 @@ document.addEventListener("keydown", e => {
   else if(k === "v"){ ui.view = {list:"board", board:"kaart"}[ui.view] || "list"; ui.zoek = false; saveUi(); render(); }
   else if(k === "f"){ const s = document.querySelector(".flt summary"); if(s){ e.preventDefault(); s.focus(); } }
   else if(k === "z"){ ui.zoek = true; ui.view = "list"; saveUi(); render(); }
-  else if(k === "?"){ openDlg(`<div class="dlgh"><h2>Sneltoetsen</h2><button class="icon-btn" data-close><i class="ti ti-x"></i></button></div><div class="dlgb" style="padding-top:14px">${keysHtml()}</div>`); }
+  else if(k === "?"){ openDlg(`<div class="dlgh"><h2>Sneltoetsen</h2><button class="icon-btn" data-close aria-label="Sluiten"><i class="ti ti-x"></i></button></div><div class="dlgb" style="padding-top:14px">${keysHtml()}</div>`); }
   else if(k === "escape"){ $("#app").classList.remove("show-detail"); }
   else if(!it) return;
   else if(k === "x" && ui.view === "list" && !ui.zoek){ ui.checked.has(it.id) ? ui.checked.delete(it.id) : ui.checked.add(it.id); renderList(); }
