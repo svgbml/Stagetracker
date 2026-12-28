@@ -15,7 +15,8 @@ Indeling als een mailprogramma: mappen links, lijst in het midden, leesvenster r
 - **Leesvenster**: alle gegevens direct bewerkbaar, contactpersoon, cv-/briefversie, notities en tijdlijn.
 - **Sollicitatiemail** (`M`): maakt een concept uit je eigen sjabloon en de gegevens van de vacature. Je opent het in Gmail of je mailprogramma, of kopieert de tekst. De app verstuurt zelf niets.
 - **Gesprek voorbereiden** (`G`): één blad per bedrijf met afspraak, notities, eigen voorbeelden per techniek, vragen met ruimte voor je antwoord en wat je meeneemt. Afdrukken en kopiëren kan; de afspraak gaat mee in de agenda-export. De vragenlijst is van Stagetracker zelf.
-- **Volgende actie** per plek met datum, *Gedaan* en *+3 dagen*. Smart-mappen *Te laat* en *Deze week*. Bij *Verstuurd* komt automatisch een follow-up over 10 dagen.
+- **Volgende actie** per plek met datum, *Gedaan* en *+3 dagen*. Smart-mappen *Te laat* en *Deze week*. 
+- **Opvolgen**: na *Verstuurd* komt er een herinnering voor een opvolgmail, standaard na 10 dagen en nooit in het weekend, hooguit twee keer (instelbaar). Is hij aan de beurt, dan staat er een balk boven de lijst en een aantal bij *Opvolgen*. Het concept komt uit een eigen sjabloon; ook deze mail verstuur je zelf. De app geeft geen melding als hij dicht is: zet de herinnering daarvoor met één klik in Google Agenda of exporteer de `.ics`.
 - **Filterbalk** (`F`): soort, sector, plaats, reistijd, deadline, toegevoegd en bron, met aantallen per keuze. Combineren kan, ook in de pijplijn. Verlopen en offline vacatures zijn standaard verborgen.
 - **Opgeslagen zoekopdrachten**: bewaar een combinatie van zoektekst en filters; ze staan links in het menu.
 - **Zoekbalk**: `PCR -senior "den haag"`. Een woord met `-` ervoor wordt uitgesloten. Filters typen kan ook: `label:afstuderen status:gesprek plaats:breda sector:forensisch bron:laboratorium.nl deadline:<30d reistijd:<60`.
