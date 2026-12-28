@@ -237,6 +237,7 @@ dialog::backdrop{background:rgba(0,0,0,.35)}
 <div class="toast" id="toast"></div>
 <div id="print"></div>
 
+<script src="feedback.js"></script>
 <script>
 {
 "use strict";
@@ -1236,8 +1237,10 @@ function settingsDlg(){
       <h3>Bronnen</h3><p class="sub" style="margin:0 0 8px">Verschijnen ook onder Zoeken op het web. Zet <code>{q}</code> in de URL om de zoekopdracht mee te geven.</p><div id="bronnen">${bronRows()}</div><button class="btn sm" id="addBron"><i class="ti ti-plus"></i>Bron</button>
       <h3>Data</h3><p class="sub" style="margin:0 0 8px">Je data staat alleen in deze browser. Exporteer als back-up of om op een ander apparaat te importeren.</p>
       <div class="inrow" style="flex-wrap:wrap"><button class="btn sm" id="exp"><i class="ti ti-download"></i>Export JSON</button><button class="btn sm" id="imp"><i class="ti ti-upload"></i>Import JSON</button><button class="btn sm" id="csv"><i class="ti ti-table-export"></i>Export CSV</button><button class="btn sm" id="scanFile"><i class="ti ti-file-import"></i>Scanbestand laden</button><button class="btn sm" id="wipe" style="color:var(--danger)"><i class="ti ti-trash"></i>Alles wissen</button></div>
+      <div id="feedback"></div>
       <h3>Sneltoetsen</h3>${keysHtml()}
     </div>`, d => {
+    feedback(d.querySelector("#feedback"), { id: "Stagetracker", version: "" });
     const lines = v => v.split("\n").map(x=>x.trim()).filter(Boolean);
     d.querySelector("#maxR").onchange = e => { s.maxReistijd = Number(e.target.value)||0; save(); render(true); };
     d.querySelector("#ovD").onchange = e => { s.opvolgDagen = Math.max(0, Math.min(90, Math.round(Number(e.target.value)||0))); e.target.value = s.opvolgDagen; save(); };
