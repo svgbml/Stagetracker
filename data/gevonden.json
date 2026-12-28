@@ -11,7 +11,8 @@
       "deadline": "",
       "link": "https://magnet.me/en/opportunity/1100782/intern--life-sciences-molecular-virology--discovery---technology",
       "notities": "Laatstejaars BSc/MSc life sciences, 6–9 maanden fulltime, vaccinonderzoek (virologie, celkweek). Stagevergoeding €500/mnd. Of hij nog open is kon niet gecontroleerd worden.",
-      "gevondenOp": "2026-11-14"
+      "gevondenOp": "2026-11-14",
+      "gesloten": "2026-12-28"
     },
     {
       "organisatie": "MSD Animal Health",
@@ -1187,35 +1188,39 @@
     }
   ],
   "scan": {
-    "laatst": "2026-12-28T11:25:50+00:00",
+    "laatst": "2026-12-28T14:49:05+00:00",
     "bronnen": [
       {
         "naam": "Laboratorium.nl",
         "ok": true,
-        "bekeken": 1,
-        "nieuw": 1,
-        "wachtrij": 0
+        "bekeken": 9,
+        "nieuw": 0,
+        "wachtrij": 0,
+        "datum": "2026-12-28"
       },
       {
         "naam": "AcademicTransfer",
         "ok": true,
         "bekeken": 120,
-        "nieuw": 3,
-        "wachtrij": 230
+        "nieuw": 0,
+        "wachtrij": 346,
+        "datum": "2026-12-28"
       },
       {
         "naam": "Magnet.me",
         "ok": true,
         "bekeken": 60,
-        "nieuw": 12,
-        "wachtrij": 115
+        "nieuw": 0,
+        "wachtrij": 189,
+        "datum": "2026-12-28"
       },
       {
         "naam": "Antoni van Leeuwenhoek",
         "ok": true,
-        "bekeken": 0,
+        "bekeken": 30,
         "nieuw": 0,
-        "wachtrij": 0
+        "wachtrij": 15,
+        "datum": "2026-12-28"
       }
     ]
   }
