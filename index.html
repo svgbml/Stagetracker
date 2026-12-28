@@ -158,6 +158,7 @@ dialog::backdrop{background:rgba(0,0,0,.35)}
   .g2{grid-template-columns:1fr}
 }
 .orgm{display:none}
+.herinner{display:flex;align-items:center;gap:8px;flex-wrap:wrap;padding:7px 12px;background:var(--warn-soft);color:var(--warn);border-bottom:1px solid var(--line)}.herinner span{flex:1}.herinner .btn{color:var(--text)}
 .filters{display:flex;flex-wrap:wrap;gap:6px;align-items:center;padding:7px 10px;border-bottom:1px solid var(--line);background:var(--side)}
 .flt{position:relative}
 .flt summary{list-style:none;cursor:pointer;border:1px solid var(--line-strong);background:var(--pane);border-radius:999px;padding:3px 10px;font-size:12px;white-space:nowrap;max-width:230px;overflow:hidden;text-overflow:ellipsis}
@@ -254,6 +255,7 @@ const FOLDERS = [
   {id:"genegeerd", label:"Genegeerd", icon:"ti-archive", st:["genegeerd"]},
   {id:"alles", label:"Alles", icon:"ti-stack-2", st:null}
 ];
+const SMART = {opvolgen:"Opvolgen", telaat:"Te laat", week:"Deze week"};
 const DROP_STATUS = {nieuw:"nieuw", interesse:"geinteresseerd", verstuurd:"gesolliciteerd", gesprek:"gesprek", genegeerd:"genegeerd"};
 const LABELS = [
   {id:"Stage jaar 3", kort:"Stage jr 3", c:"#7F77DD", bg:"#EEEDFE", fg:"#3C3489"},
@@ -278,7 +280,7 @@ const DEFAULT_BRONNEN = [
 
 /* Regels waarvan deze velden leeg zijn, vervallen; andere lege velden komen als [veld] in de mail. */
 const OPTIONEEL = ["technieken","telefoon","beschikbaar","referentie"];
-const VELDEN = ["aanhef","functie","organisatie","plaats","soort","naam","opleiding","telefoon","beschikbaar","technieken","referentie","link"];
+const VELDEN = ["aanhef","functie","organisatie","plaats","soort","naam","opleiding","telefoon","beschikbaar","technieken","referentie","verstuurd","link"];
 const mailTekst = midden => `{aanhef},\n\n${midden}\n\n[schrijf hier waarom deze plek bij je past]\n\nTijdens mijn opleiding heb ik ervaring opgedaan met {technieken}.\n\nIk ben beschikbaar vanaf {beschikbaar}.\n\nIn de bijlage vindt u mijn cv. Ik licht mijn motivatie graag toe in een gesprek.\n\nMet vriendelijke groet,\n\n{naam}\n{telefoon}`;
 const DEFAULT_SJABLONEN = [
   {id:"stage", naam:"Stage", soorten:["Stage jaar 3","Afstudeerstage"], taal:"nl", onderwerp:"Sollicitatie {soort}: {functie}",
@@ -288,8 +290,13 @@ const DEFAULT_SJABLONEN = [
   {id:"open", naam:"Open sollicitatie", soorten:["Open sollicitatie"], taal:"nl", onderwerp:"Open sollicitatie bij {organisatie}",
     tekst:mailTekst(`Graag informeer ik of er bij {organisatie} plek is voor een stage of functie in het laboratorium. Ik volg de opleiding {opleiding}.`)},
   {id:"engels", naam:"Engels", soorten:[], taal:"en", onderwerp:"Application: {functie}",
-    tekst:`{aanhef},\n\nI would like to apply for the position "{functie}" at {organisatie}. I am studying {opleiding}.\nReference: {referentie}\n\n[write here why this position suits you]\n\nDuring my studies I gained experience with {technieken}.\n\nI am available from {beschikbaar}.\n\nPlease find my CV attached. I would be glad to explain my motivation in an interview.\n\nKind regards,\n\n{naam}\n{telefoon}`}
+    tekst:`{aanhef},\n\nI would like to apply for the position "{functie}" at {organisatie}. I am studying {opleiding}.\nReference: {referentie}\n\n[write here why this position suits you]\n\nDuring my studies I gained experience with {technieken}.\n\nI am available from {beschikbaar}.\n\nPlease find my CV attached. I would be glad to explain my motivation in an interview.\n\nKind regards,\n\n{naam}\n{telefoon}`},
+  {id:"opvolg", naam:"Opvolgmail", doel:"opvolg", soorten:[], taal:"nl", onderwerp:"Vraag over mijn sollicitatie: {functie}",
+    tekst:`{aanhef},\n\nOp {verstuurd} stuurde ik u mijn sollicitatie voor "{functie}" bij {organisatie}. Kunt u mij laten weten hoe het met de procedure staat en wanneer ik een reactie kan verwachten?\nVacaturenummer: {referentie}\n\nIk heb nog steeds interesse en licht mijn motivatie graag toe.\n\nMet vriendelijke groet,\n\n{naam}\n{telefoon}`},
+  {id:"opvolg-en", naam:"Opvolgmail Engels", doel:"opvolg", soorten:[], taal:"en", onderwerp:"Question about my application: {functie}",
+    tekst:`{aanhef},\n\nOn {verstuurd} I sent you my application for "{functie}" at {organisatie}. Could you tell me the status of the procedure and when I can expect a reply?\nReference: {referentie}\n\nI am still interested and would be glad to explain my motivation.\n\nKind regards,\n\n{naam}\n{telefoon}`}
 ];
+const OPVOLG_ACTIE = "Opvolgmail sturen";
 const TECHNIEKEN = ["PCR","qPCR","DNA-isolatie","NGS","sequencing","HPLC","LC-MS","GC-MS","celkweek","ELISA","flowcytometrie","immunohistochemie","microscopie","histologie","cytologie","Western blot","gelelektroforese","GMP","ISO 15189","ISO 17025"];
 
 /* ===== helpers ===== */
@@ -312,7 +319,7 @@ const hostOf = u => { try{ return new URL(u).hostname.replace(/^www\./,""); }cat
 const isOpen = it => OPEN.includes(it.status);
 
 /* ===== data ===== */
-function blank(){ return {versie:2, items:[], settings:{maxReistijd:90, cvVersies:["cv-v1"], motivatieVersies:["motivatie-algemeen-v1"], bronnen:DEFAULT_BRONNEN, zoekopdrachten:[], profiel:{naam:"", opleiding:"", telefoon:"", beschikbaar:"", technieken:[]}, sjablonen:structuredClone(DEFAULT_SJABLONEN)}, bedrijven:{}, genegeerd:[]}; }
+function blank(){ return {versie:2, items:[], settings:{maxReistijd:90, cvVersies:["cv-v1"], motivatieVersies:["motivatie-algemeen-v1"], bronnen:DEFAULT_BRONNEN, zoekopdrachten:[], profiel:{naam:"", opleiding:"", telefoon:"", beschikbaar:"", technieken:[]}, sjablonen:structuredClone(DEFAULT_SJABLONEN), opvolgDagen:10, opvolgKeer:2, opvolgSjablonen:true}, bedrijven:{}, genegeerd:[]}; }
 function migrate(it){
   it = Object.fromEntries(Object.entries(it||{}).filter(([,v]) => v !== undefined));
   const o = Object.assign({id:uid(), organisatie:"", functie:"", soort:"Stage jaar 3", sector:"Forensisch", locatie:"", reistijd:"", deadline:"", start:"", link:"",
@@ -327,8 +334,10 @@ function migrate(it){
   o.reistijd = o.reistijd === "" || o.reistijd == null || isNaN(Number(o.reistijd)) ? "" : Number(o.reistijd);
   return o;
 }
+/* Bewaarde instellingen van voor de opvolgmail hebben die sjablonen nog niet. */
+function metOpvolg(s){ if(s && Array.isArray(s.sjablonen) && !s.opvolgSjablonen){ s.sjablonen.push(...structuredClone(DEFAULT_SJABLONEN.filter(x => x.doel === "opvolg" && !s.sjablonen.some(y => y.id === x.id)))); s.opvolgSjablonen = true; } return s; }
 function load(){
-  try{ const d = JSON.parse(localStorage.getItem(STORE)); if(d && Array.isArray(d.items)){ const b = blank(); b.items = d.items.map(migrate); b.settings = Object.assign(b.settings, d.settings||{}); b.settings.profiel = Object.assign(blank().settings.profiel, b.settings.profiel); b.genegeerd = d.genegeerd||[]; b.bedrijven = d.bedrijven||{}; return b; } }catch(e){}
+  try{ const d = JSON.parse(localStorage.getItem(STORE)); if(d && Array.isArray(d.items)){ const b = blank(); b.items = d.items.map(migrate); b.settings = Object.assign(b.settings, metOpvolg(d.settings)||{}); b.settings.profiel = Object.assign(blank().settings.profiel, b.settings.profiel); b.genegeerd = d.genegeerd||[]; b.bedrijven = d.bedrijven||{}; return b; } }catch(e){}
   return blank();
 }
 let db = load();
@@ -337,10 +346,30 @@ const get = id => db.items.find(i => i.id === id);
 function log(it, tekst){ it.historie.unshift({datum:today(), tekst}); }
 function setStatus(it, s){
   if(!it || it.status === s) return;
+  if(isOpvolg(it)) it.actie = {tekst:"", datum:""};
   it.status = s; it.gelezen = true; log(it, `Status: ${ST[s].label}`);
-  if(s === "gesolliciteerd" && !it.actie.tekst){ it.actie = {tekst:"Follow-up sturen", datum:addDays(today(),10)}; toast("Volgende actie: follow-up over 10 dagen"); }
+  if(s === "gesolliciteerd"){ it.verstuurd = today(); it.opgevolgd = 0; delete it.opvolgMail;
+    if(db.settings.opvolgDagen) toast(it.actie.tekst ? "Er staat al een actie; plan de opvolgmail zelf in" : `Herinnering voor een opvolgmail op ${fmt(planOpvolg(it))}`); }
   if(!isOpen(it)) it.actie = {tekst:"", datum:""};
 }
+
+/* ===== opvolgen ===== */
+const isOpvolg = it => it.status === "gesolliciteerd" && /follow-?up|opvolg/i.test(it.actie.tekst);
+const moetOpvolgen = it => isOpvolg(it) && !!it.actie.datum && days(it.actie.datum) <= 0;
+const verstuurdOp = it => it.verstuurd || (it.historie.find(h => h.tekst === `Status: ${ST.gesolliciteerd.label}`)||{}).datum || "";
+const werkdag = d => addDays(d, {6:2, 0:1}[new Date(d+"T00:00").getDay()] || 0);
+function planOpvolg(it, vanaf = today()){ const d = werkdag(addDays(vanaf, db.settings.opvolgDagen || 10)); it.actie = {tekst:OPVOLG_ACTIE, datum:d}; return d; }
+function opvolgKlaar(it){
+  it.opgevolgd = (it.opgevolgd||0) + 1; delete it.opvolgMail; it.actie = {tekst:"", datum:""};
+  log(it, it.opgevolgd > 1 ? `Opvolgmail ${it.opgevolgd} verstuurd` : "Opvolgmail verstuurd");
+  const nog = db.settings.opvolgDagen && it.opgevolgd < db.settings.opvolgKeer;
+  toast(nog ? `Volgende herinnering op ${fmt(planOpvolg(it))}` : "Opvolgmail afgevinkt");
+}
+function herinnerBalk(){
+  const n = db.items.filter(moetOpvolgen).length;
+  return n && ui.smart !== "opvolgen" ? `<div class="herinner" role="status"><i class="ti ti-mail-forward"></i><span>${n === 1 ? "1 sollicitatie wacht" : `${n} sollicitaties wachten`} op een opvolgmail</span><button class="btn sm" id="hToon">Bekijken</button></div>` : "";
+}
+const agendaUrl = it => `https://calendar.google.com/calendar/render?action=TEMPLATE&text=${enc(`${it.actie.tekst}: ${it.organisatie}`)}&dates=${it.actie.datum.replace(/-/g,"")}/${addDays(it.actie.datum,1).replace(/-/g,"")}&details=${enc([it.functie, it.link].filter(Boolean).join("\n"))}`;
 
 /* ===== state ===== */
 const ui = {zoek:false, zoekForm:null, view:"list", folder:"nieuw", f:null, openF:null, smart:null, q:"", sel:null, checked:new Set(), sort:"deadline"};
@@ -400,6 +429,7 @@ function matchQuery(it, f){
 function actieDue(it){ return isOpen(it) && it.actie.datum ? days(it.actie.datum) : null; }
 function smartMatch(it, s){
   const d = actieDue(it);
+  if(s === "opvolgen") return moetOpvolgen(it);
   if(s === "telaat") return d != null && d < 0;
   if(s === "week") return d != null && d >= 0 && d <= 7 || (isOpen(it) && ["nieuw","geinteresseerd"].includes(it.status) && it.deadline && days(it.deadline) >= 0 && days(it.deadline) <= 7);
   return true;
@@ -434,6 +464,7 @@ function filterBar(){
 }
 function wisFilters(){ ui.f = leegFilter(); ui.openF = null; ui.q = ""; $("#q").value = ""; $("#qClear").hidden = true; ui.checked.clear(); saveUi(); render(); }
 function bindFilterBar(){
+  const ht = $("#hToon"); if(ht) ht.onclick = () => { ui.view = "list"; ui.smart = "opvolgen"; ui.zoek = false; wisFilters(); };
   const bar = $("#filters"); if(!bar) return;
   bar.querySelectorAll(".flt").forEach(d => {
     const k = d.dataset.flt;
@@ -477,7 +508,7 @@ function renderSide(){
   const base = baseFilter();
   const cnt = st => base.filter(i => st ? st.includes(i.status) : true).length;
   const unread = base.filter(i => i.status === "nieuw" && !i.gelezen).length;
-  const late = base.filter(i => smartMatch(i,"telaat")).length, week = base.filter(i => smartMatch(i,"week")).length;
+  const late = base.filter(i => smartMatch(i,"telaat")).length, week = base.filter(i => smartMatch(i,"week")).length, volg = base.filter(moetOpvolgen).length;
   const folders = ui.view === "board" ? FOLDERS.filter(f => ["nieuw","genegeerd","alles"].includes(f.id)) : FOLDERS;
   $("#side").innerHTML = `
     <button class="nav ${ui.zoek?"on":""}" data-zoek="1" style="margin-bottom:4px"><i class="ti ti-world-search"></i>Zoeken op het web</button>
@@ -487,6 +518,7 @@ function renderSide(){
     ${LABELS.map(l => `<button class="nav ${ui.f.soort.includes(l.id) ? "on":""}" aria-pressed="${ui.f.soort.includes(l.id)}" data-label="${esc(l.id)}"><span class="dot" style="background:${l.c}"></span>${esc(l.kort)}<span class="n">${db.items.filter(i=>i.soort===l.id && isOpen(i) && (ui.f.verlopen || !isVerlopen(i))).length || ""}</span></button>`).join("")}
     ${db.settings.zoekopdrachten.length ? `<h4>Opgeslagen</h4>${db.settings.zoekopdrachten.map(z => `<div class="navrow"><button class="nav" data-zq="${esc(z.id)}"><i class="ti ti-bookmark"></i><span style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${esc(z.naam)}</span><span class="n">${opgeslagenTreffers(z).length||""}</span></button><button class="icon-btn" data-zqx="${esc(z.id)}" title="Zoekopdracht verwijderen" aria-label="${esc(z.naam)} verwijderen"><i class="ti ti-x"></i></button></div>`).join("")}` : ""}
     <h4>Volgende acties</h4>
+    <button class="nav ${!ui.zoek && ui.smart==="opvolgen"?"on":""}" data-smart="opvolgen"><i class="ti ti-mail-forward"></i>Opvolgen<span class="n ${volg?"red":""}">${volg||""}</span></button>
     <button class="nav ${!ui.zoek && ui.smart==="telaat"?"on":""}" data-smart="telaat"><i class="ti ti-alert-circle"></i>Te laat<span class="n ${late?"red":""}">${late||""}</span></button>
     <button class="nav ${!ui.zoek && ui.smart==="week"?"on":""}" data-smart="week"><i class="ti ti-clock"></i>Deze week<span class="n">${week||""}</span></button>`;
   $("#side").querySelectorAll("[data-folder]").forEach(b => {
@@ -512,7 +544,7 @@ function dateCell(it){
 }
 function renderList(){
   const arr = visible();
-  const title = ui.smart ? (ui.smart==="telaat"?"Te laat":"Deze week") : FOLDERS.find(f=>f.id===ui.folder)?.label;
+  const title = ui.smart ? SMART[ui.smart] : FOLDERS.find(f=>f.id===ui.folder)?.label;
   const n = ui.checked.size;
   $("#mid").innerHTML = `
     <div class="bar">
@@ -526,7 +558,7 @@ function renderList(){
       <span class="sp"></span>
       <select id="sort" title="Sorteren" aria-label="Sorteren"><option value="deadline">Deadline</option><option value="actie">Volgende actie</option><option value="org">Organisatie</option><option value="reistijd">Reistijd</option><option value="toegevoegd">Nieuwste eerst</option></select>
     </div>
-    ${filterBar()}
+    ${herinnerBalk()}${filterBar()}
     <div class="list" id="list">
       ${arr.length ? arr.map(it => `
         <div class="row ${ui.sel===it.id?"sel":""} ${it.gelezen?"":"unread"}" data-id="${it.id}" draggable="true">
@@ -593,7 +625,7 @@ function renderBoard(){
   const nNew = base.filter(i => i.status === "nieuw").length;
   $("#mid").innerHTML = `
     <div class="bar"><span class="title">Pijplijn</span><span class="sub">${nNew ? `${nNew} nieuwe vondst${nNew>1?"en":""} in <a href="#" id="toNew">Nieuw</a>` : ""}</span><span class="sp"></span><span class="sub">Sleep kaarten tussen kolommen</span></div>
-    ${filterBar()}
+    ${herinnerBalk()}${filterBar()}
     <div class="board">
       ${col("geinteresseerd","Interesse")}${col("gesolliciteerd","Verstuurd")}${col("gesprek","Gesprek")}
       <div class="col"><div class="colh">Resultaat<span>${acc.length+rej.length}</span></div>
@@ -642,7 +674,7 @@ function renderDetail(){
         <div class="inrow"><input class="f" data-k="actie.tekst" value="${esc(it.actie.tekst)}" placeholder="Bijv. motivatiebrief schrijven, nabellen…" style="flex:1"><input class="f" type="date" aria-label="Datum volgende actie" data-k="actie.datum" value="${esc(it.actie.datum)}" style="width:140px"></div>
         ${it.actie.tekst ? `<div class="inrow" style="margin-top:6px"><button class="btn sm" id="done"><i class="ti ti-check"></i>Gedaan</button><button class="btn sm" id="snooze"><i class="ti ti-clock-plus"></i>+3 dagen</button>${ad!=null?`<span class="sub ${ad<0?"late":""}" style="margin-left:auto;font-size:12px">${ad<0?`${-ad} dag${ad===-1?"":"en"} te laat`:ad===0?"vandaag":`over ${ad} dag${ad===1?"":"en"}`}</span>`:""}</div>` : ""}
       </div></div>` : ""}
-    ${isOpen(it) ? `<div class="dsec inrow" style="flex-wrap:wrap">${it.status !== "gesprek" ? `<button class="btn sm" id="mailBtn"><i class="ti ti-mail"></i>${it.mail ? "Conceptmail openen" : "Mail opstellen"}</button>` : ""}${it.status !== "nieuw" || blad ? `<button class="btn sm" id="gesprekBtn"><i class="ti ti-users"></i>Gesprek voorbereiden</button>` : ""}${blad?.datum ? `<span class="sub" style="font-size:12px">Gesprek ${fmt(blad.datum, true)}${blad.tijd ? `, ${esc(blad.tijd)}` : ""}</span>` : it.mail && it.status !== "gesprek" ? `<span class="sub" style="font-size:12px">Mail bewaard ${fmt(it.mail.datum)}</span>` : ""}</div>` : ""}
+    ${isOpen(it) ? `<div class="dsec inrow" style="flex-wrap:wrap">${it.status === "gesolliciteerd" ? `<button class="btn sm ${moetOpvolgen(it)?"primary":""}" id="opvolgBtn"><i class="ti ti-mail-forward"></i>Opvolgmail</button>${isOpvolg(it) && it.actie.datum && !moetOpvolgen(it) ? `<a class="btn sm" style="text-decoration:none;color:inherit" href="${esc(agendaUrl(it))}" target="_blank" rel="noopener"><i class="ti ti-calendar-plus"></i>In Google Agenda</a>` : !isOpvolg(it) && !it.actie.tekst && (it.opgevolgd||0) < db.settings.opvolgKeer ? `<button class="btn sm" id="planBtn"><i class="ti ti-bell"></i>Herinnering plannen</button>` : ""}` : it.status !== "gesprek" ? `<button class="btn sm" id="mailBtn"><i class="ti ti-mail"></i>${it.mail ? "Conceptmail openen" : "Mail opstellen"}</button>` : ""}${it.status !== "nieuw" || blad ? `<button class="btn sm" id="gesprekBtn"><i class="ti ti-users"></i>Gesprek voorbereiden</button>` : ""}${blad?.datum ? `<span class="sub" style="font-size:12px">Gesprek ${fmt(blad.datum, true)}${blad.tijd ? `, ${esc(blad.tijd)}` : ""}</span>` : it.mail && !["gesprek","gesolliciteerd"].includes(it.status) ? `<span class="sub" style="font-size:12px">Mail bewaard ${fmt(it.mail.datum)}</span>` : ""}</div>` : ""}
     <div class="dsec"><h5>Contact</h5>
       <div class="inrow" style="align-items:flex-start"><span class="av lg">${esc(initials(it.contact))}</span>
         <div style="flex:1;display:grid;gap:2px"><input class="f" data-k="contact" value="${esc(it.contact)}" placeholder="Naam contactpersoon"><input class="f" data-k="contactFunctie" value="${esc(it.contactFunctie)}" placeholder="Functie"><input class="f" data-k="contactInfo" value="${esc(it.contactInfo)}" placeholder="E-mail of telefoon"></div></div>
@@ -654,7 +686,7 @@ function renderDetail(){
         <label for="d-sector">Sector</label><select class="f" id="d-sector" data-k="sector">${opt(SECTOREN, it.sector)}</select>
         <label>Locatie</label><div class="inrow"><input class="f" data-k="locatie" value="${esc(it.locatie)}" placeholder="Plaats">${it.locatie ? `<a class="icon-btn" href="${esc(routeUrl(`${it.organisatie}, ${it.locatie}`))}" target="_blank" rel="noopener" title="OV-route vanaf Tilburg in Google Maps" aria-label="OV-route vanaf Tilburg"><i class="ti ti-route"></i></a>` : ""}</div>
         <label>Reistijd (min)</label><input class="f" type="number" min="0" step="5" data-k="reistijd" value="${esc(it.reistijd)}" placeholder="${reis === "" ? "Enkele reis" : `Schatting: ${reis}`}">
-        <label for="d-deadline">Deadline</label><input class="f" id="d-deadline" type="date" data-k="deadline" value="${esc(it.deadline)}">
+        ${it.status === "gesolliciteerd" ? `<label for="d-verstuurd">Verstuurd op</label><input class="f" id="d-verstuurd" type="date" data-k="verstuurd" value="${esc(verstuurdOp(it))}">` : ""}<label for="d-deadline">Deadline</label><input class="f" id="d-deadline" type="date" data-k="deadline" value="${esc(it.deadline)}">
         <label for="d-start">Start</label><input class="f" id="d-start" type="date" data-k="start" value="${esc(it.start)}">
         <label>Link</label><div class="inrow"><input class="f" type="url" data-k="link" value="${esc(it.link)}" placeholder="https://">${safeUrl(it.link)?`<a class="icon-btn" href="${esc(safeUrl(it.link))}" target="_blank" rel="noopener" title="Openen"><i class="ti ti-external-link"></i></a>`:""}</div>
         <label for="d-cv">Cv</label><select class="f" id="d-cv" data-k="cv">${opt(db.settings.cvVersies, it.cv, true)}</select>
@@ -668,16 +700,19 @@ function renderDetail(){
     if(k === "status"){ setStatus(it, v); save(); render(); return; }
     if(k === "reistijd") v = v === "" ? "" : Number(v);
     if(k.startsWith("actie.")) it.actie[k.slice(6)] = v; else { const oud = bedrijfKey(it); it[k] = v; if(k === "organisatie") verhuisBlad(oud, bedrijfKey(it)); }
+    if(k === "verstuurd" && v && isOpvolg(it) && !it.opgevolgd) planOpvolg(it, v);
     if(k === "soort") log(it, `Label: ${labelOf(v).kort}`);
     save(); renderSide(); if(!ui.zoek) renderMid();
-    if(["soort","reistijd","deadline","contact","actie.tekst","actie.datum","organisatie","locatie"].includes(k)) renderDetail();
+    if(["soort","reistijd","deadline","verstuurd","contact","actie.tekst","actie.datum","organisatie","locatie"].includes(k)) renderDetail();
   });
   el.querySelectorAll("[data-set]").forEach(b => b.onclick = () => { setStatus(it, b.dataset.set); save(); if(b.dataset.set==="genegeerd") moveSel(1, true); render(); });
-  const done = $("#done"); if(done) done.onclick = () => { log(it, `Gedaan: ${it.actie.tekst}`); it.actie = {tekst:"", datum:""}; save(); render(); toast("Gedaan – wat is de volgende stap?"); setTimeout(()=>{ const f = el.querySelector('[data-k="actie.tekst"]'); f && f.focus(); }, 30); };
+  const done = $("#done"); if(done) done.onclick = () => { if(isOpvolg(it)){ opvolgKlaar(it); save(); render(true); return; } log(it, `Gedaan: ${it.actie.tekst}`); it.actie = {tekst:"", datum:""}; save(); render(); toast("Gedaan – wat is de volgende stap?"); setTimeout(()=>{ const f = el.querySelector('[data-k="actie.tekst"]'); f && f.focus(); }, 30); };
   const sn = $("#snooze"); if(sn) sn.onclick = () => { it.actie.datum = addDays(it.actie.datum && days(it.actie.datum) > 0 ? it.actie.datum : today(), 3); save(); render(); };
   $("#del").onclick = () => confirmDlg(`“${it.functie || it.organisatie || "Deze plek"}” verwijderen?${bladWeg(it) ? " De gespreksvoorbereiding van dit bedrijf gaat ook weg." : ""}`, "Verwijderen", () => { if(bladWeg(it)) delete db.bedrijven[bedrijfKey(it)]; db.items = db.items.filter(i => i.id !== it.id); ui.sel = null; save(); render(); });
   $("#itemIcs").onclick = () => { const ev = events().filter(e => e.it.id === it.id); ev.length ? downloadIcs(ev, `${(it.organisatie||"plek").replace(/\W+/g,"-")}.ics`) : toast("Vul een deadline of volgende actie met datum in"); };
   const mb = $("#mailBtn"); if(mb) mb.onclick = () => mailDlg(it);
+  const ob = $("#opvolgBtn"); if(ob) ob.onclick = () => mailDlg(it, "opvolg");
+  const pb = $("#planBtn"); if(pb) pb.onclick = () => { toast(`Herinnering op ${fmt(planOpvolg(it))}`); save(); render(true); };
   const gb = $("#gesprekBtn"); if(gb) gb.onclick = () => gesprekDlg(it);
   $("#back").onclick = () => { $("#app").classList.remove("show-detail"); if(ui.view === "kaart" && !ui.zoek) renderKaart(); };
 }
@@ -798,40 +833,44 @@ function leesVacature(t){
   const ref = t.match(/(?:vacaturenummer|vacature-?id|referentie(?:nummer)?|reference(?: number)?|job id|req(?:uisition)? id)\s*[:#]?\s*([A-Z0-9][A-Z0-9./-]*\d[A-Z0-9/-]*)/i);
   return {mail:adressen[0]||"", contact:wie ? wie[1].trim() : "", referentie:ref ? ref[1] : "", genoemd:TECHNIEKEN.concat(db.settings.profiel.technieken).filter((x,i,a) => a.findIndex(y => norm(y) === norm(x)) === i && heeftWoord(t, x))};
 }
-function kiesSjabloon(it){
-  const s = db.settings.sjablonen, engels = /\b(intern|internship|technician|analyst|scientist|specialist in|research(er)?|graduation|and|of)\b/i.test(it.functie) && !/\b(stage|analist|medewerker|stagiair|bijbaan|van|en|bij|voor|onderzoeker|laborant)\b/i.test(it.functie);
-  return (engels && s.find(x => x.taal === "en")) || s.find(x => x.soorten.includes(it.soort)) || s[0];
+const isEngels = it => /\b(intern|internship|technician|analyst|scientist|specialist in|research(er)?|graduation|and|of)\b/i.test(it.functie) && !/\b(stage|analist|medewerker|stagiair|bijbaan|van|en|bij|voor|onderzoeker|laborant)\b/i.test(it.functie);
+const sjablonenVoor = doel => { const kies = a => a.filter(x => (x.doel||"mail") === doel), s = kies(db.settings.sjablonen); return s.length ? s : kies(DEFAULT_SJABLONEN); };
+function kiesSjabloon(it, doel = "mail"){
+  const s = sjablonenVoor(doel), eerder = doel === "opvolg" && it.mail && db.settings.sjablonen.find(x => x.id === it.mail.sjabloon), engels = eerder ? eerder.taal === "en" : isEngels(it);
+  return (engels && s.find(x => x.taal === "en")) || s.find(x => x.soorten.includes(it.soort)) || s.find(x => x.taal !== "en") || s[0];
 }
 function mailWaarden(it, sj){
   const p = db.settings.profiel, en = sj.taal === "en", v = it.vacature || {};
   const bron = `${it.functie} ${it.notities}`, genoemd = p.technieken.filter(t => heeftWoord(bron, t) || (v.genoemd||[]).some(g => norm(g) === norm(t)));
   return {aanhef:it.contact ? `${en?"Dear":"Beste"} ${it.contact}` : en ? "Dear Sir or Madam" : "Geachte heer of mevrouw", functie:kaleFunctie(it.functie), organisatie:it.organisatie, plaats:it.locatie ? plaatsOf(it) : "",
     soort:{"Stage jaar 3":"stage","Afstudeerstage":"afstudeerstage","Bijbaan":"bijbaan","Open sollicitatie":"open sollicitatie"}[it.soort] || "vacature",
-    naam:p.naam, opleiding:p.opleiding, telefoon:p.telefoon, beschikbaar:p.beschikbaar, technieken:opsomming(genoemd, en?"and":"en"), referentie:v.referentie||"", link:it.link};
+    naam:p.naam, opleiding:p.opleiding, telefoon:p.telefoon, beschikbaar:p.beschikbaar, technieken:opsomming(genoemd, en?"and":"en"), referentie:v.referentie||"", link:it.link,
+    verstuurd:verstuurdOp(it) ? new Date(verstuurdOp(it)+"T00:00").toLocaleDateString(en?"en-GB":"nl-NL", {day:"numeric", month:"long"}) : ""};
 }
 function vulSjabloon(tekst, w){
   return tekst.split("\n").filter(r => !OPTIONEEL.some(k => r.includes(`{${k}}`) && !w[k]))
     .map(r => r.replace(/\{(\w+)\}/g, (m, k) => VELDEN.includes(k) ? w[k] || `[${k}]` : m)).join("\n").replace(/\n{3,}/g,"\n\n").trim();
 }
 function maakMail(it, sj){ const w = mailWaarden(it, sj); return {sjabloon:sj.id, aan:it.mail?.aan || mailVan(it.contactInfo), onderwerp:vulSjabloon(sj.onderwerp, w), tekst:vulSjabloon(sj.tekst, w), datum:today()}; }
-function mailDlg(it){
+function mailDlg(it, doel = "mail"){
+  const opvolg = doel === "opvolg", veld = opvolg ? "opvolgMail" : "mail";
   if(!db.settings.sjablonen.length) db.settings.sjablonen = structuredClone(DEFAULT_SJABLONEN);
-  if(!it.mail) it.mail = maakMail(it, kiesSjabloon(it));
+  if(!it[veld]) it[veld] = maakMail(it, kiesSjabloon(it, doel));
   let vorige = null;
-  openDlg(`<div class="dlgh"><h2>Mail aan ${esc(it.organisatie || "organisatie")}</h2><button class="icon-btn" data-close aria-label="Sluiten"><i class="ti ti-x"></i></button></div>
+  openDlg(`<div class="dlgh"><h2>${opvolg ? "Opvolgmail" : "Mail"} aan ${esc(it.organisatie || "organisatie")}</h2><button class="icon-btn" data-close aria-label="Sluiten"><i class="ti ti-x"></i></button></div>
     <div class="dlgb">
       <div class="mailgrid">
-        <label for="mSj">Sjabloon</label><div class="inrow" style="flex-wrap:wrap"><select class="in" id="mSj" style="flex:1;min-width:140px">${opt(db.settings.sjablonen.map(x => ({v:x.id, l:x.naam})), it.mail.sjabloon)}</select><button class="btn sm" id="mVul">Opnieuw invullen</button><button class="btn sm" id="mTerug" hidden>Vorige tekst terug</button><button class="btn sm" id="mBeheer">Sjablonen en gegevens</button></div>
+        <label for="mSj">Sjabloon</label><div class="inrow" style="flex-wrap:wrap"><select class="in" id="mSj" style="flex:1;min-width:140px">${opt(sjablonenVoor(doel).map(x => ({v:x.id, l:x.naam})), it[veld].sjabloon)}</select><button class="btn sm" id="mVul">Opnieuw invullen</button><button class="btn sm" id="mTerug" hidden>Vorige tekst terug</button><button class="btn sm" id="mBeheer">Sjablonen en gegevens</button></div>
         <label for="mAan">Aan</label><input class="in" id="mAan" type="email" placeholder="Leeg laten als je via een formulier solliciteert">
         <label for="mOnd">Onderwerp</label><input class="in" id="mOnd">
         <label for="mTekst">Tekst</label><textarea class="in mailbody" id="mTekst"></textarea>
       </div>
       <div id="mNote" role="status"></div>
       <details><summary>Vacaturetekst plakken</summary><p class="sub" style="margin:6px 0">Haalt het e-mailadres, de contactpersoon, het vacaturenummer en genoemde technieken uit de tekst. Blijft in deze browser.</p><textarea class="in" id="mVac" aria-label="Vacaturetekst"></textarea><button class="btn sm" id="mLees" style="margin-top:6px">Gegevens overnemen</button><p class="sub" id="mGevonden" style="margin:6px 0 0"></p></details>
-      <div class="inrow" style="flex-wrap:wrap;margin-top:16px"><button class="btn primary" id="mGmail">Openen in Gmail</button><button class="btn" id="mApp">Openen in mailprogramma</button><button class="btn" id="mKopie">Tekst kopiëren</button><span style="flex:1"></span>${it.status !== "gesolliciteerd" ? `<button class="btn" id="mKlaar">Markeer als verstuurd</button>` : ""}</div>
-      <p class="sub" style="margin:10px 0 0;font-size:12px">Stagetracker verstuurt niets. Je controleert en verstuurt de mail zelf, en voegt daar je bijlagen toe${it.cv ? ` (cv: ${esc(it.cv)}${it.motivatie ? `, brief: ${esc(it.motivatie)}` : ""})` : ""}.</p>
+      <div class="inrow" style="flex-wrap:wrap;margin-top:16px"><button class="btn primary" id="mGmail">Openen in Gmail</button><button class="btn" id="mApp">Openen in mailprogramma</button><button class="btn" id="mKopie">Tekst kopiëren</button><span style="flex:1"></span>${opvolg || it.status !== "gesolliciteerd" ? `<button class="btn" id="mKlaar">Markeer als verstuurd</button>` : ""}</div>
+      <p class="sub" style="margin:10px 0 0;font-size:12px">Stagetracker verstuurt niets. Je controleert en verstuurt de mail zelf${opvolg ? "" : ", en voegt daar je bijlagen toe"}${!opvolg && it.cv ? ` (cv: ${esc(it.cv)}${it.motivatie ? `, brief: ${esc(it.motivatie)}` : ""})` : ""}.</p>
     </div>`, d => {
-    const q = id => d.querySelector(id), m = () => it.mail;
+    const q = id => d.querySelector(id), m = () => it[veld];
     const toon = () => { q("#mAan").value = m().aan; q("#mOnd").value = m().onderwerp; q("#mTekst").value = m().tekst; q("#mSj").value = m().sjabloon; q("#mTerug").hidden = !vorige; check(); };
     const check = () => {
       const open = [...new Set(`${m().onderwerp}\n${m().tekst}`.match(/\[[^\]\n]+\]/g)||[])];
@@ -839,13 +878,13 @@ function mailDlg(it){
       q("#mNote").innerHTML = open.length || fout ? `<p class="note">${fout ? "Het e-mailadres klopt niet. " : ""}${open.length ? `Nog invullen: ${open.map(esc).join(", ")}` : ""}</p>` : "";
     };
     const bewaar = () => { m().datum = today(); save(); };
-    const vul = sj => { vorige = structuredClone(m()); it.mail = maakMail(it, sj); bewaar(); toon(); };
-    const sjab = () => db.settings.sjablonen.find(x => x.id === q("#mSj").value) || db.settings.sjablonen[0];
+    const vul = sj => { vorige = structuredClone(m()); it[veld] = maakMail(it, sj); bewaar(); toon(); };
+    const sjab = () => sjablonenVoor(doel).find(x => x.id === q("#mSj").value) || sjablonenVoor(doel)[0];
     [["#mAan","aan"],["#mOnd","onderwerp"],["#mTekst","tekst"]].forEach(([id, k]) => q(id).oninput = e => { m()[k] = k === "tekst" ? e.target.value : e.target.value.trim(); bewaar(); check(); });
     q("#mSj").onchange = () => vul(sjab());
     q("#mVul").onclick = () => vul(sjab());
-    q("#mTerug").onclick = () => { it.mail = vorige; vorige = null; bewaar(); toon(); };
-    q("#mBeheer").onclick = () => { d.close(); sjabloonDlg(sjab().id, () => mailDlg(it)); };
+    q("#mTerug").onclick = () => { it[veld] = vorige; vorige = null; bewaar(); toon(); };
+    q("#mBeheer").onclick = () => { d.close(); sjabloonDlg(sjab().id, () => mailDlg(it, doel)); };
     q("#mLees").onclick = () => {
       const v = leesVacature(q("#mVac").value), uit = [];
       if(v.contact && !it.contact){ it.contact = v.contact; uit.push(`contactpersoon ${v.contact}`); }
@@ -862,7 +901,7 @@ function mailDlg(it){
     q("#mGmail").onclick = () => window.open(url("gmail"), "_blank", "noopener");
     q("#mApp").onclick = () => { const u = url("app"); if(u.length > 2000) kopieer(m().tekst, "Tekst ook gekopieerd, voor het geval je mailprogramma hem afkapt"); location.href = u; };
     q("#mKopie").onclick = () => kopieer(m().tekst, "Tekst gekopieerd");
-    const k = q("#mKlaar"); if(k) k.onclick = () => { setStatus(it, "gesolliciteerd"); save(); d.close(); };
+    const k = q("#mKlaar"); if(k) k.onclick = () => { opvolg ? opvolgKlaar(it) : setStatus(it, "gesolliciteerd"); save(); d.close(); };
     d.addEventListener("close", () => render(true), {once:true});
     toon(); save();
   });
@@ -930,12 +969,12 @@ function steden(arr){
   return [...m.values()].map(s => { const r = Math.min(...s.its.map(reisVan)); return {...s, reis:r, band:BANDEN.findIndex(b => r <= b[0]), x:kx(s.p[1]), y:ky(s.p[0]), r:Math.min(20, 5 + 2.5*Math.sqrt(s.its.length))}; });
 }
 function renderKaart(){
-  const titel = ui.smart ? (ui.smart==="telaat"?"Te laat":"Deze week") : FOLDERS.find(f=>f.id===ui.folder)?.label;
+  const titel = ui.smart ? SMART[ui.smart] : FOLDERS.find(f=>f.id===ui.folder)?.label;
   const arr = visible(), st = kaart ? steden(arr).sort((a,b) => b.its.length - a.its.length) : [], zonder = kaart ? arr.filter(it => !puntVan(it)) : [];
   if(kaartStad && kaartStad !== "zonder" && !st.some(s => s.k === kaartStad) || kaartStad === "zonder" && !zonder.length) kaartStad = null;
   const stad = st.find(s => s.k === kaartStad), its = kaartStad === "zonder" ? zonder : stad?.its;
   const rij = it => `<button class="krow ${ui.sel===it.id?"sel":""}" data-id="${it.id}"><span>${esc(it.organisatie)||"Naamloos"} · ${esc(it.functie)}</span>${lblHtml(it.soort)}</button>`;
-  $("#mid").innerHTML = `<div class="bar"><span class="title">${esc(titel)}</span><span class="sub">${plekken(arr.length)}</span></div>${filterBar()}
+  $("#mid").innerHTML = `<div class="bar"><span class="title">${esc(titel)}</span><span class="sub">${plekken(arr.length)}</span></div>${herinnerBalk()}${filterBar()}
     ${!kaart ? `<div class="empty"><i class="ti ti-map-2"></i>${kaartFout ? "De kaart kon niet laden. Hij werkt alleen via de website, niet als los bestand." : "Kaart laden…"}</div>` : `
     <div class="kaartvak" id="kaart"><svg role="group" aria-label="Kaart van Nederland met plekken per stad">
         <g>${kaart.provincies.map(p => `<path class="prov" d="${p.ringen.map(g => "M" + g.map(([x,y]) => `${kx(x).toFixed(1)},${ky(y).toFixed(1)}`).join("L") + "Z").join("")}"/>`).join("")}</g>
@@ -1165,7 +1204,7 @@ function downloadIcs(ev, name){
       `SUMMARY:${icsEsc(`${e.type}: ${e.it.organisatie} – ${e.it.functie}`)}`,
       `DESCRIPTION:${icsEsc(`${labelOf(e.it.soort).kort} · ${ST[e.it.status].label}\n${e.it.link||""}`)}`,
       ...(e.it.link ? [`URL:${e.it.link}`] : []),
-      "BEGIN:VALARM","ACTION:DISPLAY","DESCRIPTION:Herinnering","TRIGGER:-P3D","END:VALARM",
+      "BEGIN:VALARM","ACTION:DISPLAY","DESCRIPTION:Herinnering",e.type === OPVOLG_ACTIE ? "TRIGGER:PT9H" : "TRIGGER:-P3D","END:VALARM",
       "BEGIN:VALARM","ACTION:DISPLAY","DESCRIPTION:Herinnering","TRIGGER:-P1D","END:VALARM","END:VEVENT");
   });
   L.push("END:VCALENDAR");
@@ -1193,7 +1232,7 @@ function settingsDlg(){
     <div class="dlgb">
       <h3>Reistijd</h3><div class="g2"><label>Max reistijd enkele reis (min)<input class="in" type="number" id="maxR" min="0" step="5" value="${s.maxReistijd}"></label></div>
       <h3>Documentversies</h3><div class="g2"><label>Cv-versies (één per regel)<textarea class="in" id="cvs">${esc(s.cvVersies.join("\n"))}</textarea></label><label>Motivatiebrieven (één per regel)<textarea class="in" id="mots">${esc(s.motivatieVersies.join("\n"))}</textarea></label></div>
-      <h3>Sollicitatiemail</h3><button class="btn sm" id="sjBtn"><i class="ti ti-mail"></i>Sjablonen en gegevens</button>
+      <h3>Sollicitatiemail en opvolging</h3><div class="g2" style="margin-bottom:8px"><label>Herinner na (dagen, 0 = uit)<input class="in" type="number" id="ovD" min="0" max="90" value="${s.opvolgDagen}"></label><label>Aantal opvolgmails per sollicitatie<input class="in" type="number" id="ovK" min="1" max="5" value="${s.opvolgKeer}"></label></div><button class="btn sm" id="sjBtn"><i class="ti ti-mail"></i>Sjablonen en gegevens</button>
       <h3>Bronnen</h3><p class="sub" style="margin:0 0 8px">Verschijnen ook onder Zoeken op het web. Zet <code>{q}</code> in de URL om de zoekopdracht mee te geven.</p><div id="bronnen">${bronRows()}</div><button class="btn sm" id="addBron"><i class="ti ti-plus"></i>Bron</button>
       <h3>Data</h3><p class="sub" style="margin:0 0 8px">Je data staat alleen in deze browser. Exporteer als back-up of om op een ander apparaat te importeren.</p>
       <div class="inrow" style="flex-wrap:wrap"><button class="btn sm" id="exp"><i class="ti ti-download"></i>Export JSON</button><button class="btn sm" id="imp"><i class="ti ti-upload"></i>Import JSON</button><button class="btn sm" id="csv"><i class="ti ti-table-export"></i>Export CSV</button><button class="btn sm" id="scanFile"><i class="ti ti-file-import"></i>Scanbestand laden</button><button class="btn sm" id="wipe" style="color:var(--danger)"><i class="ti ti-trash"></i>Alles wissen</button></div>
@@ -1201,6 +1240,8 @@ function settingsDlg(){
     </div>`, d => {
     const lines = v => v.split("\n").map(x=>x.trim()).filter(Boolean);
     d.querySelector("#maxR").onchange = e => { s.maxReistijd = Number(e.target.value)||0; save(); render(true); };
+    d.querySelector("#ovD").onchange = e => { s.opvolgDagen = Math.max(0, Math.min(90, Math.round(Number(e.target.value)||0))); e.target.value = s.opvolgDagen; save(); };
+    d.querySelector("#ovK").onchange = e => { s.opvolgKeer = Math.max(1, Math.min(5, Math.round(Number(e.target.value)||1))); e.target.value = s.opvolgKeer; save(); render(true); };
     d.querySelector("#cvs").onchange = e => { s.cvVersies = lines(e.target.value); save(); render(true); };
     d.querySelector("#mots").onchange = e => { s.motivatieVersies = lines(e.target.value); save(); render(true); };
     const bind = () => {
@@ -1214,7 +1255,7 @@ function settingsDlg(){
     d.querySelector("#imp").onclick = () => pickFile(x => {
       if(!x || !Array.isArray(x.items)){ toast("Geen geldig back-upbestand"); return; }
       const m = new Map(db.items.map(i=>[i.id,i])); x.items.forEach(i => m.set(i.id, migrate(i)));
-      db.items = [...m.values()]; if(x.settings){ Object.assign(db.settings, x.settings); db.settings.profiel = Object.assign(blank().settings.profiel, db.settings.profiel); } if(x.bedrijven) Object.assign(db.bedrijven, x.bedrijven); if(x.genegeerd) db.genegeerd = [...new Set([...db.genegeerd, ...x.genegeerd])];
+      db.items = [...m.values()]; if(x.settings){ Object.assign(db.settings, metOpvolg(x.settings)); db.settings.profiel = Object.assign(blank().settings.profiel, db.settings.profiel); } if(x.bedrijven) Object.assign(db.bedrijven, x.bedrijven); if(x.genegeerd) db.genegeerd = [...new Set([...db.genegeerd, ...x.genegeerd])];
       save(); d.close(); render(); toast(`${x.items.length} items geïmporteerd`);
     });
     d.querySelector("#csv").onclick = exportCsv;
@@ -1223,7 +1264,7 @@ function settingsDlg(){
   });
 }
 function keysHtml(){
-  const K = [[["J","K"],"Volgende / vorige plek"],[["X"],"Selecteren"],[["E"],"Negeren"],[["1","2","3","4","5"],"Interesse, Verstuurd, Gesprek, Aangenomen, Afgewezen"],[["M"],"Mail opstellen"],[["G"],"Gesprek voorbereiden"],[["U"],"Markeer als ongelezen"],[["N"],"Nieuwe plek"],[["V"],"Lijst / pijplijn / kaart"],[["F"],"Filters"],[["Z"],"Zoeken op het web"],[["/"],"Zoeken"],[["Esc"],"Zoeken wissen / terug"],[["?"],"Sneltoetsen"]];
+  const K = [[["J","K"],"Volgende / vorige plek"],[["X"],"Selecteren"],[["E"],"Negeren"],[["1","2","3","4","5"],"Interesse, Verstuurd, Gesprek, Aangenomen, Afgewezen"],[["M"],"Mail of opvolgmail opstellen"],[["G"],"Gesprek voorbereiden"],[["U"],"Markeer als ongelezen"],[["N"],"Nieuwe plek"],[["V"],"Lijst / pijplijn / kaart"],[["F"],"Filters"],[["Z"],"Zoeken op het web"],[["/"],"Zoeken"],[["Esc"],"Zoeken wissen / terug"],[["?"],"Sneltoetsen"]];
   return `<div class="keys">${K.map(([ks,v])=>`<span>${ks.map(x=>`<kbd>${x}</kbd>`).join(" ")}</span><span>${v}</span>`).join("")}</div>
     <p class="sub" style="margin-top:10px">Zoekbalk: <code>-senior</code> sluit een woord uit, <code>"den haag"</code> zoekt de hele woordgroep. Filters typen kan ook: <code>label:afstuderen</code> <code>bron:laboratorium.nl</code> <code>status:gesprek</code> <code>plaats:breda</code> <code>sector:forensisch</code> <code>deadline:&lt;30d</code> <code>reistijd:&lt;60</code></p>`;
 }
@@ -1258,10 +1299,10 @@ document.addEventListener("keydown", e => {
   else if(!it) return;
   else if(k === "x" && ui.view === "list" && !ui.zoek){ ui.checked.has(it.id) ? ui.checked.delete(it.id) : ui.checked.add(it.id); renderList(); }
   else if(k === "e"){ setStatus(it, "genegeerd"); save(); moveSel(1, true); render(true); toast("Genegeerd"); }
-  else if(k === "m"){ e.preventDefault(); mailDlg(it); }
+  else if(k === "m"){ e.preventDefault(); mailDlg(it, it.status === "gesolliciteerd" ? "opvolg" : "mail"); }
   else if(k === "g"){ e.preventDefault(); gesprekDlg(it); }
   else if(k === "u"){ it.gelezen = false; save(); render(true); }
-  else if(map[k]){ setStatus(it, map[k]); save(); render(true); toast(ST[map[k]].label); }
+  else if(map[k]){ toast(ST[map[k]].label); setStatus(it, map[k]); save(); render(true); }
 });
 
 render();
