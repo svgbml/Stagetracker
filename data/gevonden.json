@@ -1,5 +1,5 @@
 {
-  "bijgewerkt": "2026-12-28",
+  "bijgewerkt": "2026-12-29",
   "vondsten": [
     {
       "organisatie": "MSD Animal Health",
@@ -963,7 +963,8 @@
       "link": "https://magnet.me/nl-NL/vacature/1124167/animal-technician-specialist--biotechnicus",
       "notities": "Automatisch gevonden · geplaatst 2026-12-08. Controleer de eisen op de pagina.",
       "gevondenOp": "2026-12-27",
-      "bron": "Magnet.me"
+      "bron": "Magnet.me",
+      "gesloten": "2026-12-29"
     },
     {
       "organisatie": "Antoni van Leeuwenhoek (AVL-NKI)",
@@ -1188,39 +1189,39 @@
     }
   ],
   "scan": {
-    "laatst": "2026-12-28T14:49:05+00:00",
+    "laatst": "2026-12-29T01:11:57+00:00",
     "bronnen": [
       {
         "naam": "Laboratorium.nl",
         "ok": true,
-        "bekeken": 9,
+        "bekeken": 0,
         "nieuw": 0,
         "wachtrij": 0,
-        "datum": "2026-12-28"
+        "datum": "2026-12-29"
       },
       {
         "naam": "AcademicTransfer",
         "ok": true,
         "bekeken": 120,
         "nieuw": 0,
-        "wachtrij": 346,
-        "datum": "2026-12-28"
+        "wachtrij": 223,
+        "datum": "2026-12-29"
       },
       {
         "naam": "Magnet.me",
         "ok": true,
         "bekeken": 60,
         "nieuw": 0,
-        "wachtrij": 189,
-        "datum": "2026-12-28"
+        "wachtrij": 128,
+        "datum": "2026-12-29"
       },
       {
         "naam": "Antoni van Leeuwenhoek",
         "ok": true,
-        "bekeken": 30,
+        "bekeken": 15,
         "nieuw": 0,
-        "wachtrij": 15,
-        "datum": "2026-12-28"
+        "wachtrij": 0,
+        "datum": "2026-12-29"
       }
     ]
   }
