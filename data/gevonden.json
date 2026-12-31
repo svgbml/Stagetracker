@@ -1,5 +1,5 @@
 {
-  "bijgewerkt": "2026-12-30",
+  "bijgewerkt": "2026-12-31",
   "vondsten": [
     {
       "organisatie": "MSD Animal Health",
@@ -51,19 +51,6 @@
       "gevondenOp": "2026-11-14"
     },
     {
-      "organisatie": "Microvida (ETZ Tilburg)",
-      "functie": "(Senior) Analist Medische Moleculaire Microbiologie",
-      "soort": "Vacature (na afstuderen)",
-      "sector": "Ziekenhuislab",
-      "locatie": "Tilburg (ETZ, Hilvarenbeekseweg)",
-      "reistijd": 20,
-      "deadline": "2026-11-30",
-      "link": "https://laboratorium.nl/vacature/senior-analist-medische-moleculaire-microbiologie-microvida-tilburg/",
-      "notities": "HLO medische microbiologie vereist, ervaring met moleculaire diagnostiek is een pré (geen eis). 32–36 uur, vast contract; geplaatst 13 nov 2026.",
-      "gevondenOp": "2026-11-15",
-      "gesloten": "2026-12-27"
-    },
-    {
       "organisatie": "Pathan B.V.",
       "functie": "Histologisch Analist (MLO/HLO)",
       "soort": "Vacature (na afstuderen)",
@@ -111,19 +98,6 @@
       "link": "https://www.umcutrecht.nl/nl/stages-divisie-laboratoria-apotheek-en-biomedische-genetica",
       "notities": "Stages voor HLO-studenten (hemato-oncologie, auto-immuniteit, allergie, transplantatie). Minimaal 3 maanden vóór gewenste start contact opnemen met het secretariaat; geen vacature maar doorlopend aanbod.",
       "gevondenOp": "2026-11-15"
-    },
-    {
-      "organisatie": "Clinical Diagnostics PAMM",
-      "functie": "Senior Analist Cytologie (MLO/HLO)",
-      "soort": "Vacature (na afstuderen)",
-      "sector": "Ziekenhuislab",
-      "locatie": "Eindhoven",
-      "reistijd": 50,
-      "deadline": "2026-11-30",
-      "link": "https://laboratorium.nl/vacature/senior-analist-cytologie-mlo-hlo-eindhoven/",
-      "notities": "Cervicale en niet-cervicale cytologie screenen en junior analisten inwerken, 20-36 uur. Seniorfunctie, dus ervaring is een pre; solliciteren vóór 1 december.",
-      "gevondenOp": "2026-11-22",
-      "gesloten": "2026-12-30"
     },
     {
       "organisatie": "Clinical Diagnostics SCAL (Eurofins)",
@@ -1082,7 +1056,8 @@
       "link": "https://magnet.me/nl-NL/vacature/1121836/forensisch-fotograaf",
       "notities": "Automatisch gevonden · 9 uur · genoemd: DNA, forensisch · opleidingsniveau niet genoemd · geplaatst 2026-12-05. Controleer de eisen op de pagina.",
       "gevondenOp": "2026-12-28",
-      "bron": "Magnet.me"
+      "bron": "Magnet.me",
+      "gesloten": "2026-12-31"
     },
     {
       "organisatie": "Eurofins Scientific - Nederland",
@@ -1095,7 +1070,8 @@
       "link": "https://magnet.me/nl-NL/vacature/1121837/forensisch-fotograaf",
       "notities": "Automatisch gevonden · 9 uur · genoemd: DNA, forensisch · opleidingsniveau niet genoemd · geplaatst 2026-12-05. Controleer de eisen op de pagina.",
       "gevondenOp": "2026-12-28",
-      "bron": "Magnet.me"
+      "bron": "Magnet.me",
+      "gesloten": "2026-12-31"
     },
     {
       "organisatie": "Eurofins Scientific - Nederland",
@@ -1108,7 +1084,8 @@
       "link": "https://magnet.me/nl-NL/vacature/1121838/forensisch-fotograaf",
       "notities": "Automatisch gevonden · 9 uur · genoemd: DNA, forensisch · opleidingsniveau niet genoemd · geplaatst 2026-12-05. Controleer de eisen op de pagina.",
       "gevondenOp": "2026-12-28",
-      "bron": "Magnet.me"
+      "bron": "Magnet.me",
+      "gesloten": "2026-12-31"
     },
     {
       "organisatie": "Eurofins Scientific - Nederland",
@@ -1121,7 +1098,8 @@
       "link": "https://magnet.me/nl-NL/vacature/1121839/forensisch-fotograaf",
       "notities": "Automatisch gevonden · 9 uur · genoemd: DNA, forensisch · opleidingsniveau niet genoemd · geplaatst 2026-12-05. Controleer de eisen op de pagina.",
       "gevondenOp": "2026-12-28",
-      "bron": "Magnet.me"
+      "bron": "Magnet.me",
+      "gesloten": "2026-12-31"
     },
     {
       "organisatie": "Eurofins Scientific - Nederland",
@@ -1134,7 +1112,8 @@
       "link": "https://magnet.me/nl-NL/vacature/1121834/forensisch-fotograaf",
       "notities": "Automatisch gevonden · 9 uur · genoemd: DNA, forensisch · opleidingsniveau niet genoemd · geplaatst 2026-12-05. Controleer de eisen op de pagina.",
       "gevondenOp": "2026-12-28",
-      "bron": "Magnet.me"
+      "bron": "Magnet.me",
+      "gesloten": "2026-12-31"
     },
     {
       "organisatie": "UMC Utrecht",
@@ -1356,42 +1335,198 @@
       "notities": "Automatisch gevonden · 32–36 uur · genoemd: GC-MS · geplaatst 2026-12-29. Controleer de eisen op de pagina.",
       "gevondenOp": "2026-12-30",
       "bron": "Laboratorium.nl"
+    },
+    {
+      "organisatie": "Universiteit van Amsterdam (UvA)",
+      "functie": "Lab- en Practicumbeheerder Scheikunde",
+      "soort": "Vacature (na afstuderen)",
+      "sector": "Universiteit",
+      "locatie": "Amsterdam",
+      "reistijd": 110,
+      "deadline": "2027-01-04",
+      "link": "https://www.academictransfer.com/nl/jobs/366681/lab-en-practicumbeheerder-scheikunde/",
+      "notities": "Automatisch gevonden · 32–38 uur · geplaatst 2026-12-19. Controleer de eisen op de pagina.",
+      "gevondenOp": "2026-12-31",
+      "bron": "AcademicTransfer"
+    },
+    {
+      "organisatie": "Wageningen University & Research",
+      "functie": "Analist Bioassays en immunochemie",
+      "soort": "Vacature (na afstuderen)",
+      "sector": "Universiteit",
+      "locatie": "Wageningen",
+      "reistijd": 80,
+      "deadline": "2027-01-11",
+      "link": "https://www.academictransfer.com/nl/jobs/366736/analist-bioassays-en-immunochemie/",
+      "notities": "Automatisch gevonden · geplaatst 2026-12-22. Controleer de eisen op de pagina.",
+      "gevondenOp": "2026-12-31",
+      "bron": "AcademicTransfer"
+    },
+    {
+      "organisatie": "Politie Nederland",
+      "functie": "centrale labcoördinator - Landelijke Voorziening Forensische Opsporing",
+      "soort": "Vacature (na afstuderen)",
+      "sector": "Overheid",
+      "locatie": "Utrecht",
+      "reistijd": 80,
+      "deadline": "2027-01-11",
+      "link": "https://magnet.me/nl-NL/vacature/1138260/centrale-labcoordinator---landelijke-voorziening-forensische-opsporing",
+      "notities": "Automatisch gevonden · 36 uur · genoemd: forensisch · geplaatst 2026-12-30. Controleer de eisen op de pagina.",
+      "gevondenOp": "2026-12-31",
+      "bron": "Magnet.me"
+    },
+    {
+      "organisatie": "Philips",
+      "functie": "Global Digital Pathology SSD Leader",
+      "soort": "Vacature (na afstuderen)",
+      "sector": "Overig",
+      "locatie": "Best",
+      "reistijd": 40,
+      "deadline": "",
+      "link": "https://magnet.me/nl-NL/vacature/1138162/global-digital-pathology-ssd-leader",
+      "notities": "Automatisch gevonden · geplaatst 2026-12-30. Controleer de eisen op de pagina.",
+      "gevondenOp": "2026-12-31",
+      "bron": "Magnet.me"
+    },
+    {
+      "organisatie": "Eurofins Scientific - Nederland",
+      "functie": "Analist Analytische Chemie",
+      "soort": "Vacature (na afstuderen)",
+      "sector": "Industrie / farma",
+      "locatie": "Amsterdam",
+      "reistijd": 110,
+      "deadline": "",
+      "link": "https://magnet.me/nl-NL/vacature/1063708/analist-analytische-chemie",
+      "notities": "Automatisch gevonden · genoemd: LC-MS, GC-MS · geplaatst 2026-10-29. Controleer de eisen op de pagina.",
+      "gevondenOp": "2026-12-31",
+      "bron": "Magnet.me"
+    },
+    {
+      "organisatie": "dsm-firmenich",
+      "functie": "(Senior) Technician Fermentation, Ingredient Solutions, Taste, Texture & Health",
+      "soort": "Vacature (na afstuderen)",
+      "sector": "Industrie / farma",
+      "locatie": "Delft",
+      "reistijd": 90,
+      "deadline": "2027-04-18",
+      "link": "https://magnet.me/nl-NL/vacature/1102410/-senior--technician-fermentation--ingredient-solutions--taste--texture---health",
+      "notities": "Automatisch gevonden · geplaatst 2026-10-28. Controleer de eisen op de pagina.",
+      "gevondenOp": "2026-12-31",
+      "bron": "Magnet.me"
+    },
+    {
+      "organisatie": "SGS",
+      "functie": "Chemisch Analist Titratie",
+      "soort": "Vacature (na afstuderen)",
+      "sector": "Overig",
+      "locatie": "Spijkenisse",
+      "reistijd": 80,
+      "deadline": "",
+      "link": "https://magnet.me/nl-NL/vacature/765336/chemisch-analist-titratie",
+      "notities": "Automatisch gevonden · geplaatst 2026-10-18. Controleer de eisen op de pagina.",
+      "gevondenOp": "2026-12-31",
+      "bron": "Magnet.me"
+    },
+    {
+      "organisatie": "Eurofins Scientific - Nederland",
+      "functie": "Productiemedewerker Laboratorium | Monsterontvangst en -registratie",
+      "soort": "Vacature (na afstuderen)",
+      "sector": "Industrie / farma",
+      "locatie": "Barendrecht",
+      "reistijd": 70,
+      "deadline": "",
+      "link": "https://magnet.me/nl-NL/vacature/1095827/productiemedewerker-laboratorium---monsterontvangst-en--registratie",
+      "notities": "Automatisch gevonden · 32–40 uur · opleidingsniveau niet genoemd · geplaatst 2026-10-15. Controleer de eisen op de pagina.",
+      "gevondenOp": "2026-12-31",
+      "bron": "Magnet.me"
+    },
+    {
+      "organisatie": "Eurofins Scientific - Nederland",
+      "functie": "Senior Chemisch Analist | Food & Feed",
+      "soort": "Vacature (na afstuderen)",
+      "sector": "Industrie / farma",
+      "locatie": "Barendrecht",
+      "reistijd": 70,
+      "deadline": "",
+      "link": "https://magnet.me/nl-NL/vacature/1095828/senior-chemisch-analist---food---feed",
+      "notities": "Automatisch gevonden · 40 uur · genoemd: LC-MS, GC-MS · geplaatst 2026-10-15. Controleer de eisen op de pagina.",
+      "gevondenOp": "2026-12-31",
+      "bron": "Magnet.me"
+    },
+    {
+      "organisatie": "Eurofins Scientific - Nederland",
+      "functie": "Analist (analyzers)",
+      "soort": "Vacature (na afstuderen)",
+      "sector": "Industrie / farma",
+      "locatie": "Barneveld",
+      "reistijd": 95,
+      "deadline": "",
+      "link": "https://magnet.me/nl-NL/vacature/946857/analist--analyzers-",
+      "notities": "Automatisch gevonden · geplaatst 2026-10-10. Controleer de eisen op de pagina.",
+      "gevondenOp": "2026-12-31",
+      "bron": "Magnet.me"
+    },
+    {
+      "organisatie": "Eurofins Scientific - Nederland",
+      "functie": "Senior Analist Klinische Chemie",
+      "soort": "Vacature (na afstuderen)",
+      "sector": "Industrie / farma",
+      "locatie": "Leiden",
+      "reistijd": 100,
+      "deadline": "",
+      "link": "https://magnet.me/nl-NL/vacature/1091872/senior-analist-klinische-chemie",
+      "notities": "Automatisch gevonden · 32 uur · geplaatst 2026-10-10. Controleer de eisen op de pagina.",
+      "gevondenOp": "2026-12-31",
+      "bron": "Magnet.me"
+    },
+    {
+      "organisatie": "Eurofins Scientific - Nederland",
+      "functie": "Senior Analist (aansturend)",
+      "soort": "Vacature (na afstuderen)",
+      "sector": "Industrie / farma",
+      "locatie": "Amersfoort",
+      "reistijd": 90,
+      "deadline": "",
+      "link": "https://magnet.me/nl-NL/vacature/1057071/senior-analist--aansturend-",
+      "notities": "Automatisch gevonden · genoemd: GC-MS · geplaatst 2026-10-09. Controleer de eisen op de pagina.",
+      "gevondenOp": "2026-12-31",
+      "bron": "Magnet.me"
     }
   ],
   "scan": {
-    "laatst": "2026-12-30T18:04:39+00:00",
+    "laatst": "2026-12-31T13:34:26+00:00",
     "bronnen": [
       {
         "naam": "Laboratorium.nl",
         "ok": true,
-        "bekeken": 2,
-        "nieuw": 2,
+        "bekeken": 0,
+        "nieuw": 0,
         "wachtrij": 0,
-        "datum": "2026-12-30"
+        "datum": "2026-12-31"
       },
       {
         "naam": "AcademicTransfer",
         "ok": true,
-        "bekeken": 120,
-        "nieuw": 1,
-        "wachtrij": 103,
-        "datum": "2026-12-30"
+        "bekeken": 112,
+        "nieuw": 2,
+        "wachtrij": 0,
+        "datum": "2026-12-31"
       },
       {
         "naam": "Magnet.me",
         "ok": true,
         "bekeken": 60,
         "nieuw": 10,
-        "wachtrij": 69,
-        "datum": "2026-12-30"
+        "wachtrij": 16,
+        "datum": "2026-12-31"
       },
       {
         "naam": "Antoni van Leeuwenhoek",
         "ok": true,
-        "bekeken": 2,
+        "bekeken": 1,
         "nieuw": 0,
         "wachtrij": 0,
-        "datum": "2026-12-30"
+        "datum": "2026-12-31"
       }
     ]
   }
