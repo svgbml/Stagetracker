@@ -1,5 +1,5 @@
 {
-  "bijgewerkt": "2026-12-31",
+  "bijgewerkt": "2027-01-01",
   "vondsten": [
     {
       "organisatie": "MSD Animal Health",
@@ -1491,10 +1491,23 @@
       "notities": "Automatisch gevonden · genoemd: GC-MS · geplaatst 2026-10-09. Controleer de eisen op de pagina.",
       "gevondenOp": "2026-12-31",
       "bron": "Magnet.me"
+    },
+    {
+      "organisatie": "Eurofins Scientific - Nederland",
+      "functie": "Senior Analyst Klinische Chemie",
+      "soort": "Vacature (na afstuderen)",
+      "sector": "Industrie / farma",
+      "locatie": "Leiden",
+      "reistijd": 100,
+      "deadline": "",
+      "link": "https://magnet.me/nl-NL/vacature/1091617/senior-analyst-klinische-chemie",
+      "notities": "Automatisch gevonden · 32 uur · geplaatst 2026-10-09. Controleer de eisen op de pagina.",
+      "gevondenOp": "2027-01-01",
+      "bron": "Magnet.me"
     }
   ],
   "scan": {
-    "laatst": "2026-12-31T13:34:26+00:00",
+    "laatst": "2027-01-01T13:46:30+00:00",
     "bronnen": [
       {
         "naam": "Laboratorium.nl",
@@ -1502,23 +1515,23 @@
         "bekeken": 0,
         "nieuw": 0,
         "wachtrij": 0,
-        "datum": "2026-12-31"
+        "datum": "2027-01-01"
       },
       {
         "naam": "AcademicTransfer",
         "ok": true,
-        "bekeken": 112,
-        "nieuw": 2,
+        "bekeken": 2,
+        "nieuw": 0,
         "wachtrij": 0,
-        "datum": "2026-12-31"
+        "datum": "2027-01-01"
       },
       {
         "naam": "Magnet.me",
         "ok": true,
-        "bekeken": 60,
-        "nieuw": 10,
-        "wachtrij": 16,
-        "datum": "2026-12-31"
+        "bekeken": 15,
+        "nieuw": 1,
+        "wachtrij": 0,
+        "datum": "2027-01-01"
       },
       {
         "naam": "Antoni van Leeuwenhoek",
@@ -1526,7 +1539,7 @@
         "bekeken": 1,
         "nieuw": 0,
         "wachtrij": 0,
-        "datum": "2026-12-31"
+        "datum": "2027-01-01"
       }
     ]
   }
