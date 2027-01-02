@@ -1,5 +1,5 @@
 {
-  "bijgewerkt": "2027-01-01",
+  "bijgewerkt": "2027-01-02",
   "vondsten": [
     {
       "organisatie": "MSD Animal Health",
@@ -147,7 +147,8 @@
       "deadline": "2026-12-31",
       "link": "https://laboratorium.nl/vacature/histologisch-analist-utrecht-nieuwegein/",
       "notities": "MLO/HLO (bij voorkeur histologie/immunologie), 32-36 uur, start januari 2027: coupes snijden en kleuren, assisteren in de snijkamer. FWG 45.",
-      "gevondenOp": "2026-11-29"
+      "gevondenOp": "2026-11-29",
+      "gesloten": "2027-01-02"
     },
     {
       "organisatie": "GE HealthCare",
@@ -344,7 +345,8 @@
       "deadline": "2026-12-31",
       "link": "https://laboratorium.nl/vacature/research-technician-laboratorium-moleculaire-biologie/",
       "notities": "Research technician moleculaire biologie, 38 uur, MLO/HLO-niveau.",
-      "gevondenOp": "2026-12-20"
+      "gevondenOp": "2026-12-20",
+      "gesloten": "2027-01-02"
     },
     {
       "organisatie": "Universiteit Utrecht",
@@ -483,7 +485,8 @@
       "link": "https://laboratorium.nl/vacature/technician-laboratory-equipment-mlo-hlo/",
       "notities": "Automatisch gevonden · geplaatst 2026-11-02. Controleer de eisen op de pagina.",
       "gevondenOp": "2026-12-27",
-      "bron": "Laboratorium.nl"
+      "bron": "Laboratorium.nl",
+      "gesloten": "2027-01-02"
     },
     {
       "organisatie": "Universiteit van Amsterdam (UvA)",
@@ -1507,7 +1510,7 @@
     }
   ],
   "scan": {
-    "laatst": "2027-01-01T13:46:30+00:00",
+    "laatst": "2027-01-02T12:21:47+00:00",
     "bronnen": [
       {
         "naam": "Laboratorium.nl",
@@ -1515,31 +1518,31 @@
         "bekeken": 0,
         "nieuw": 0,
         "wachtrij": 0,
-        "datum": "2027-01-01"
+        "datum": "2027-01-02"
       },
       {
         "naam": "AcademicTransfer",
         "ok": true,
-        "bekeken": 2,
+        "bekeken": 0,
         "nieuw": 0,
         "wachtrij": 0,
-        "datum": "2027-01-01"
+        "datum": "2027-01-02"
       },
       {
         "naam": "Magnet.me",
         "ok": true,
-        "bekeken": 15,
-        "nieuw": 1,
+        "bekeken": 0,
+        "nieuw": 0,
         "wachtrij": 0,
-        "datum": "2027-01-01"
+        "datum": "2027-01-02"
       },
       {
         "naam": "Antoni van Leeuwenhoek",
         "ok": true,
-        "bekeken": 1,
+        "bekeken": 0,
         "nieuw": 0,
         "wachtrij": 0,
-        "datum": "2027-01-01"
+        "datum": "2027-01-02"
       }
     ]
   }
